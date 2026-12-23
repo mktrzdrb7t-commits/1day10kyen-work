@@ -50,8 +50,11 @@ def process_single_topic(
 
     for attempt in range(max_retries + 1):
         draft = writer.draft_article(topic, master, feedback_errors=feedback or None)
-        # Ensure preset attributes are always preserved from topic definition
+        # Ensure required metadata & preset attributes are always preserved from topic definition
         draft["slug"] = topic["slug"]
+        draft.setdefault("title", topic["title"])
+        draft.setdefault("meta_description", topic["meta_description"])
+        draft.setdefault("industry_label", topic["industry_label"])
         draft["preset_sales_man"] = topic["preset_sales_man"]
         draft["preset_cashless_ratio"] = topic["preset_cashless_ratio"]
         draft["preset_current_mode"] = topic["preset_current_mode"]

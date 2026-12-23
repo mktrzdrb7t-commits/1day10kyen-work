@@ -17,6 +17,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync existing weekly staging branch if open
+        run: |
+          if git ls-remote --exit-code --heads origin automated/weekly-verified-pages; then
+            git fetch origin automated/weekly-verified-pages
+            git checkout -B main origin/automated/weekly-verified-pages
+          fi
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -37,7 +46,9 @@ jobs:
       - name: Step 4 - Bundle Verified Output into Single Sunday Approval Pull Request
         uses: peter-evans/create-pull-request@v7
         with:
+          base: main
           branch: automated/weekly-verified-pages
+          delete-branch: true
           title: "【日曜10分承認キュー】3役AI監査通過ページ＆公式料金巡回レポート"
           commit-message: "chore(editorial): add 3-agent verified guide page and fee audit"
           body: |

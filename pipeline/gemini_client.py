@@ -36,24 +36,28 @@ class GeminiClient:
         return bool(self.api_key)
 
     @staticmethod
-    def _rank_model(name: str) -> Optional[Tuple[int, int, int, int, str]]:
-        """Score candidate models so the newest stable text Flash model is picked first."""
+    def _rank_model(name: str) -> Optional[Tuple[int, int, int, int, int, str]]:
+        """Score candidate models so fast, stable text Flash-Lite / Flash models are picked first."""
         short = name.removeprefix("models/").lower()
         if not short.startswith("gemini-"):
             return None
         excluded = (
             "embedding",
-            "imagen",
+            "image",
             "veo",
+            "video",
             "tts",
             "audio",
+            "speech",
             "live",
             "transcribe",
             "robotics",
             "computer-use",
             "deep-research",
             "aqa",
-            "thinking-exp",
+            "thinking",
+            "customtools",
+            "learnlm",
         )
         if any(tok in short for tok in excluded):
             return None
@@ -62,9 +66,10 @@ class GeminiClient:
         major = int(match.group(1)) if match else 0
         minor = int(match.group(2)) if (match and match.group(2)) else 0
         is_flash = 1 if "flash" in short else 0
+        # Prefer flash-lite first: 3-8s response time (no 60s+ thinking stall) & highest free-tier quota
+        is_flash_lite = 1 if "flash-lite" in short else 0
         is_stable = 0 if ("preview" in short or "exp" in short) else 1
-        # Prefer newest flash stable, then flash preview, then pro
-        return (is_flash, is_stable, major, minor, short)
+        return (is_flash, is_stable, is_flash_lite, major, minor, short)
 
     def _discover_models(self) -> List[str]:
         if self._resolved_candidates is not None:
@@ -135,6 +140,8 @@ class GeminiClient:
         else:
             ordered_models = candidates
 
+        print(f"[GeminiClient] Candidate models priority: {ordered_models[:5]}", flush=True)
+
         last_err: Optional[Exception] = None
         for model_id in ordered_models[:5]:
             url = f"{self.API_BASE}/{model_id}:generateContent?key={self.api_key}"
@@ -146,16 +153,26 @@ class GeminiClient:
                     method="POST",
                 )
                 try:
-                    with urllib.request.urlopen(req, timeout=60) as resp:
+                    print(f"[GeminiClient] Calling {model_id} (attempt {attempt + 1})...", flush=True)
+                    with urllib.request.urlopen(req, timeout=90) as resp:
                         raw = resp.read().decode("utf-8")
                     parsed = json.loads(raw)
                     cand_list = parsed.get("candidates") or []
                     if not cand_list:
                         raise GeminiClientError(f"Empty candidates in Gemini response: {raw[:300]}")
-                    text = cand_list[0]["content"]["parts"][0]["text"]
+                    parts = cand_list[0].get("content", {}).get("parts") or []
+                    non_thought_parts = [p["text"] for p in parts if "text" in p and not p.get("thought")]
+                    text = (non_thought_parts[-1] if non_thought_parts else parts[-1]["text"]).strip()
+                    if text.startswith("```"):
+                        text = re.sub(r"^```(?:json)?\s*", "", text)
+                        text = re.sub(r"\s*```$", "", text).strip()
                     result = json.loads(text)
+                    if isinstance(result, list) and result and isinstance(result[0], dict):
+                        result = result[0]
+                    if not isinstance(result, dict):
+                        raise GeminiClientError(f"Expected JSON object, got {type(result).__name__}")
                     if self.model != model_id:
-                        print(f"[GeminiClient] Selected active model: {model_id}")
+                        print(f"[GeminiClient] Selected active model: {model_id}", flush=True)
                     self.model = model_id
                     return result
                 except urllib.error.HTTPError as exc:
@@ -165,16 +182,22 @@ class GeminiClient:
                     except Exception:
                         pass
                     last_err = GeminiClientError(f"HTTP {exc.code} on model '{model_id}': {err_body or exc.reason}")
-                    # 404 (deprecated/unavailable model) -> move straight to next model
-                    if exc.code == 404:
-                        print(f"[GeminiClient] Model '{model_id}' returned 404; trying next available model.")
+                    print(f"[GeminiClient] HTTP {exc.code} on '{model_id}': {err_body[:160]}", flush=True)
+                    # 400/404/429 -> try next candidate model promptly
+                    if exc.code in (400, 403, 404):
+                        break
+                    if exc.code == 429 and attempt >= 1:
                         break
                     if attempt < max_retries and exc.code in (429, 500, 502, 503, 504):
                         time.sleep(2 ** attempt)
                         continue
                     break
-                except (urllib.error.URLError, KeyError, json.JSONDecodeError) as exc:
+                except (TimeoutError, OSError, urllib.error.URLError, KeyError, IndexError, ValueError, json.JSONDecodeError) as exc:
                     last_err = exc
+                    print(f"[GeminiClient] Error on '{model_id}' (attempt {attempt + 1}): {type(exc).__name__}: {exc}", flush=True)
+                    # On timeout, switch directly to next lighter/faster model rather than stalling again
+                    if isinstance(exc, TimeoutError):
+                        break
                     if attempt < max_retries:
                         time.sleep(2 ** attempt)
                         continue

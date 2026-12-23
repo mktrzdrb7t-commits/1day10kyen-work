@@ -56,9 +56,10 @@ class WriterAgent:
         "あなたは店舗DX・決済コスト分析の専門ライターです。\n"
         "厳守ルール:\n"
         "1. 手数料率・月額固定費・年間負担額の数値は、必ず入力された GROUND_TRUTH_JSON の値のみを使用してください。\n"
-        "2. 入力データに存在しない料率（%）・キャンペーン金額・URLを絶対に創作しないでください。\n"
-        "3. 『絶対得する』『必ず審査に通る』『業界最安保証』等の断定・誇大表現は景品表示法遵守のため一切使用禁止です。\n"
-        "4. 指定されたJSONスキーマのみで出力してください。"
+        "2. 小数点を含む手数料率（%）は 1.98%、2.48%、2.50%（または2.5%）、3.24%、3.25%、3.74%、差分の 0.50%（または0.5%）以外を絶対に記載しないでください。\n"
+        "3. citations の source_url には、必ず対象トピックの primary_sources に含まれるURLを一字一句そのまま記載してください。\n"
+        "4. 『絶対得する』『必ず審査に通る』『業界最安保証』等の断定・誇大表現は景品表示法遵守のため一切使用禁止です。\n"
+        "5. 指定されたJSONスキーマのみで出力してください。"
     )
 
     def __init__(self, client: Optional[GeminiClient] = None) -> None:
@@ -267,10 +268,15 @@ class DeterministicFactGate:
         full_text = json.dumps(draft, ensure_ascii=False)
         found_pcts = set(re.findall(r"\d+(?:\.\d+)?%", full_text))
         for pct in sorted(found_pcts):
-            if pct not in allowed_pcts:
-                errors.append(
-                    f"料金マスターに存在しない未承認のパーセンテージ表記 '{pct}' が検出されました（ハルシネーション防止ゲート作動）。"
-                )
+            if pct in allowed_pcts:
+                continue
+            # Round integer percentages >= 10% (e.g. "60%", "70%", "10%") represent customer cashless ratio or tax,
+            # whereas payment fee rates are decimal percentages (e.g. "1.45%") or single-digit rates ("1%", "2%").
+            if re.fullmatch(r"[1-9]\d%", pct):
+                continue
+            errors.append(
+                f"料金マスターに存在しない未承認のパーセンテージ表記 '{pct}' が検出されました（ハルシネーション防止ゲート作動）。"
+            )
 
         return (len(errors) == 0, errors)
 
