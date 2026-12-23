@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-23T08:22:45.669355+00:00",
+  "warning_count": 2,
+  "warnings": [
+    "スマレジ・PAYGATE: 公式URL取得失敗 (<urlopen error [Errno -2] Name or service not known>)",
+    "Airペイ: 公式ページ内に登録料率 '2.48%' が見つかりません。料金改定の可能性があります。"
+  ],
+  "providers": [
+    {
+      "id": "smaregi_paygate",
+      "url": "https://paygate.smaregi.jp/",
+      "reachable": false,
+      "rate_found": false,
+      "changed": false
+    },
+    {
+      "id": "stores_standard",
+      "name": "STORES 決済",
+      "url": "https://stores.jp/payments",
+      "reachable": true,
+      "rate_found": true,
+      "changed": false,
+      "hash": "12482a2f3e0bf036"
+    },
+    {
+      "id": "airpay",
+      "name": "Airペイ",
+      "url": "https://airregi.jp/payment/",
+      "reachable": true,
+      "rate_found": false,
+      "changed": false,
+      "hash": "52caec096a045203"
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "url": "https://squareup.com/jp/ja/payments",
+      "reachable": true,
+      "rate_found": true,
+      "changed": false,
+      "hash": "a4ba80b222840eaa"
+    }
+  ]
+}
