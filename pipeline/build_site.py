@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -18,6 +19,15 @@ def esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
 
 
+def compute_asset_version() -> str:
+    h = hashlib.sha256()
+    for name in ("styles.css", "providers-data.js", "simulator.js"):
+        p = SITE_DIR / "assets" / name
+        if p.exists():
+            h.update(p.read_bytes())
+    return h.hexdigest()[:8]
+
+
 def sync_providers_js(master: Dict[str, Any]) -> None:
     target = SITE_DIR / "assets" / "providers-data.js"
     js_payload = (
@@ -29,7 +39,7 @@ def sync_providers_js(master: Dict[str, Any]) -> None:
     target.write_text(js_payload, encoding="utf-8")
 
 
-def render_guide_html(article: Dict[str, Any], master: Dict[str, Any]) -> str:
+def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver: str = "1") -> str:
     faq_entities = [
         {
             "@type": "Question",
@@ -76,7 +86,7 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(article['title'])}</title>
   <meta name="description" content="{esc(article['meta_description'])}" />
-  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="stylesheet" href="../assets/styles.css?v={asset_ver}" />
   <script type="application/ld+json">
 {faq_json_ld}
   </script>
@@ -142,14 +152,14 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any]) -> str:
     </footer>
   </div>
 
-  <script src="../assets/providers-data.js"></script>
-  <script src="../assets/simulator.js"></script>
+  <script src="../assets/providers-data.js?v={asset_ver}"></script>
+  <script src="../assets/simulator.js?v={asset_ver}"></script>
 </body>
 </html>
 """
 
 
-def update_index_guides_list(articles: List[Dict[str, Any]], verified_date: str) -> None:
+def update_index_guides_list(articles: List[Dict[str, Any]], verified_date: str, asset_ver: str = "1") -> None:
     index_path = SITE_DIR / "index.html"
     content = index_path.read_text(encoding="utf-8")
 
@@ -173,6 +183,9 @@ def update_index_guides_list(articles: List[Dict[str, Any]], verified_date: str)
         rf"\g<1>{esc(verified_date)}\g<2>",
         content,
     )
+    content = re.sub(r'(\./assets/styles\.css)(?:\?v=[a-f0-9]+)?', rf"\1?v={asset_ver}", content)
+    content = re.sub(r'(\./assets/providers-data\.js)(?:\?v=[a-f0-9]+)?', rf"\1?v={asset_ver}", content)
+    content = re.sub(r'(\./assets/simulator\.js)(?:\?v=[a-f0-9]+)?', rf"\1?v={asset_ver}", content)
     index_path.write_text(content, encoding="utf-8")
 
 
@@ -194,6 +207,7 @@ def write_sitemap(
 def build_all() -> List[str]:
     master = json.loads(PROVIDERS_PATH.read_text(encoding="utf-8"))
     sync_providers_js(master)
+    asset_ver = compute_asset_version()
 
     VERIFIED_DIR.mkdir(parents=True, exist_ok=True)
     GUIDES_DIR.mkdir(parents=True, exist_ok=True)
@@ -203,9 +217,9 @@ def build_all() -> List[str]:
         article = json.loads(json_file.read_text(encoding="utf-8"))
         articles.append(article)
         out_html = GUIDES_DIR / f"{article['slug']}.html"
-        out_html.write_text(render_guide_html(article, master), encoding="utf-8")
+        out_html.write_text(render_guide_html(article, master, asset_ver), encoding="utf-8")
 
-    update_index_guides_list(articles, master["last_verified_date"])
+    update_index_guides_list(articles, master["last_verified_date"], asset_ver)
     write_sitemap(articles)
     return [a["slug"] for a in articles]
 
