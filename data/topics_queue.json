@@ -129,6 +129,1159 @@
         "https://paygate.smaregi.jp/",
         "https://airregi.jp/payment/"
       ]
+    },
+    {
+      "slug": "ramen-shop-cashless-pos",
+      "status": "queued",
+      "industry_label": "ラーメン店・麺類専門店",
+      "title": "ラーメン店（月商200万円）の券売機代替POSレジ＆キャッシュレス手数料比較シミュレーター",
+      "meta_description": "高回転のラーメン店・うどん店向けに、紙券売機の更新費用を抑えつつキャッシュレス決済を導入する際の年間実質コストを試算します。",
+      "preset_sales_man": 200,
+      "preset_cashless_ratio": 45,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "yakitori-counter-bar-cashless",
+      "status": "queued",
+      "industry_label": "焼き鳥・大衆酒場・立ち飲み",
+      "title": "焼き鳥・大衆酒場（月商180万円）のキャッシュレス手数料損益分岐と端末比較",
+      "meta_description": "カウンター席中心の焼き鳥店・立ち飲み店向けに、省スペース決済端末の選び方と月額0円・有料低料率プランの年間コスト差を試算します。",
+      "preset_sales_man": 180,
+      "preset_cashless_ratio": 50,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "yakiniku-restaurant-fee-reduction",
+      "status": "queued",
+      "industry_label": "焼肉店・韓国料理店",
+      "title": "焼肉店（月商450万円）のカード決済手数料3.24%→1.98%見直し年間削減額試算",
+      "meta_description": "客単価が高くカード決済額が大きくなりやすい焼肉店向けに、1.98%中小事業者プランへ切り替えた場合の年間利益改善額を30秒で試算します。",
+      "preset_sales_man": 450,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "sushi-seafood-dining-pos",
+      "status": "queued",
+      "industry_label": "寿司店・海鮮和食ダイニング",
+      "title": "寿司・和食店（月商350万円）の高額会計キャッシュレス手数料＆POSレジ比較",
+      "meta_description": "接待やインバウンド客のカード利用が多い寿司・和食店向けに、月額3,300円の1.98%プランと月額0円プランの年間実質負担を比較します。",
+      "preset_sales_man": 350,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "italian-french-bistro-cashless",
+      "status": "queued",
+      "industry_label": "イタリアン・フレンチ・ビストロ",
+      "title": "イタリアン・ビストロ（月商260万円）のテーブル会計POS＆決済手数料損益分岐",
+      "meta_description": "ディナー単価が高くカード比率70%を超えやすいイタリアン・フレンチ向けに、持ち運び端末と低料率1.98%プランの最適解を試算します。",
+      "preset_sales_man": 260,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "kitchen-car-food-truck-payment",
+      "status": "queued",
+      "industry_label": "キッチンカー・移動販売",
+      "title": "キッチンカー・移動販売向け｜月額0円・屋外通信対応キャッシュレス決済比較",
+      "meta_description": "イベント出店や平日ランチで移動販売を行うキッチンカー向けに、スマホ連携で手軽な決済端末と月間売上規模別の損益分岐を試算します。",
+      "preset_sales_man": 80,
+      "preset_cashless_ratio": 60,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "bar-snack-lounge-cashless",
+      "status": "queued",
+      "industry_label": "バー・スナック・ラウンジ",
+      "title": "バー・スナック（月商120万円）の夜業種キャッシュレス決済手数料・入金スピード比較",
+      "meta_description": "深夜営業のバーやスナック向けに、仕入れ資金繰りを安定させる翌日入金対応プランや3.24%契約からの見直し削減額を試算します。",
+      "preset_sales_man": 120,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "bento-deli-takeout-pos",
+      "status": "queued",
+      "industry_label": "お弁当屋・惣菜デリカテッセン",
+      "title": "お弁当・惣菜店（月商140万円）のキャッシュレス決済＆無料POSレジ費用シミュレーション",
+      "meta_description": "昼ピークの回転速度が重要な弁当・惣菜店向けに、月間カード決済66万円分岐点をもとに最適な月額0円プラン・有料プランを比較します。",
+      "preset_sales_man": 140,
+      "preset_cashless_ratio": 45,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "sweets-crepe-gelato-shop",
+      "status": "queued",
+      "industry_label": "スイーツ・クレープ・ジェラート店",
+      "title": "スイーツ・ジェラート店（月商110万円）の少額決済手数料＆レジ回転最適化試算",
+      "meta_description": "若年層や観光客が多くスマホ決済比率が高いスイーツ専門店向けに、主要4サービスの年間実質コストと端末代を30秒で試算します。",
+      "preset_sales_man": 110,
+      "preset_cashless_ratio": 60,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "coffee-roastery-beans-shop",
+      "status": "queued",
+      "industry_label": "自家焙煎コーヒー豆専門店",
+      "title": "自家焙煎コーヒー店（月商150万円）の実店舗×EC在庫連携POS＆決済手数料比較",
+      "meta_description": "店頭の豆販売とネット通販を併用する焙煎所向けに、在庫連携しやすいPOSと1.98%・2.48%プランの損益分岐を試算します。",
+      "preset_sales_man": 150,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "barbershop-mens-salon-cashless",
+      "status": "queued",
+      "industry_label": "理容室・バーバー・メンズサロン",
+      "title": "理容室・バーバー（月商130万円）のキャッシュレス決済手数料・損益分岐シミュレーター",
+      "meta_description": "常連男性客のタッチ決済が増えている理容室向けに、固定費0円プランと月額3,300円低料率プランの年間負担額を比較します。",
+      "preset_sales_man": 130,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "mens-hair-removal-esthetic",
+      "status": "queued",
+      "industry_label": "メンズ脱毛・フェイシャルエステ",
+      "title": "脱毛・エステサロン（月商240万円）の決済手数料見直し＆入金サイクル比較試算",
+      "meta_description": "都度払い・コース決済で単価が高い脱毛・エステサロン向けに、中小事業者プランへの乗り換え削減額と最短翌日入金の活用法を解説します。",
+      "preset_sales_man": 240,
+      "preset_cashless_ratio": 80,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "dry-headspa-relaxation-salon",
+      "status": "queued",
+      "industry_label": "ドライヘッドスパ・リラクゼーションサロン",
+      "title": "ヘッドスパ・リラクサロン（月商110万円）のカード手数料損益分岐＆端末選び",
+      "meta_description": "個室運営のリラクゼーションサロン向けに、静かな会計体験を叶える決済端末と年間コストが最も安いプランを30秒で試算します。",
+      "preset_sales_man": 110,
+      "preset_cashless_ratio": 75,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "eyebrow-salon-solo-opening",
+      "status": "queued",
+      "industry_label": "眉サロン・アイブロウ専門店",
+      "title": "個人眉サロン開業（月商85万円）向け｜初期費用0円・固定費ゼロのキャッシュレス決済比較",
+      "meta_description": "1席〜2席で開業するアイブロウ専門店向けに、月間カード決済66万円未満で最も無駄のない月額0円決済サービスを試算します。",
+      "preset_sales_man": 85,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "beauty-seitai-kogao-salon",
+      "status": "queued",
+      "industry_label": "美容整体・小顔矯正サロン",
+      "title": "美容整体・小顔矯正（月商160万円）の回数券カード決済手数料＆損益分岐ガイド",
+      "meta_description": "客単価1万円以上の美容整体・小顔サロン向けに、1.98%プランと月額0円プランの年間手残り差と乗り換え手順を解説します。",
+      "preset_sales_man": 160,
+      "preset_cashless_ratio": 75,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "kimono-rental-dressing-shop",
+      "status": "queued",
+      "industry_label": "着物レンタル・着付けサロン",
+      "title": "観光地の着物レンタル店（月商230万円）のインバウンド決済対応＆手数料比較",
+      "meta_description": "外国人観光客のカード決済比率が高い着物レンタル店向けに、多ブランド対応と1.98%低料率プランの年間削減効果を試算します。",
+      "preset_sales_man": 230,
+      "preset_cashless_ratio": 80,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "personal-color-makeup-studio",
+      "status": "queued",
+      "industry_label": "パーソナルカラー診断・メイクレッスン",
+      "title": "パーソナルカラー診断サロン開業｜月額0円で使えるスマホ決済手数料シミュレーター",
+      "meta_description": "自宅やレンタルサロンで診断を行う個人事業主向けに、専用端末の持ち運びが不要な決済サービスと年間コストを試算します。",
+      "preset_sales_man": 60,
+      "preset_cashless_ratio": 80,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "seikotsuin-osteopathy-clinic",
+      "status": "queued",
+      "industry_label": "整骨院・接骨院（自費施術併用）",
+      "title": "整骨院・接骨院（月商190万円）の自費施術カード決済手数料・損益分岐試算",
+      "meta_description": "保険診療と自費メニューを併用する整骨院向けに、自費売上のカード比率から月額0円と1.98%プランのどちらが有利か判定します。",
+      "preset_sales_man": 190,
+      "preset_cashless_ratio": 45,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "acupuncture-massage-clinic",
+      "status": "queued",
+      "industry_label": "鍼灸院・マッサージ治療院",
+      "title": "鍼灸院・治療院（月商120万円）のキャッシュレス決済導入＆固定費リスク比較",
+      "meta_description": "地域密着の個人鍼灸院向けに、患者層に合わせたタッチ決済・QR決済対応と月間66万円分岐ラインを踏まえた試算を行います。",
+      "preset_sales_man": 120,
+      "preset_cashless_ratio": 50,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "personal-gym-pilates-studio",
+      "status": "queued",
+      "industry_label": "パーソナルジム・マシンピラティス",
+      "title": "パーソナルジム・ピラティス（月商250万円）の決済手数料見直し＆翌日入金比較",
+      "meta_description": "月額会員費や回数券でカード決済比率が非常に高いパーソナルジム向けに、3.24%契約から1.98%プランへの切替削減額を試算します。",
+      "preset_sales_man": 250,
+      "preset_cashless_ratio": 85,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "yoga-fitness-studio-pos",
+      "status": "queued",
+      "industry_label": "ヨガスタジオ・小規模フィットネス",
+      "title": "ヨガスタジオ（月商130万円）の物販＆ドロップイン決済手数料シミュレーター",
+      "meta_description": "体験レッスン・物販・回数券が混在するヨガスタジオ向けに、レジ機能と決済手数料のバランスが良い主要4社を比較試算します。",
+      "preset_sales_man": 130,
+      "preset_cashless_ratio": 75,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "pharmacy-otc-retail-cashless",
+      "status": "queued",
+      "industry_label": "個人調剤薬局・漢方薬局",
+      "title": "個人薬局・漢方相談店（月商320万円）のOTC・窓口カード手数料最適化ガイド",
+      "meta_description": "処方箋窓口や健康食品物販でカード・電子マネー利用が増えている薬局向けに、中小事業者向け料率の年間削減額を試算します。",
+      "preset_sales_man": 320,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "eyewear-hearing-aid-shop",
+      "status": "queued",
+      "industry_label": "眼鏡店・補聴器専門店",
+      "title": "眼鏡・補聴器専門店（月商280万円）の高額カード決済手数料3.24%→1.98%試算",
+      "meta_description": "1件数万円〜数十万円のカード決済が発生する眼鏡店・補聴器店向けに、手数料率差が年間利益に与えるインパクトを数値化します。",
+      "preset_sales_man": 280,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "home-care-private-service-pay",
+      "status": "queued",
+      "industry_label": "訪問介護・看護（自費サービス）",
+      "title": "訪問介護・福祉の自費サービス向け｜出張対応キャッシュレス決済手数料比較",
+      "meta_description": "ご家族への請求回収の手間を減らしたい自費介護・保険外サービス向けに、持ち運び可能な決済端末の年間コストを試算します。",
+      "preset_sales_man": 100,
+      "preset_cashless_ratio": 45,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "flower-shop-seasonal-pos",
+      "status": "queued",
+      "industry_label": "花屋・フラワーショップ",
+      "title": "花屋・フラワーショップ（月商140万円）の繁忙期対応POSレジ＆決済手数料比較",
+      "meta_description": "母の日やクリスマスに会計が集中する花屋向けに、普段の固定費を抑えつつ繁忙期の回転を上げられる決済サービスを試算します。",
+      "preset_sales_man": 140,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "vintage-clothing-reuse-shop",
+      "status": "queued",
+      "industry_label": "古着屋・ヴィンテージリユースショップ",
+      "title": "古着屋・リユース店（月商180万円）のEC併用POS＆カード手数料損益分岐試算",
+      "meta_description": "一点物在庫が多く店頭とネット販売を両立したい古着屋向けに、在庫管理POSと1.98%低料率プランの年間実質負担を比較します。",
+      "preset_sales_man": 180,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "liquor-wine-shop-cashless",
+      "status": "queued",
+      "industry_label": "ワインショップ・地酒専門店",
+      "title": "酒屋・ワインショップ（月商240万円）のキャッシュレス決済手数料見直し試算",
+      "meta_description": "贈答用・まとめ購入で客単価が上がりやすい酒類専門店向けに、旧来の3.24%契約から中小プランへ見直した場合の年間削減額を試算します。",
+      "preset_sales_man": 240,
+      "preset_cashless_ratio": 60,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "independent-bookstore-pos",
+      "status": "queued",
+      "industry_label": "独立系書店・ブックカフェ",
+      "title": "独立系書店・ブックカフェ（月商95万円）の無料POSレジ＆決済手数料比較",
+      "meta_description": "利益率がタイトな個人書店にとって手数料0.5%の差は重大です。月間カード決済66万円分岐ラインを踏まえた最安プランを試算します。",
+      "preset_sales_man": 95,
+      "preset_cashless_ratio": 60,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "handmade-craft-zakka-store",
+      "status": "queued",
+      "industry_label": "ハンドメイド・クラフト雑貨店",
+      "title": "クラフト雑貨店（月商100万円）の委託販売POS＆キャッシュレス決済比較",
+      "meta_description": "作家別の売上集計が必要な雑貨店・セレクトショップ向けに、POS連携機能と年間決済コストのバランスを30秒で試算します。",
+      "preset_sales_man": 100,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "bicycle-cycle-shop-cashless",
+      "status": "queued",
+      "industry_label": "サイクルショップ・スポーツ自転車店",
+      "title": "自転車店（月商300万円）の高額車体カード決済手数料＆損益分岐シミュレーター",
+      "meta_description": "電動アシスト車やロードバイクなど高額決済が続く自転車店向けに、1.98%プランへの切替で年間いくら手残りが増えるか試算します。",
+      "preset_sales_man": 300,
+      "preset_cashless_ratio": 60,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "outdoor-fishing-gear-shop",
+      "status": "queued",
+      "industry_label": "アウトドア・釣り具専門店",
+      "title": "アウトドア・釣り具店（月商260万円）のPOS在庫連携＆カード手数料比較",
+      "meta_description": "品番数と客単価がともに大きいアウトドア・釣り具店向けに、EC連動POSと低料率1.98%プランの実質負担を試算します。",
+      "preset_sales_man": 260,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "pet-food-goods-retail-store",
+      "status": "queued",
+      "industry_label": "ペットフード・用品専門店",
+      "title": "ペット用品店（月商160万円）の定期購入×店頭キャッシュレス決済手数料比較",
+      "meta_description": "リピート率が高いペットフード・用品店向けに、店頭決済とネット通販の相性が良い主要4社の年間コストを比較します。",
+      "preset_sales_man": 160,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "souvenir-local-specialty-shop",
+      "status": "queued",
+      "industry_label": "お土産店・観光物産ショップ",
+      "title": "観光お土産店（月商380万円）のインバウンド対応決済＆手数料損益分岐試算",
+      "meta_description": "国内外の観光客が訪れるお土産・物産店向けに、多ブランド決済端末と中小事業者1.98%プランの年間削減額を試算します。",
+      "preset_sales_man": 380,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "english-language-school-pay",
+      "status": "queued",
+      "industry_label": "英会話・語学スクール",
+      "title": "個人英会話スクール（月商120万円）の教材・月謝キャッシュレス決済手数料比較",
+      "meta_description": "口座振替からクレジットカード決済への移行を検討する語学スクール向けに、月額0円・低料率プランの年間実質負担を比較します。",
+      "preset_sales_man": 120,
+      "preset_cashless_ratio": 75,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "music-piano-school-cashless",
+      "status": "queued",
+      "industry_label": "ピアノ・音楽教室",
+      "title": "ピアノ・音楽教室（月商80万円）の月謝カード決済導入コストシミュレーター",
+      "meta_description": "現金月謝の回収や管理を効率化したい個人音楽教室向けに、固定費0円プランの年間手数料と入金サイクルを試算します。",
+      "preset_sales_man": 80,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "cram-school-tutoring-fee",
+      "status": "queued",
+      "industry_label": "個人学習塾・個別指導塾",
+      "title": "個人学習塾（月商170万円）の季節講習費カード決済手数料＆損益分岐ガイド",
+      "meta_description": "夏期・冬期講習で一時的に高額決済が増える個人塾向けに、年間手数料負担を最小化する決済サービスの選び方を試算します。",
+      "preset_sales_man": 170,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "dance-ballet-studio-payment",
+      "status": "queued",
+      "industry_label": "ダンス・バレエスタジオ",
+      "title": "ダンス・バレエスタジオ（月商110万円）の体験・チケット決済手数料比較",
+      "meta_description": "発表会費やドロップインチケットの支払いをスマート化したいスタジオ向けに、主要4サービスの年間実質コストを試算します。",
+      "preset_sales_man": 110,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "cooking-baking-class-cashless",
+      "status": "queued",
+      "industry_label": "料理教室・パン教室",
+      "title": "料理教室・パン教室（月商65万円）の初期費用0円キャッシュレス決済シミュレーター",
+      "meta_description": "自宅やスタジオで開催する小規模教室向けに、月間カード決済66万円未満で最も負担の少ない月額0円プランを比較します。",
+      "preset_sales_man": 65,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "pottery-craft-workshop-pos",
+      "status": "queued",
+      "industry_label": "陶芸・ガラス・クラフト体験工房",
+      "title": "陶芸・体験工房（月商130万円）の当日追加焼成・物販カード決済手数料比較",
+      "meta_description": "観光客の予約外物販やオプション料金の回収が多い体験工房向けに、扱いやすい決済端末と年間実質負担額を試算します。",
+      "preset_sales_man": 130,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "indoor-golf-school-cashless",
+      "status": "queued",
+      "industry_label": "インドアゴルフ・レッスンスタジオ",
+      "title": "インドアゴルフ（月商260万円）の体験・物販・会費カード手数料損益分岐試算",
+      "meta_description": "客単価が高くカード決済比率80%に近いインドアゴルフ施設向けに、1.98%プランと月額0円プランの年間コスト差を算出します。",
+      "preset_sales_man": 260,
+      "preset_cashless_ratio": 80,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "kids-sports-school-payment",
+      "status": "queued",
+      "industry_label": "キッズスポーツ・体操教室",
+      "title": "キッズスポーツ教室（月商150万円）の入会金・ユニフォーム代カード決済比較",
+      "meta_description": "保護者の支払い利便性を高めつつ事務負担を削減したいスポーツ教室向けに、主要4サービスの年間実質コストを試算します。",
+      "preset_sales_man": 150,
+      "preset_cashless_ratio": 60,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "programming-robot-school-pay",
+      "status": "queued",
+      "industry_label": "子どもプログラミング・ロボット教室",
+      "title": "プログラミング教室（月商140万円）の教材キット・受講料決済手数料比較",
+      "meta_description": "初回教材費などまとまったカード決済が発生する教室向けに、中小事業者向けプランでの年間手数料負担を試算します。",
+      "preset_sales_man": 140,
+      "preset_cashless_ratio": 75,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "auto-repair-inspection-garage",
+      "status": "queued",
+      "industry_label": "自動車整備・車検・鈑金工場",
+      "title": "自動車整備・車検工場（月商400万円）のカード決済手数料3.24%→1.98%削減試算",
+      "meta_description": "1台あたり数万円〜十数万円のカード決済が発生する整備工場向けに、手数料見直しによる年間利益改善額を30秒で試算します。",
+      "preset_sales_man": 400,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "car-coating-detailing-shop",
+      "status": "queued",
+      "industry_label": "カーコーティング・洗車専門店",
+      "title": "カーコーティング専門店（月商220万円）の高額決済手数料＆翌日入金比較",
+      "meta_description": "1台5万円〜20万円の高単価施工が多いコーティング店向けに、1.98%低料率プランと最短翌日入金サービスの損益分岐を試算します。",
+      "preset_sales_man": 220,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "used-car-dealer-accessory-pay",
+      "status": "queued",
+      "industry_label": "中古車販売店（諸費用・オプション決済）",
+      "title": "中古車販売店の諸費用・ナビ等オプション向けカード決済手数料シミュレーター",
+      "meta_description": "手付金やオプション品にカード決済を導入したい小規模販売店向けに、年間決済高に応じた実質コストと入金サイクルを比較します。",
+      "preset_sales_man": 350,
+      "preset_cashless_ratio": 45,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://paygate.smaregi.jp/",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "cleaning-laundry-shop-pos",
+      "status": "queued",
+      "industry_label": "個人クリーニング店・宅配リペア",
+      "title": "クリーニング店（月商110万円）の少額キャッシュレス決済＆手数料損益分岐試算",
+      "meta_description": "現金数えの手間を減らしつつ手数料負担を抑えたいクリーニング店向けに、月間カード決済66万円分岐点をもとに比較します。",
+      "preset_sales_man": 110,
+      "preset_cashless_ratio": 50,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "shoe-bag-repair-shop-cashless",
+      "status": "queued",
+      "industry_label": "靴修理・合鍵・バッグリペア店",
+      "title": "靴修理・合鍵ショップ（月商90万円）の省スペース決済端末＆手数料比較",
+      "meta_description": "小さなカウンターで営業するリペア店向けに、固定費0円でタッチ決済に強い端末と年間コスト目安を30秒で試算します。",
+      "preset_sales_man": 90,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "smartphone-pc-repair-shop",
+      "status": "queued",
+      "industry_label": "スマホ・パソコン修理専門店",
+      "title": "スマホ・PC修理店（月商190万円）の修理代金カード決済手数料＆損益分岐試算",
+      "meta_description": "画面修理やバッテリー交換で急な高額会計が多い修理店向けに、即日導入しやすい決済端末と1.98%プランの差額を試算します。",
+      "preset_sales_man": 190,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "house-cleaning-service-mobile",
+      "status": "queued",
+      "industry_label": "ハウスクリーニング・家事代行",
+      "title": "ハウスクリーニング（月商130万円）の訪問先スマホ決済手数料＆翌日入金比較",
+      "meta_description": "エアコン掃除や水回りクリーニングの訪問現場でそのままカード決済を受け付けたい事業者向けに、年間コストと入金速度を試算します。",
+      "preset_sales_man": 130,
+      "preset_cashless_ratio": 60,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "photo-studio-freelance-camera",
+      "status": "queued",
+      "industry_label": "フォトスタジオ・出張カメラマン",
+      "title": "フォトスタジオ（月商160万円）の撮影料・アルバム代カード決済手数料比較",
+      "meta_description": "七五三やウェディング前撮りなど季節変動が大きい写真館向けに、固定費リスクを抑えた決済サービスの年間実質負担を試算します。",
+      "preset_sales_man": 160,
+      "preset_cashless_ratio": 75,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "handyman-junk-removal-mobile",
+      "status": "queued",
+      "industry_label": "便利屋・不用品回収・遺品整理",
+      "title": "便利屋・不用品回収（月商180万円）の現地カード決済手数料＆入金スピード比較",
+      "meta_description": "現金の手持ちがない顧客の機会損失を防ぎたい出張サービス業向けに、審査が早く持ち運びやすい決済端末を比較試算します。",
+      "preset_sales_man": 180,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "guesthouse-minpaku-local-pay",
+      "status": "queued",
+      "industry_label": "ゲストハウス・民泊運営",
+      "title": "ゲストハウス・民泊（月商140万円）の現地追加課金・物販カード決済比較",
+      "meta_description": "レイトチェックアウトやドリンク販売の決済を省力化したい小規模宿泊施設向けに、主要4サービスの年間実質コストを試算します。",
+      "preset_sales_man": 140,
+      "preset_cashless_ratio": 80,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "boutique-hotel-pension-pos",
+      "status": "queued",
+      "industry_label": "小規模ホテル・ペンション・旅館",
+      "title": "小規模旅館・ペンション（月商320万円）の宿泊費カード手数料見直し試算",
+      "meta_description": "海外客の現地決済が多い旅館・ペンション向けに、3.24%契約から1.98%中小プランへ見直した場合の年間削減額を試算します。",
+      "preset_sales_man": 320,
+      "preset_cashless_ratio": 75,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "campground-glamping-cashless",
+      "status": "queued",
+      "industry_label": "キャンプ場・グランピング施設",
+      "title": "キャンプ場・グランピング（月商280万円）の薪・レンタル品決済＆手数料比較",
+      "meta_description": "週末に会計が集中するアウトドア宿泊施設向けに、屋外回線対応端末と季節変動を踏まえた損益分岐ラインを試算します。",
+      "preset_sales_man": 280,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "vacation-rental-cottage-pay",
+      "status": "queued",
+      "industry_label": "貸別荘・一棟貸しコテージ",
+      "title": "一棟貸し貸別荘（月商160万円）のBBQオプション・現地決済手数料シミュレーター",
+      "meta_description": "宿泊単価が高くカード決済が基本の一棟貸し施設向けに、固定費0円プランと1.98%プランの年間コスト差を比較します。",
+      "preset_sales_man": 160,
+      "preset_cashless_ratio": 85,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "private-sauna-spa-cashless",
+      "status": "queued",
+      "industry_label": "個室サウナ・温浴・スパ施設",
+      "title": "個室サウナ・温浴施設（月商240万円）のキャッシュレス決済＆POS連携試算",
+      "meta_description": "利用料・ドリンク・グッズ販売が重なるサウナ施設向けに、キャッシュレス比率80%想定の年間実質コストを自動計算します。",
+      "preset_sales_man": 240,
+      "preset_cashless_ratio": 80,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "boardgame-shisha-cafe-pos",
+      "status": "queued",
+      "industry_label": "ボードゲームカフェ・シーシャバー",
+      "title": "ボドゲカフェ・シーシャ店（月商130万円）の夜間会計＆キャッシュレス手数料比較",
+      "meta_description": "若年層ゲストが多くキャッシュレス比率が高い体験型カフェ向けに、会計スピードと年間コストの最適解を試算します。",
+      "preset_sales_man": 130,
+      "preset_cashless_ratio": 75,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "rental-space-meeting-room",
+      "status": "queued",
+      "industry_label": "レンタルスペース・貸会議室",
+      "title": "レンタルスペース・貸会議室（月商100万円）の現地延長・備品決済手数料比較",
+      "meta_description": "時間延長やマイク等の備品追加精算をキャッシュレス化したい運営者向けに、初期・月額0円で使える決済サービスを試算します。",
+      "preset_sales_man": 100,
+      "preset_cashless_ratio": 80,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "marche-exhibition-event-sales",
+      "status": "queued",
+      "industry_label": "マルシェ・展示会・即売会出店",
+      "title": "展示会・マルシェ出店向け｜使った月だけ手数料が発生する月額0円決済比較",
+      "meta_description": "月に数回だけイベント出店する作家・事業者向けに、オフシーズンに固定費ゼロで維持できるキャッシュレス決済を試算します。",
+      "preset_sales_man": 50,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "popup-store-short-term-pos",
+      "status": "queued",
+      "industry_label": "ポップアップストア（期間限定店舗）",
+      "title": "ポップアップストア（月商200万円規模）の短期POSレジ＆決済端末比較試算",
+      "meta_description": "百貨店や商業施設での1〜2週間限定出店向けに、導入スピードが速く在庫管理しやすい決済サービスを比較します。",
+      "preset_sales_man": 200,
+      "preset_cashless_ratio": 80,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "freelance-professional-firm-pay",
+      "status": "queued",
+      "industry_label": "士業事務所・コンサル・フリーランス",
+      "title": "個人士業・コンサル向け｜スポット相談料のカード決済手数料＆入金速度比較",
+      "meta_description": "銀行振込の未回収リスクを減らしたい個人事務所向けに、月額0円で即導入できる対面キャッシュレス決済の年間コストを試算します。",
+      "preset_sales_man": 120,
+      "preset_cashless_ratio": 50,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "marriage-agency-bridal-desk",
+      "status": "queued",
+      "industry_label": "結婚相談所・ブライダル相談サロン",
+      "title": "結婚相談所（月商180万円）の入会初期費用カード決済手数料シミュレーター",
+      "meta_description": "入会金や成婚料など1回あたりの決済金額が大きい相談所向けに、3.24%契約から中小低料率プランへの切替効果を試算します。",
+      "preset_sales_man": 180,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "real-estate-agency-initial-fee",
+      "status": "queued",
+      "industry_label": "不動産仲介（賃貸初期費用・仲介手数料）",
+      "title": "不動産仲介会社（月商380万円）の賃貸初期費用カード決済手数料・損益分岐試算",
+      "meta_description": "引越し繁忙期に初期費用のカード払い希望が急増する仲介会社向けに、低料率1.98%プランの実質負担と利益差を試算します。",
+      "preset_sales_man": 380,
+      "preset_cashless_ratio": 40,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "renovation-exterior-contractor",
+      "status": "queued",
+      "industry_label": "小規模リフォーム・内装・外構工務店",
+      "title": "リフォーム・工務店（月商350万円）の追加工事・小修繕カード決済手数料比較",
+      "meta_description": "網戸張替や水回り小修繕の現地カード払いに対応する工務店向けに、月額0円・低料率プランの年間実質コストを試算します。",
+      "preset_sales_man": 350,
+      "preset_cashless_ratio": 35,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "weekend-side-business-50man",
+      "status": "queued",
+      "industry_label": "副業・週末ショップ（月商50万円目安）",
+      "title": "月商50万円の副業・週末店舗はどれが得？キャッシュレス決済の損益分岐試算",
+      "meta_description": "月商50万円規模の小さな商いで月額固定費3,300円を払うべきか、0円プランを選ぶべきかを30秒シミュレーションで明確に判定します。",
+      "preset_sales_man": 50,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "scale-100man-breakeven-border",
+      "status": "queued",
+      "industry_label": "小規模店舗（月商100万円・分岐点手前）",
+      "title": "月商100万円の店舗が知っておきたいカード決済66万円損益分岐ラインの考え方",
+      "meta_description": "キャッシュレス比率が65%を超えたあたりで逆転する「月額0円 vs 1.98%プラン」の境界線を月商100万円モデルで具体的に試算します。",
+      "preset_sales_man": 100,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/"
+      ]
+    },
+    {
+      "slug": "scale-150man-over-breakeven",
+      "status": "queued",
+      "industry_label": "成長中店舗（月商150万円・分岐点突破）",
+      "title": "月商150万円の店舗でキャッシュレス比率60%超なら1.98%プランは年間いくら得か",
+      "meta_description": "月間決済額が66万円ラインを確実に超える月商150万円店舗向けに、月額3,300円を払っても手残りが増える逆転額を自動計算します。",
+      "preset_sales_man": 150,
+      "preset_cashless_ratio": 60,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "scale-250man-multi-terminal",
+      "status": "queued",
+      "industry_label": "複数レジ・中規模店舗（月商250万円）",
+      "title": "月商250万円・複数レジ店舗のキャッシュレス決済手数料＆端末選び試算",
+      "meta_description": "レジ2台体制で売上を伸ばす中規模店舗向けに、POSレジ一体運用と中小低料率1.98%プランの年間実質負担を比較します。",
+      "preset_sales_man": 250,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "scale-400man-high-cashless-80",
+      "status": "queued",
+      "industry_label": "キャッシュレス特化店（月商400万円・比率80%）",
+      "title": "月商400万円・キャッシュレス比率80%の店舗向け｜1.98%プラン乗り換え年間削減額",
+      "meta_description": "年間キャッシュレス決済額が3,800万円規模に達する店舗向けに、3.24%や2.48%から1.98%へ見直した際の大きな差額を試算します。",
+      "preset_sales_man": 400,
+      "preset_cashless_ratio": 80,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "scale-600man-near-cap-strategy",
+      "status": "queued",
+      "industry_label": "繁忙店・人気店（月商600万円規模）",
+      "title": "月商600万円規模の店舗が中小事業者向け低料率プランを選ぶ際の注意点と試算",
+      "meta_description": "年間キャッシュレス決済上限条件に近づく繁盛店向けに、複数サービス比較と実質コスト計算のポイントを30秒で確認します。",
+      "preset_sales_man": 600,
+      "preset_cashless_ratio": 45,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "inbound-tourist-area-shop",
+      "status": "queued",
+      "industry_label": "観光エリア・インバウンド中心店舗",
+      "title": "インバウンド客が多い観光エリア店のカード手数料見直し＆多ブランド端末比較",
+      "meta_description": "海外発行のクレジットカードやタッチ決済が中心の店舗向けに、対応ブランドと1.98%低料率プランのバランスを試算します。",
+      "preset_sales_man": 280,
+      "preset_cashless_ratio": 85,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "switch-from-legacy-374-rate",
+      "status": "queued",
+      "industry_label": "旧来3.74%契約からの乗り換え店舗",
+      "title": "決済手数料3.74%の旧契約を放置している店舗向け｜年間削減額30秒シミュレーター",
+      "meta_description": "数年前に契約したまま3.74%の手数料を払い続けている店舗向けに、中小事業者向け1.98%〜2.50%プランへの見直し削減額を試算します。",
+      "preset_sales_man": 200,
+      "preset_cashless_ratio": 60,
+      "preset_current_mode": "3.74",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments"
+      ]
     }
   ]
 }
