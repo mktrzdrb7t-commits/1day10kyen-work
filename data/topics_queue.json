@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "topics": [
+    {
+      "slug": "hair-salon-cashless-breakeven",
+      "status": "starter",
+      "industry_label": "美容室・ヘアサロン",
+      "title": "美容室（月商180万円前後）のキャッシュレス決済手数料・POSレジ損益分岐シミュレーション",
+      "meta_description": "客単価が高くカード比率60〜75%に達しやすい美容室向けに、月額0円（2.48%）と月額3,300円（1.98%）のどちらが年間手残りを最大化できるか30秒で試算します。",
+      "preset_sales_man": 180,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "personal-cafe-opening-pos",
+      "status": "starter",
+      "industry_label": "個人カフェ・小規模飲食店",
+      "title": "個人カフェ開業（月商90万円目安）で失敗しないキャッシュレス決済＆無料POSレジ費用比較",
+      "meta_description": "開業初期で固定費を抑えたい個人カフェ・喫茶店向けに、月間カード決済66万円の損益分岐ラインをもとに月額0円プランと有料低料率プランの実質負担を比較します。",
+      "preset_sales_man": 90,
+      "preset_cashless_ratio": 50,
+      "preset_current_mode": "0",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "dental-clinic-cashless-switch",
+      "status": "starter",
+      "industry_label": "歯科医院・整体・自由診療クリニック",
+      "title": "歯科・整体クリニックのカード決済手数料3.24%→1.98%乗り換え削減額シミュレーター",
+      "meta_description": "自費診療や回数券で1回あたりの決済単価が高いクリニック・整体院向けに、旧来の3.24%契約から中小事業者向け低料率プランへ見直した場合の年間削減額を試算します。",
+      "preset_sales_man": 280,
+      "preset_cashless_ratio": 55,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://stores.jp/payments",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "izakaya-restaurant-table-pos",
+      "status": "queued",
+      "industry_label": "居酒屋・ディナー飲食店（月商300万円規模）",
+      "title": "居酒屋・レストラン（月商300万円規模）のPOSレジ連携＆キャッシュレス手数料最適化ガイド",
+      "meta_description": "団体会計やテーブル会計が多くカード比率が高い飲食店向けに、レジ締め自動化と1.98%低料率プランの組み合わせによる年間コスト削減額を試算します。",
+      "preset_sales_man": 300,
+      "preset_cashless_ratio": 65,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://paygate.smaregi.jp/",
+        "https://airregi.jp/payment/",
+        "https://stores.jp/payments"
+      ]
+    },
+    {
+      "slug": "nail-eyelash-salon-nextday-payout",
+      "status": "queued",
+      "industry_label": "ネイル・まつエク・個人エステルーム",
+      "title": "個人ネイル・まつエクサロン向け｜初期費用0円・最短翌日入金のキャッシュレス決済比較",
+      "meta_description": "自宅サロンやひとりサロン開業向けに、専用iPad不要・スマホタッチ決済や翌日入金に対応したキャッシュレス決済の年間実質コストを試算します。",
+      "preset_sales_man": 70,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "0",
+      "preset_priority": "cashflow",
+      "primary_sources": [
+        "https://squareup.com/jp/ja/payments",
+        "https://stores.jp/payments",
+        "https://airregi.jp/payment/"
+      ]
+    },
+    {
+      "slug": "apparel-selectshop-ec-pos-sync",
+      "status": "queued",
+      "industry_label": "アパレル・雑貨セレクトショップ",
+      "title": "アパレル・雑貨店（月商220万円）の実店舗POS×ネットショップ在庫連携＆決済手数料比較",
+      "meta_description": "客単価1万円前後でクレジットカード利用率が高いアパレル・雑貨店向けに、1.98%プランへの切り替え効果とEC在庫連携POSの選び方を試算します。",
+      "preset_sales_man": 220,
+      "preset_cashless_ratio": 75,
+      "preset_current_mode": "3.24",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "bakery-patisserie-fast-checkout",
+      "status": "queued",
+      "industry_label": "パン屋・洋菓子店・テイクアウト専門店",
+      "title": "パン屋・洋菓子店（月商160万円）のレジ行列をなくすタッチ決済＆手数料損益分岐ガイド",
+      "meta_description": "少額・高回転のベーカリーやテイクアウト店向けに、タッチ決済スピードと月間決済66万円分岐ラインを踏まえた最適な決済端末を試算します。",
+      "preset_sales_man": 160,
+      "preset_cashless_ratio": 50,
+      "preset_current_mode": "0",
+      "preset_priority": "pos",
+      "primary_sources": [
+        "https://airregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
+        "https://squareup.com/jp/ja/payments"
+      ]
+    },
+    {
+      "slug": "pet-trimming-vet-salon-cashless",
+      "status": "queued",
+      "industry_label": "トリミングサロン・動物病院",
+      "title": "トリミングサロン・動物病院のクレジットカード決済手数料見直しシミュレーター",
+      "meta_description": "客単価8,000円〜3万円でカード決済が主流のペットサロン・動物病院向けに、旧契約（3.24%超）から中小事業者プランへの乗り換え削減額を試算します。",
+      "preset_sales_man": 200,
+      "preset_cashless_ratio": 70,
+      "preset_current_mode": "3.24",
+      "preset_priority": "cost",
+      "primary_sources": [
+        "https://stores.jp/payments",
+        "https://paygate.smaregi.jp/",
+        "https://airregi.jp/payment/"
+      ]
+    }
+  ]
+}

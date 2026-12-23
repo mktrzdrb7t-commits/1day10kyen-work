@@ -1,0 +1,48 @@
+name: Nightly 3-Agent Editorial & Fee Audit
+
+on:
+  # 火・木・土の日本時間 朝05:00（UTC 20:00）に週3回だけ厳選実行（Google大量生成スパム回避設計）
+  schedule:
+    - cron: "0 20 * * 1,3,5"
+  # 手動で今すぐ1回テスト実行したい場合のボタン
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  editorial-audit-and-stage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Step 1 - Run Adversarial Gate Self-Test (Fail-Closed Safety Check)
+        run: python pipeline/run_pipeline.py --self-test
+
+      - name: Step 2 - Audit Official Provider Pricing Pages for Changes
+        run: python pipeline/check_official_fees.py
+
+      - name: Step 3 - Generate & Audit 1 Queued Industry Page via 3 Isolated Agents
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python pipeline/run_pipeline.py --run-queue --max-topics 1
+
+      - name: Step 4 - Bundle Verified Output into Single Sunday Approval Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automated/weekly-verified-pages
+          title: "【日曜10分承認キュー】3役AI監査通過ページ＆公式料金巡回レポート"
+          commit-message: "chore(editorial): add 3-agent verified guide page and fee audit"
+          body: |
+            ## 日曜朝10分 スマホ確認チェックリスト
+            1. `data/latest_fee_audit.json` に公式料金改定の警告（`warning_count > 0`）が出ていないか確認
+            2. `data/weekly_approval_summary.md` で今週合格した記事テーマに違和感がないか確認
+            3. ASP（A8.net等）から案件終了・条件変更メールが来ていないか確認
+            4. 問題なければ下の緑色の **Merge pull request** ボタンを1回タップ → Cloudflare Pages が自動で本番公開します！

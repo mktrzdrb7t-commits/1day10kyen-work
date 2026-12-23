@@ -1,0 +1,212 @@
+from __future__ import annotations
+
+import html
+import json
+import re
+from pathlib import Path
+from typing import Any, Dict, List
+
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+PROVIDERS_PATH = ROOT_DIR / "data" / "providers.json"
+VERIFIED_DIR = ROOT_DIR / "data" / "verified_articles"
+SITE_DIR = ROOT_DIR / "site"
+GUIDES_DIR = SITE_DIR / "guides"
+
+
+def esc(text: Any) -> str:
+    return html.escape(str(text), quote=True)
+
+
+def sync_providers_js(master: Dict[str, Any]) -> None:
+    target = SITE_DIR / "assets" / "providers-data.js"
+    js_payload = (
+        "/* Auto-generated from data/providers.json by pipeline/build_site.py */\n"
+        "window.POS_SIMULATOR_DATA = "
+        + json.dumps(master, ensure_ascii=False, indent=2)
+        + ";\n"
+    )
+    target.write_text(js_payload, encoding="utf-8")
+
+
+def render_guide_html(article: Dict[str, Any], master: Dict[str, Any]) -> str:
+    faq_entities = [
+        {
+            "@type": "Question",
+            "name": f["question"],
+            "acceptedAnswer": {"@type": "Answer", "text": f["answer"]},
+        }
+        for f in article.get("faqs", [])
+    ]
+    faq_json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faq_entities,
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+    summary_lis = "\n".join(f"<li>{esc(pt)}</li>" for pt in article.get("summary_points", []))
+    sections_html = "\n".join(
+        f"<section><h2>{esc(sec['heading'])}</h2><p>{esc(sec['body'])}</p></section>"
+        for sec in article.get("sections", [])
+    )
+    faqs_html = "\n".join(
+        f"<details class='card' style='padding:14px;margin-bottom:10px;'>"
+        f"<summary style='font-weight:700;cursor:pointer;'>Q. {esc(f['question'])}</summary>"
+        f"<p style='margin:10px 0 0;font-size:14px;color:var(--text-muted);'>{esc(f['answer'])}</p>"
+        f"</details>"
+        for f in article.get("faqs", [])
+    )
+    citations_html = "\n".join(
+        f"<li>{esc(c['claim'])} — <a href='{esc(c['source_url'])}' target='_blank' rel='noopener noreferrer'>{esc(c['source_url'])}</a></li>"
+        for c in article.get("citations", [])
+    )
+
+    pr_notice = esc(master["compliance_rules"]["mandatory_pr_disclosure"])
+    disclaimer = esc(master["compliance_rules"]["disclaimer"])
+    verified_date = esc(master["last_verified_date"])
+
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(article['title'])}</title>
+  <meta name="description" content="{esc(article['meta_description'])}" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <script type="application/ld+json">
+{faq_json_ld}
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- Mandatory PR Disclosure enforced at HTML template level -->
+    <div class="pr-bar" role="note" aria-label="広告表記">
+      <div><span class="pr-badge">PR</span>{pr_notice}</div>
+      <div>料金マスター監査日：<span class="tabular">{verified_date}</span></div>
+    </div>
+
+    <header class="site-header">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../index.html">トップ（総合損益分岐シミュレーター）</a> &gt; <span>{esc(article['industry_label'])}専用試算</span>
+      </nav>
+      <h1 class="site-title">{esc(article['title'])}</h1>
+      <p class="site-lead">{esc(article['meta_description'])}</p>
+    </header>
+
+    <main>
+      <section class="card" aria-label="このページの試算要点">
+        <strong style="font-size:14px;">30秒でわかる試算サマリー（{esc(article['industry_label'])}モデルケース）</strong>
+        <ul style="margin:8px 0 0;font-size:14px;">
+          {summary_lis}
+        </ul>
+      </section>
+
+      <!-- Industry-Preset Interactive Calculator -->
+      <div
+        id="simulator-root"
+        data-preset-sales="{int(article.get('preset_sales_man', 180))}"
+        data-preset-ratio="{int(article.get('preset_cashless_ratio', 60))}"
+        data-preset-mode="{esc(article.get('preset_current_mode', '3.24'))}"
+        data-preset-priority="{esc(article.get('preset_priority', 'cost'))}"
+      ></div>
+
+      <article class="article-body card" style="margin-top:24px;">
+        {sections_html}
+
+        <div class="source-box">
+          <strong>参照した公式料金表・一次情報ソース（自動監査照合済み）：</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            {citations_html}
+          </ul>
+        </div>
+      </article>
+
+      <section style="margin-top:24px;" aria-label="よくある質問">
+        <h2 style="font-size:1.15rem;">{esc(article['industry_label'])}の導入でよくある質問（FAQ）</h2>
+        {faqs_html}
+      </section>
+
+      <div style="margin-top:20px;">
+        <a href="../index.html" class="btn-secondary" style="text-decoration:none;display:inline-block;">
+          ← 総合トップページ（全業種シミュレーター）へ戻る
+        </a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>※免責事項：{disclaimer}</p>
+    </footer>
+  </div>
+
+  <script src="../assets/providers-data.js"></script>
+  <script src="../assets/simulator.js"></script>
+</body>
+</html>
+"""
+
+
+def update_index_guides_list(articles: List[Dict[str, Any]], verified_date: str) -> None:
+    index_path = SITE_DIR / "index.html"
+    content = index_path.read_text(encoding="utf-8")
+
+    cards_html = "\n".join(
+        f"          <a class='guide-link-card' href='./guides/{esc(a['slug'])}.html'>"
+        f"<div style='font-size:12px;color:var(--primary);font-weight:700;'>{esc(a['industry_label'])}（初期値：月商{int(a.get('preset_sales_man', 150))}万円・比率{int(a.get('preset_cashless_ratio', 60))}%）</div>"
+        f"<div style='font-weight:700;font-size:14px;margin-top:4px;'>{esc(a['title'])}</div>"
+        f"</a>"
+        for a in articles
+    )
+
+    replacement = f'<div id="guides-list" class="guide-grid">\n{cards_html}\n        </div>'
+    content = re.sub(
+        r'<div id="guides-list" class="guide-grid">.*?</div>',
+        replacement,
+        content,
+        flags=re.DOTALL,
+    )
+    content = re.sub(
+        r'(<span class="tabular" id="verified-date">).*?(</span>)',
+        rf"\g<1>{esc(verified_date)}\g<2>",
+        content,
+    )
+    index_path.write_text(content, encoding="utf-8")
+
+
+def write_sitemap(articles: List[Dict[str, Any]], base_url: str = "https://example.com") -> None:
+    urls = [f"{base_url}/", *[f"{base_url}/guides/{a['slug']}.html" for a in articles]]
+    xml_items = "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in urls)
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{xml_items}\n"
+        "</urlset>\n"
+    )
+    (SITE_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+
+def build_all() -> List[str]:
+    master = json.loads(PROVIDERS_PATH.read_text(encoding="utf-8"))
+    sync_providers_js(master)
+
+    VERIFIED_DIR.mkdir(parents=True, exist_ok=True)
+    GUIDES_DIR.mkdir(parents=True, exist_ok=True)
+
+    articles: List[Dict[str, Any]] = []
+    for json_file in sorted(VERIFIED_DIR.glob("*.json")):
+        article = json.loads(json_file.read_text(encoding="utf-8"))
+        articles.append(article)
+        out_html = GUIDES_DIR / f"{article['slug']}.html"
+        out_html.write_text(render_guide_html(article, master), encoding="utf-8")
+
+    update_index_guides_list(articles, master["last_verified_date"])
+    write_sitemap(articles)
+    return [a["slug"] for a in articles]
+
+
+if __name__ == "__main__":
+    built = build_all()
+    print(f"Built {len(built)} verified guide pages: {', '.join(built)}")
