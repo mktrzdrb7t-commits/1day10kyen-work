@@ -112,6 +112,7 @@
           <span style="font-size:12px;color:var(--text-muted);">※審査期間・業種審査対策のため上位2社の同時確認が推奨されます</span>
         </div>
         <div id="sim-ranking-list"></div>
+        <div id="sim-cross-sell-list"></div>
       </section>
     `;
 
@@ -193,6 +194,16 @@
         const isTop = idx < 2;
         const badgeLabel = idx === 0 ? '最適候補 1位' : idx === 1 ? '同時比較推奨 2位' : `候補 ${idx + 1}位`;
         const targetHref = p.affiliate_url.includes('REPLACE_WITH_') ? p.official_pricing_url : p.affiliate_url;
+        const subActions = Array.isArray(p.sub_actions) ? p.sub_actions.filter((sa) => sa && sa.url && !sa.url.includes('REPLACE_WITH_')) : [];
+        const subActionsHtml = subActions.length > 0 ? `
+          <div class="sub-cta-grid">
+            ${subActions.map((sa) => `
+              <a class="sub-cta-link" href="${escapeHtml(sa.url)}" target="_blank" rel="sponsored noopener noreferrer">
+                ${escapeHtml(sa.label)} →
+              </a>
+            `).join('')}
+          </div>
+        ` : '';
 
         return `
           <article class="provider-card ${isTop ? 'is-top' : ''}">
@@ -222,9 +233,29 @@
             <a class="cta-button" href="${escapeHtml(targetHref)}" target="_blank" rel="sponsored noopener noreferrer">
               ${escapeHtml(p.cta_label)} →
             </a>
+            ${subActionsHtml}
           </article>
         `;
       }).join('');
+
+      const crossSellRoot = document.getElementById('sim-cross-sell-list');
+      const crossSells = Array.isArray(data.cross_sell_offers)
+        ? data.cross_sell_offers.filter((cs) => cs && cs.affiliate_url && !cs.affiliate_url.includes('REPLACE_WITH_'))
+        : [];
+      if (crossSellRoot) {
+        crossSellRoot.innerHTML = crossSells.map((cs) => `
+          <aside class="cross-sell-box" aria-label="関連する店舗DXツール">
+            <div style="margin-bottom:6px;">
+              <span class="rank-tag">${escapeHtml(cs.badge || '関連DX')}</span>
+            </div>
+            <h3 style="margin:4px 0 6px;font-size:1rem;">${escapeHtml(cs.title)}</h3>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);">${escapeHtml(cs.description)}</p>
+            <a class="sub-cta-link" style="width:100%;" href="${escapeHtml(cs.affiliate_url)}" target="_blank" rel="sponsored noopener noreferrer">
+              ${escapeHtml(cs.cta_label)} →
+            </a>
+          </aside>
+        `).join('');
+      }
     }
 
     presetButtons.forEach((btn) => {

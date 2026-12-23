@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/</loc></url>
-  <url><loc>https://example.com/guides/dental-clinic-cashless-switch.html</loc></url>
-  <url><loc>https://example.com/guides/hair-salon-cashless-breakeven.html</loc></url>
-  <url><loc>https://example.com/guides/izakaya-restaurant-table-pos.html</loc></url>
-  <url><loc>https://example.com/guides/personal-cafe-opening-pos.html</loc></url>
+  <url><loc>https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev/</loc></url>
+  <url><loc>https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev/guides/dental-clinic-cashless-switch.html</loc></url>
+  <url><loc>https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev/guides/hair-salon-cashless-breakeven.html</loc></url>
+  <url><loc>https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev/guides/izakaya-restaurant-table-pos.html</loc></url>
+  <url><loc>https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev/guides/personal-cafe-opening-pos.html</loc></url>
 </urlset>

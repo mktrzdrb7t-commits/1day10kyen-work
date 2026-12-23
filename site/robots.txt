@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev/sitemap.xml

@@ -1,5 +1,5 @@
 {
-  "name": "1day10kyen-work",
+  "name": "tenpo-pos-simulator",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site"

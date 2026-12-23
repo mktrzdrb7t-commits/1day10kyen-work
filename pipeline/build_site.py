@@ -176,7 +176,10 @@ def update_index_guides_list(articles: List[Dict[str, Any]], verified_date: str)
     index_path.write_text(content, encoding="utf-8")
 
 
-def write_sitemap(articles: List[Dict[str, Any]], base_url: str = "https://example.com") -> None:
+def write_sitemap(
+    articles: List[Dict[str, Any]],
+    base_url: str = "https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev",
+) -> None:
     urls = [f"{base_url}/", *[f"{base_url}/guides/{a['slug']}.html" for a in articles]]
     xml_items = "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in urls)
     sitemap = (

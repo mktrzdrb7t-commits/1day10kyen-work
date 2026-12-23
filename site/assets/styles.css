@@ -362,6 +362,48 @@ select.field-select {
   opacity: 0.92;
 }
 
+.sub-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (min-width: 640px) {
+  .sub-cta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sub-cta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 12.5px;
+  text-decoration: none;
+  line-height: 1.4;
+  transition: background 0.15s;
+}
+
+.sub-cta-link:hover {
+  background: var(--accent-bg);
+}
+
+.cross-sell-box {
+  background: var(--surface);
+  border: 1px dashed var(--primary);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+
 .table-scroll {
   overflow-x: auto;
 }

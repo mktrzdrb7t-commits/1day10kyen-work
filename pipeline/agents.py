@@ -107,10 +107,14 @@ class WriterAgent:
                 {"claim": "引用した数値主張", "source_url": "公式URL"}
             ],
         }
+        providers_for_llm = [
+            {k: v for k, v in p.items() if k not in ("affiliate_url", "sub_actions")}
+            for p in master["providers"]
+        ]
         return (
             f"{feedback_block}\n"
             f"【対象トピック】\n{json.dumps(topic, ensure_ascii=False, indent=2)}\n\n"
-            f"【単一料金マスター】\n{json.dumps(master['providers'], ensure_ascii=False, indent=2)}\n\n"
+            f"【単一料金マスター】\n{json.dumps(providers_for_llm, ensure_ascii=False, indent=2)}\n\n"
             f"【GROUND_TRUTH_JSON（計算済み確定数値）】\n{json.dumps(math_truth, ensure_ascii=False, indent=2)}\n\n"
             f"【出力JSON形式】\n{json.dumps(schema_hint, ensure_ascii=False, indent=2)}"
         )
