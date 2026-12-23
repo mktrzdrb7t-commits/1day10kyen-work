@@ -12,7 +12,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/",
         "https://squareup.com/jp/ja/payments"
@@ -45,7 +45,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cashflow",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -61,7 +61,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "pos",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://airregi.jp/payment/",
         "https://stores.jp/payments"
       ]
@@ -94,7 +94,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://squareup.com/jp/ja/payments"
       ]
     },
@@ -110,7 +110,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://squareup.com/jp/ja/payments"
       ]
     },
@@ -126,7 +126,7 @@
       "preset_priority": "cost",
       "primary_sources": [
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://airregi.jp/payment/"
       ]
     },
@@ -141,7 +141,7 @@
       "preset_current_mode": "0",
       "preset_priority": "pos",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://airregi.jp/payment/",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -158,7 +158,7 @@
       "preset_priority": "cost",
       "primary_sources": [
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments"
       ]
     },
@@ -173,7 +173,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/"
       ]
@@ -189,7 +189,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "pos",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -205,7 +205,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "pos",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/"
       ]
@@ -239,7 +239,7 @@
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -271,7 +271,7 @@
       "primary_sources": [
         "https://airregi.jp/payment/",
         "https://squareup.com/jp/ja/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -287,7 +287,7 @@
       "primary_sources": [
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -302,7 +302,7 @@
       "preset_priority": "cost",
       "primary_sources": [
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://squareup.com/jp/ja/payments"
       ]
     },
@@ -319,7 +319,7 @@
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -365,7 +365,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -382,7 +382,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments"
       ]
     },
@@ -414,7 +414,7 @@
       "preset_priority": "cost",
       "primary_sources": [
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://squareup.com/jp/ja/payments"
       ]
     },
@@ -447,7 +447,7 @@
       "primary_sources": [
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -462,7 +462,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://airregi.jp/payment/"
       ]
     },
@@ -477,7 +477,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://airregi.jp/payment/",
         "https://stores.jp/payments"
       ]
@@ -493,7 +493,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -542,7 +542,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://squareup.com/jp/ja/payments"
       ]
     },
@@ -557,7 +557,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/"
       ]
@@ -590,7 +590,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://airregi.jp/payment/"
       ]
     },
@@ -605,7 +605,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -622,7 +622,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://airregi.jp/payment/"
       ]
     },
@@ -638,7 +638,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://squareup.com/jp/ja/payments"
       ]
     },
@@ -654,7 +654,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments"
       ]
     },
@@ -671,7 +671,7 @@
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -701,7 +701,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -765,7 +765,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -799,7 +799,7 @@
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -813,7 +813,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -830,7 +830,7 @@
       "preset_priority": "cashflow",
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments"
       ]
     },
@@ -846,7 +846,7 @@
       "preset_priority": "cashflow",
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://airregi.jp/payment/"
       ]
     },
@@ -862,7 +862,7 @@
       "preset_priority": "cost",
       "primary_sources": [
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://squareup.com/jp/ja/payments"
       ]
     },
@@ -894,7 +894,7 @@
       "preset_priority": "cashflow",
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments"
       ]
     },
@@ -927,7 +927,7 @@
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -973,7 +973,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/"
       ]
@@ -989,7 +989,7 @@
       "preset_current_mode": "0",
       "preset_priority": "pos",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://squareup.com/jp/ja/payments",
         "https://airregi.jp/payment/"
       ]
@@ -1007,7 +1007,7 @@
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -1021,7 +1021,7 @@
       "preset_current_mode": "0",
       "preset_priority": "pos",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/"
       ]
@@ -1087,7 +1087,7 @@
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -1117,7 +1117,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -1133,7 +1133,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://squareup.com/jp/ja/payments"
       ]
@@ -1151,7 +1151,7 @@
       "primary_sources": [
         "https://squareup.com/jp/ja/payments",
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -1183,7 +1183,7 @@
       "primary_sources": [
         "https://airregi.jp/payment/",
         "https://stores.jp/payments",
-        "https://smaregi.jp/payment/"
+        "https://paygate.smaregi.jp/"
       ]
     },
     {
@@ -1197,7 +1197,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/"
       ]
@@ -1213,7 +1213,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "pos",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/"
       ]
@@ -1229,7 +1229,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/"
       ]
@@ -1245,7 +1245,7 @@
       "preset_current_mode": "3.24",
       "preset_priority": "pos",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/"
       ]
@@ -1262,7 +1262,7 @@
       "preset_priority": "pos",
       "primary_sources": [
         "https://airregi.jp/payment/",
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments"
       ]
     },
@@ -1277,7 +1277,7 @@
       "preset_current_mode": "3.74",
       "preset_priority": "cost",
       "primary_sources": [
-        "https://smaregi.jp/payment/",
+        "https://paygate.smaregi.jp/",
         "https://stores.jp/payments",
         "https://airregi.jp/payment/",
         "https://squareup.com/jp/ja/payments"

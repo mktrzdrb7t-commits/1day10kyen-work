@@ -159,25 +159,61 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
 """
 
 
+def _render_guide_card(a: Dict[str, Any]) -> str:
+    return (
+        f"          <a class='guide-link-card' href='./guides/{esc(a['slug'])}.html'>"
+        f"<span style='display:block;font-size:12px;color:var(--primary);font-weight:700;'>"
+        f"{esc(a['industry_label'])}（初期値：月商{int(a.get('preset_sales_man', 150))}万円・比率{int(a.get('preset_cashless_ratio', 60))}%）"
+        f"</span>"
+        f"<span style='display:block;font-weight:700;font-size:14px;margin-top:4px;'>{esc(a['title'])}</span>"
+        f"</a>"
+    )
+
+
 def update_index_guides_list(articles: List[Dict[str, Any]], verified_date: str, asset_ver: str = "1") -> None:
     index_path = SITE_DIR / "index.html"
     content = index_path.read_text(encoding="utf-8")
 
-    cards_html = "\n".join(
-        f"          <a class='guide-link-card' href='./guides/{esc(a['slug'])}.html'>"
-        f"<div style='font-size:12px;color:var(--primary);font-weight:700;'>{esc(a['industry_label'])}（初期値：月商{int(a.get('preset_sales_man', 150))}万円・比率{int(a.get('preset_cashless_ratio', 60))}%）</div>"
-        f"<div style='font-weight:700;font-size:14px;margin-top:4px;'>{esc(a['title'])}</div>"
-        f"</a>"
-        for a in articles
-    )
+    primary_articles = articles[:8]
+    extra_articles = articles[8:]
+    primary_html = "\n".join(_render_guide_card(a) for a in primary_articles)
 
-    replacement = f'<div id="guides-list" class="guide-grid">\n{cards_html}\n        </div>'
-    content = re.sub(
-        r'<div id="guides-list" class="guide-grid">.*?</div>',
-        replacement,
-        content,
-        flags=re.DOTALL,
+    more_block = ""
+    if extra_articles:
+        extra_html = "\n".join(_render_guide_card(a) for a in extra_articles)
+        more_block = (
+            f"\n        <details class=\"card\" style=\"margin-top:12px;padding:14px;\">\n"
+            f"          <summary style=\"cursor:pointer;font-weight:700;font-size:14px;\">"
+            f"さらに他の業種別シミュレーターを見る（残り{len(extra_articles)}業種・全{len(articles)}業種）"
+            f"</summary>\n"
+            f"          <div class=\"guide-grid\" style=\"margin-top:12px;\">\n{extra_html}\n          </div>\n"
+            f"        </details>"
+        )
+
+    replacement = (
+        f"<!-- GUIDES_LIST_START -->\n"
+        f"        <div id=\"guides-list\" class=\"guide-grid\">\n{primary_html}\n        </div>{more_block}\n"
+        f"        <!-- GUIDES_LIST_END -->"
     )
+    if "<!-- GUIDES_LIST_START -->" in content and "<!-- GUIDES_LIST_END -->" in content:
+        content = re.sub(
+            r"<!-- GUIDES_LIST_START -->.*?<!-- GUIDES_LIST_END -->",
+            replacement,
+            content,
+            flags=re.DOTALL,
+        )
+    else:
+        content = re.sub(
+            r'<section[^>]*aria-label="業種別・売上規模別の専用シミュレーター一覧">.*?</section>',
+            (
+                '<section style="margin-top:28px;" aria-label="業種別・売上規模別の専用シミュレーター一覧">\n'
+                '        <h2 style="font-size:1.15rem;">業種・売上規模別の専用損益分岐ガイド（AI監査済み）</h2>\n'
+                f"        {replacement}\n"
+                "      </section>"
+            ),
+            content,
+            flags=re.DOTALL,
+        )
     content = re.sub(
         r'(<span class="tabular" id="verified-date">).*?(</span>)',
         rf"\g<1>{esc(verified_date)}\g<2>",

@@ -508,7 +508,7 @@ dialog.policy-dialog::backdrop {
 }
 
 @media print {
-  .preset-strip, .action-toolbar, .cta-button, .sub-cta-grid, .cross-sell-box, .site-footer button {
+  .preset-strip, .action-toolbar, .cta-button, .site-footer button {
     display: none !important;
   }
   body {
