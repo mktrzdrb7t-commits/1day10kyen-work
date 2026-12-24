@@ -60,6 +60,7 @@
         <a href="#calculator-section">損益分岐試算</a>
         <a href="#case-notes">見直し実例・根拠</a>
         <a href="#faq-guides">よくある質問・業種別</a>
+        <a href="./about.html">運営方針</a>
       </div>
       <span class="nav-pr-pill"><span class="pr-badge">PR</span>広告を含みます</span>
     </div>
@@ -202,26 +203,14 @@
         ※免責事項：本シミュレーションは各社公開の中小事業者向けプラン（Visa/Mastercard等）を基準とした概算試算です。業種・年間キャッシュレス決済高・審査結果・QR/電子マネー比率等により実際の適用料率は異なります。お申し込み前に必ず各公式サイトの最新料金表・規約をご確認ください。
       </p>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-150);margin-top:var(--space-200);">
-        <button type="button" class="btn-secondary" onclick="document.getElementById('policy-dialog').showModal()">
-          運営方針・広告表記について
-        </button>
+        <nav aria-label="フッターリンク" style="display:flex;flex-wrap:wrap;gap:var(--space-150);">
+          <a href="./about.html" class="btn-secondary" style="text-decoration:none;">運営方針・試算基準</a>
+          <a href="./privacy.html" class="btn-secondary" style="text-decoration:none;">プライバシーポリシー・免責事項</a>
+        </nav>
         <span>店舗DX損益ラボ</span>
       </div>
     </footer>
   </main>
-
-  <dialog id="policy-dialog" class="policy-dialog">
-    <h2 style="font-family:var(--font-serif);margin-top:0;font-size:1.15rem;">運営方針・広告表記について</h2>
-    <p style="font-size:13.5px;color:var(--ink-soft);">
-      1. <strong style="color:var(--ink);">広告表記（景品表示法遵守）：</strong>当サイトは各決済事業者の正規アフィリエイトプログラム（Dairin・A8.net・バリューコマース・アクセストレード等）に参加しており、全ページに「[PR]」表記を明示しています。
-    </p>
-    <p style="font-size:13.5px;color:var(--ink-soft);">
-      2. <strong style="color:var(--ink);">料金情報の更新方針：</strong>掲載している手数料率・月額固定費は各社公式サイトの公開情報を基準に管理し、定期的な内容確認と更新を行っています。
-    </p>
-    <form method="dialog" style="text-align:right;margin-top:var(--space-250);">
-      <button type="submit" class="btn-secondary">閉じる</button>
-    </form>
-  </dialog>
 
   <script src="./assets/providers-data.js?v=75cf2bc9"></script>
   <script src="./assets/simulator.js?v=75cf2bc9"></script>

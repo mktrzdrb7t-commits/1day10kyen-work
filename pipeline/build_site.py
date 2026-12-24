@@ -175,6 +175,14 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
 
     <footer class="site-footer">
       <p>※免責事項：{disclaimer}</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-150);margin-top:var(--space-150);">
+        <nav aria-label="フッターリンク" style="display:flex;flex-wrap:wrap;gap:var(--space-200);">
+          <a href="../index.html" style="color:var(--ink-soft);text-decoration:underline;">トップページ</a>
+          <a href="../about.html" style="color:var(--ink-soft);text-decoration:underline;">運営方針・試算基準</a>
+          <a href="../privacy.html" style="color:var(--ink-soft);text-decoration:underline;">プライバシーポリシー・免責事項</a>
+        </nav>
+        <span>店舗DX損益ラボ</span>
+      </div>
     </footer>
   </main>
 
@@ -256,7 +264,12 @@ def write_sitemap(
     articles: List[Dict[str, Any]],
     base_url: str = "https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev",
 ) -> None:
-    urls = [f"{base_url}/", *[f"{base_url}/guides/{a['slug']}.html" for a in articles]]
+    urls = [
+        f"{base_url}/",
+        f"{base_url}/about.html",
+        f"{base_url}/privacy.html",
+        *[f"{base_url}/guides/{a['slug']}.html" for a in articles],
+    ]
     xml_items = "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in urls)
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -265,6 +278,15 @@ def write_sitemap(
         "</urlset>\n"
     )
     (SITE_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+
+def sync_static_policy_pages(asset_ver: str) -> None:
+    for fname in ("about.html", "privacy.html"):
+        p = SITE_DIR / fname
+        if p.exists():
+            txt = p.read_text(encoding="utf-8")
+            txt = re.sub(r'(\./assets/styles\.css)(?:\?v=[a-f0-9]+)?', rf"\1?v={asset_ver}", txt)
+            p.write_text(txt, encoding="utf-8")
 
 
 def build_all() -> List[str]:
@@ -283,6 +305,7 @@ def build_all() -> List[str]:
         out_html.write_text(render_guide_html(article, master, asset_ver), encoding="utf-8")
 
     update_index_guides_list(articles, master["last_verified_date"], asset_ver)
+    sync_static_policy_pages(asset_ver)
     write_sitemap(articles)
     return [a["slug"] for a in articles]
 
