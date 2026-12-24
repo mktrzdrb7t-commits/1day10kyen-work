@@ -223,7 +223,7 @@ class WriterAgent:
                 },
             ],
             "citations": [
-                {"claim": "スマレジ・PAYGATE 中小事業者プラン 1.98%〜 / 月額3,300円", "source_url": "https://paygate.smaregi.jp/"},
+                {"claim": "スマレジ・PAYGATE 中小事業者プラン 1.98%〜 / 月額3,300円", "source_url": "https://smaregi.jp/payment/"},
                 {"claim": "STORES 決済 スタンダードプラン 月額3,300円 / Visa・Master 1.98%", "source_url": "https://stores.jp/payments"},
                 {"claim": "Airペイ ディスカウントプログラム 2.48%（通常3.24%）/ 月額0円", "source_url": "https://airregi.jp/payment/"},
                 {"claim": "Square 中小事業者向け決済手数料 2.50%（通常3.25%）/ 月額0円", "source_url": "https://squareup.com/jp/ja/payments"},
@@ -312,8 +312,12 @@ class HallucinationAuditorAgent:
 
         if self.client and self.client.is_configured:
             math_truth = compute_ground_truth_math(topic, master)
+            providers_for_llm = [
+                {k: v for k, v in p.items() if k not in ("affiliate_url", "sub_actions")}
+                for p in master["providers"]
+            ]
             prompt = (
-                f"【MASTER_PROVIDERS】\n{json.dumps(master['providers'], ensure_ascii=False, indent=2)}\n\n"
+                f"【MASTER_PROVIDERS】\n{json.dumps(providers_for_llm, ensure_ascii=False, indent=2)}\n\n"
                 f"【GROUND_TRUTH_JSON】\n{json.dumps(math_truth, ensure_ascii=False, indent=2)}\n\n"
                 f"【DRAFT_JSON】\n{json.dumps(draft, ensure_ascii=False, indent=2)}"
             )

@@ -1,7 +1,7 @@
 /* Auto-generated from data/providers.json by pipeline/build_site.py */
 window.POS_SIMULATOR_DATA = {
-  "schema_version": "1.0.0",
-  "last_verified_date": "2026-12-21",
+  "schema_version": "1.1.0",
+  "last_verified_date": "2026-12-23",
   "breakeven_monthly_card_yen": 660000,
   "compliance_rules": {
     "mandatory_pr_disclosure": "[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。",
@@ -32,9 +32,19 @@ window.POS_SIMULATOR_DATA = {
       "pos_strength": true,
       "cashflow_strength": false,
       "highlight_tag": "高機能POS『スマレジ』連携＆レシート印刷一体型端末でレジ業務を自動化",
-      "official_pricing_url": "https://paygate.smaregi.jp/",
-      "affiliate_url": "https://px.a8.net/svt/ejp?a8mat=REPLACE_WITH_SMAREGI_CODE",
-      "cta_label": "[PR] スマレジ・PAYGATEの無料資料・端末0円条件を確認する",
+      "official_pricing_url": "https://smaregi.jp/payment/",
+      "affiliate_url": "https://smaregi.jp/lp/payment05/?_by=OpI1Nfco.1TKzWfUlnI&utm_source=dairin&utm_campaign=pg&utm_medium=affiliate&argument=3WnqeVVP&dmai=a64acf4e108caa",
+      "cta_label": "[PR] スマレジ・PAYGATE（1.98%〜・端末キャンペーン）を無料問い合わせで確認",
+      "sub_actions": [
+        {
+          "label": "[PR] まずはPOSレジ『スマレジ』の無料サービス資料（PDF）をダウンロード",
+          "url": "https://smaregi.jp/lp/al_general04/?_by=OpI1Nfco.3umXEkshsL&utm_source=dairin&utm_campaign=sw&utm_medium=affiliate&argument=3WnqeVVP&dmai=a639acad57be79"
+        },
+        {
+          "label": "[PR] 自店に合う構成・導入費用をプロに聞く（無料オンライン相談・ショールーム予約）",
+          "url": "https://smaregi.jp/lp/online/?_by=OpI1Nfco.mInVhfb5Vd&utm_source=dairin&utm_campaign=sw&utm_medium=affiliate&argument=3WnqeVVP&dmai=a639acad57be79"
+        }
+      ],
       "comparison_role": "月間カード決済66万円以上の店舗・POSレジ一体運用したい店舗の本命①"
     },
     {
@@ -99,6 +109,16 @@ window.POS_SIMULATOR_DATA = {
       "affiliate_url": "https://px.a8.net/svt/ejp?a8mat=REPLACE_WITH_SQUARE_CODE",
       "cta_label": "[PR] Squareの無料アカウントを3分で作成する（初期・月額0円）",
       "comparison_role": "資金繰り（翌日入金）重視・審査スピード重視・滑り止めアカウント確保の必須候補"
+    }
+  ],
+  "cross_sell_offers": [
+    {
+      "id": "smaregi_timecard",
+      "badge": "店舗DX 同時見直し推奨",
+      "title": "レジ導入・見直しと一緒に「シフト作成・勤怠集計」も自動化しませんか？",
+      "description": "POSレジ『スマレジ』とシームレスに連携するクラウド勤怠管理『スマレジ・タイムカード』。紙タイムカードの集計やシフト調整の手間を削減したい店舗オーナー向けの無料サービス資料です。",
+      "cta_label": "[PR] スマレジ・タイムカードの無料サービス資料（PDF）をダウンロード",
+      "affiliate_url": "https://timecard.smaregi.jp/lp/versatility03/?_by=OpI1Nfco.aScXRLOBkt&utm_source=dairin&utm_medium=affiliate&utm_campaign=timecard&argument=3WnqeVVP&dmai=a68142d36272dc"
     }
   ]
 };

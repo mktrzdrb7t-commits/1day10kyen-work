@@ -64,9 +64,9 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
         for sec in article.get("sections", [])
     )
     faqs_html = "\n".join(
-        f"<details class='card' style='padding:14px;margin-bottom:10px;'>"
-        f"<summary style='font-weight:700;cursor:pointer;'>Q. {esc(f['question'])}</summary>"
-        f"<p style='margin:10px 0 0;font-size:14px;color:var(--text-muted);'>{esc(f['answer'])}</p>"
+        f"<details class='faq-item'>"
+        f"<summary>Q. {esc(f['question'])}</summary>"
+        f"<p>{esc(f['answer'])}</p>"
         f"</details>"
         for f in article.get("faqs", [])
     )
@@ -84,73 +84,105 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(article['title'])}</title>
+  <title>{esc(article['title'])}｜店舗DX損益ラボ</title>
   <meta name="description" content="{esc(article['meta_description'])}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/styles.css?v={asset_ver}" />
   <script type="application/ld+json">
 {faq_json_ld}
   </script>
 </head>
 <body>
-  <div class="container">
+  <nav class="top-nav" aria-label="サイトナビゲーション">
+    <div class="top-nav-inner">
+      <a href="../index.html" class="brand-mark">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="m19 9-5 5-4-4-3 3" />
+          </svg>
+        </span>
+        <span>店舗DX損益ラボ</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">総合トップ</a>
+        <a href="#calculator-section">専用シミュレーター</a>
+        <a href="#ranking-section">比較ランキング</a>
+      </div>
+      <span class="nav-pr-pill"><span class="pr-badge">PR</span>広告を含みます</span>
+    </div>
+  </nav>
+
+  <header class="hero-banner" style="padding:26px 16px 38px;">
+    <div class="hero-inner">
+      <div class="hero-meta-row">
+        <nav aria-label="パンくずリスト" style="font-size:12px;">
+          <a href="../index.html" style="color:#ffd166;text-decoration:none;font-weight:700;">トップ</a>
+          <span style="opacity:0.7;margin:0 6px;">/</span>
+          <span>{esc(article['industry_label'])}専用試算</span>
+        </nav>
+        <span>料金監査日：<strong class="tabular">{verified_date}</strong></span>
+      </div>
+      <h1 class="hero-title" style="font-size:clamp(1.35rem,2.8vw,1.9rem);margin-bottom:10px;">{esc(article['title'])}</h1>
+      <p class="hero-lead" style="margin-bottom:0;">{esc(article['meta_description'])}</p>
+    </div>
+  </header>
+
+  <main class="container container-overlap">
     <!-- Mandatory PR Disclosure enforced at HTML template level -->
     <div class="pr-bar" role="note" aria-label="広告表記">
       <div><span class="pr-badge">PR</span>{pr_notice}</div>
-      <div>料金マスター監査日：<span class="tabular">{verified_date}</span></div>
+      <div>初期セット：月商{int(article.get('preset_sales_man', 180))}万円・比率{int(article.get('preset_cashless_ratio', 60))}%</div>
     </div>
 
-    <header class="site-header">
-      <nav class="breadcrumb" aria-label="パンくずリスト">
-        <a href="../index.html">トップ（総合損益分岐シミュレーター）</a> &gt; <span>{esc(article['industry_label'])}専用試算</span>
-      </nav>
-      <h1 class="site-title">{esc(article['title'])}</h1>
-      <p class="site-lead">{esc(article['meta_description'])}</p>
-    </header>
+    <section class="card" aria-label="このページの試算要点">
+      <span class="section-kicker">30-SECOND SUMMARY</span>
+      <h2 style="font-size:1.05rem;margin:2px 0 10px;">{esc(article['industry_label'])}モデルケースの試算要点</h2>
+      <ul style="margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px;">
+        {summary_lis}
+      </ul>
+    </section>
 
-    <main>
-      <section class="card" aria-label="このページの試算要点">
-        <strong style="font-size:14px;">30秒でわかる試算サマリー（{esc(article['industry_label'])}モデルケース）</strong>
-        <ul style="margin:8px 0 0;font-size:14px;">
-          {summary_lis}
+    <!-- Industry-Preset Interactive Calculator -->
+    <div
+      id="simulator-root"
+      data-preset-sales="{int(article.get('preset_sales_man', 180))}"
+      data-preset-ratio="{int(article.get('preset_cashless_ratio', 60))}"
+      data-preset-mode="{esc(article.get('preset_current_mode', '3.24'))}"
+      data-preset-priority="{esc(article.get('preset_priority', 'cost'))}"
+    ></div>
+
+    <article class="article-body card" style="margin-top:26px;">
+      {sections_html}
+
+      <div class="source-box">
+        <strong>参照した公式料金表・一次情報ソース（自動監査照合済み）：</strong>
+        <ul style="margin:6px 0 0;padding-left:18px;">
+          {citations_html}
         </ul>
-      </section>
-
-      <!-- Industry-Preset Interactive Calculator -->
-      <div
-        id="simulator-root"
-        data-preset-sales="{int(article.get('preset_sales_man', 180))}"
-        data-preset-ratio="{int(article.get('preset_cashless_ratio', 60))}"
-        data-preset-mode="{esc(article.get('preset_current_mode', '3.24'))}"
-        data-preset-priority="{esc(article.get('preset_priority', 'cost'))}"
-      ></div>
-
-      <article class="article-body card" style="margin-top:24px;">
-        {sections_html}
-
-        <div class="source-box">
-          <strong>参照した公式料金表・一次情報ソース（自動監査照合済み）：</strong>
-          <ul style="margin:6px 0 0;padding-left:18px;">
-            {citations_html}
-          </ul>
-        </div>
-      </article>
-
-      <section style="margin-top:24px;" aria-label="よくある質問">
-        <h2 style="font-size:1.15rem;">{esc(article['industry_label'])}の導入でよくある質問（FAQ）</h2>
-        {faqs_html}
-      </section>
-
-      <div style="margin-top:20px;">
-        <a href="../index.html" class="btn-secondary" style="text-decoration:none;display:inline-block;">
-          ← 総合トップページ（全業種シミュレーター）へ戻る
-        </a>
       </div>
-    </main>
+    </article>
+
+    <section style="margin-top:28px;" aria-label="よくある質問">
+      <div class="section-heading-wrap" style="margin-top:10px;">
+        <span class="section-kicker">FAQ</span>
+        <h2 class="section-title">{esc(article['industry_label'])}の導入でよくある質問</h2>
+      </div>
+      {faqs_html}
+    </section>
+
+    <div style="margin-top:22px;">
+      <a href="../index.html" class="btn-secondary" style="text-decoration:none;">
+        ← 総合トップページ（全業種シミュレーター）へ戻る
+      </a>
+    </div>
 
     <footer class="site-footer">
       <p>※免責事項：{disclaimer}</p>
     </footer>
-  </div>
+  </main>
 
   <script src="../assets/providers-data.js?v={asset_ver}"></script>
   <script src="../assets/simulator.js?v={asset_ver}"></script>
@@ -162,10 +194,11 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
 def _render_guide_card(a: Dict[str, Any]) -> str:
     return (
         f"          <a class='guide-link-card' href='./guides/{esc(a['slug'])}.html'>"
-        f"<span style='display:block;font-size:12px;color:var(--primary);font-weight:700;'>"
-        f"{esc(a['industry_label'])}（初期値：月商{int(a.get('preset_sales_man', 150))}万円・比率{int(a.get('preset_cashless_ratio', 60))}%）"
+        f"<span style='display:inline-block;font-size:11.5px;color:var(--primary);font-weight:800;'>"
+        f"{esc(a['industry_label'])}（月商{int(a.get('preset_sales_man', 150))}万円・比率{int(a.get('preset_cashless_ratio', 60))}%）"
         f"</span>"
-        f"<span style='display:block;font-weight:700;font-size:14px;margin-top:4px;'>{esc(a['title'])}</span>"
+        f"<span style='display:block;font-weight:700;font-size:14px;line-height:1.45;'>{esc(a['title'])}</span>"
+        f"<span style='display:block;font-size:12px;color:var(--primary);font-weight:700;margin-top:2px;'>この条件で30秒試算する →</span>"
         f"</a>"
     )
 
