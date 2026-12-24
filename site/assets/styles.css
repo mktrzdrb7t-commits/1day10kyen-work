@@ -150,9 +150,11 @@ h1, h2, h3 {
   .grid-12 {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
+  .col-span-4 { grid-column: span 4; }
   .col-span-5 { grid-column: span 5; }
   .col-span-6 { grid-column: span 6; }
   .col-span-7 { grid-column: span 7; }
+  .col-span-8 { grid-column: span 8; }
 }
 
 /* Top-Bottom Canonical Header (44px+ touch targets) */
@@ -258,7 +260,222 @@ h1, h2, h3 {
   padding-right: var(--space-075);
 }
 
-/* Spacious Editorial Hero (7/5 12-column split on Expanded+) */
+/* Compact Above-the-Fold Page Header (Puts Workbench Inside First Screen) */
+.compact-header {
+  background: var(--bg-paper);
+  border-bottom: 1px solid var(--border);
+  padding-block: var(--space-250) var(--space-300);
+}
+
+.compact-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-100) var(--space-300);
+  margin-bottom: var(--space-100);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.compact-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: var(--space-0) var(--space-0) var(--space-100);
+  color: var(--ink);
+  word-break: auto-phrase;
+}
+
+.compact-title em {
+  font-style: normal;
+  background: linear-gradient(transparent 68%, color-mix(in srgb, var(--accent) 22%, transparent) 68%);
+  padding-inline: var(--space-025);
+}
+
+.compact-sub {
+  margin: var(--space-0);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100) var(--space-300);
+  align-items: center;
+}
+
+/* Supporting Pane Workbench (Sticky Left Controls + Right Live Dashboard) */
+.workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gutter);
+  align-items: start;
+}
+
+@media (min-width: 840px) {
+  .workbench-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .pane-controls {
+    grid-column: span 4;
+    position: sticky;
+    top: 72px;
+  }
+  .pane-results {
+    grid-column: span 8;
+  }
+}
+
+.control-pane-card {
+  background: var(--surface);
+  border-top: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: var(--space-250);
+  box-shadow: var(--shadow-paper);
+  display: grid;
+  gap: var(--space-250);
+}
+
+.control-pane-head {
+  padding-bottom: var(--space-150);
+  border-bottom: 1px solid var(--border);
+}
+
+.control-pane-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  margin: var(--space-0) var(--space-0) var(--space-050);
+}
+
+.preset-compact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+}
+
+/* Top 3-KPI Summary Strip (Ant Design / Apple HIG KPI-First Hierarchy) */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-150);
+  margin-bottom: var(--space-250);
+}
+
+@media (min-width: 600px) {
+  .kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-200);
+  }
+}
+
+.kpi-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-200);
+  box-shadow: var(--shadow-paper);
+  min-width: 0;
+}
+
+.kpi-card.is-primary {
+  background: var(--positive-bg);
+  border-left: 4px solid var(--positive);
+}
+
+.kpi-card-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: var(--space-050);
+}
+
+.kpi-card-num {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.kpi-card.is-primary .kpi-card-num {
+  color: var(--positive);
+}
+
+.kpi-card-sub {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  margin-top: var(--space-050);
+  line-height: 1.45;
+}
+
+/* Progressive Disclosure Segmented Tabs (44px+ touch targets) */
+.result-tabs {
+  display: flex;
+  gap: var(--space-050);
+  padding: var(--space-050);
+  background: var(--surface-tint);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-250);
+  overflow-x: auto;
+}
+
+.result-tab-btn {
+  appearance: none;
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: var(--space-100) var(--space-150);
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.result-tab-btn:hover {
+  color: var(--ink);
+}
+
+.result-tab-btn[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow-paper);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.more-providers-toggle {
+  margin-top: var(--space-200);
+}
+
+.more-providers-toggle summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: var(--space-150) var(--space-200);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-paper);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--brand);
+  cursor: pointer;
+  list-style: none;
+}
+
+.more-providers-toggle summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-providers-toggle[open] summary {
+  margin-bottom: var(--space-200);
+}
+
+/* Sunlit Editorial Hero (kept for sub-guide pages) */
 .editorial-hero {
   background: var(--bg-paper);
   border-bottom: 1px solid var(--border);
@@ -1374,6 +1591,9 @@ details.faq-item p {
 @media (min-width: 600px) {
   .guide-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .col-span-6 .guide-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
