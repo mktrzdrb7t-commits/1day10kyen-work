@@ -7,8 +7,8 @@
   <meta name="description" content="開業初期で固定費を抑えたい個人カフェ・喫茶店向けに、月間カード決済66万円の損益分岐ラインをもとに月額0円プランと有料低料率プランの実質負担を比較します。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v=90f769ff" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css?v=5f693f69" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,49 +38,43 @@
   <nav class="top-nav" aria-label="サイトナビゲーション">
     <div class="top-nav-inner">
       <a href="../index.html" class="brand-mark">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 3v18h18" />
-            <path d="m19 9-5 5-4-4-3 3" />
-          </svg>
-        </span>
-        <span>店舗DX損益ラボ</span>
+        <span class="brand-name">店舗DX損益ラボ</span>
+        <span class="brand-sub">中小店舗のための決済・POSコスト実務試算</span>
       </a>
       <div class="nav-links">
         <a href="../index.html">総合トップ</a>
-        <a href="#calculator-section">専用シミュレーター</a>
-        <a href="#ranking-section">比較ランキング</a>
+        <a href="#calculator-section">専用試算</a>
+        <a href="#ranking-section">比較結果</a>
       </div>
       <span class="nav-pr-pill"><span class="pr-badge">PR</span>広告を含みます</span>
     </div>
   </nav>
 
-  <header class="hero-banner" style="padding:26px 16px 38px;">
-    <div class="hero-inner">
-      <div class="hero-meta-row">
+  <header class="editorial-hero" style="padding:26px 20px 30px;">
+    <div class="editorial-hero-inner">
+      <div class="hero-dateline" style="margin-bottom:16px;">
         <nav aria-label="パンくずリスト" style="font-size:12px;">
-          <a href="../index.html" style="color:#ffd166;text-decoration:none;font-weight:700;">トップ</a>
-          <span style="opacity:0.7;margin:0 6px;">/</span>
-          <span>個人カフェ・小規模飲食店専用試算</span>
+          <a href="../index.html" style="color:var(--brand);text-decoration:none;font-weight:700;">トップ</a>
+          <span style="margin:0 6px;color:var(--ink-faint);">/</span>
+          <span>個人カフェ・小規模飲食店の試算ガイド</span>
         </nav>
-        <span>料金監査日：<strong class="tabular">2026-12-23</strong></span>
+        <span>公式料金確認日：<strong class="tabular">2026-12-23</strong></span>
       </div>
-      <h1 class="hero-title" style="font-size:clamp(1.35rem,2.8vw,1.9rem);margin-bottom:10px;">個人カフェ開業（月商90万円目安）で失敗しないキャッシュレス決済＆無料POSレジ費用比較</h1>
+      <h1 class="hero-title" style="font-size:clamp(1.38rem,2.7vw,1.9rem);margin-bottom:10px;">個人カフェ開業（月商90万円目安）で失敗しないキャッシュレス決済＆無料POSレジ費用比較</h1>
       <p class="hero-lead" style="margin-bottom:0;">開業初期で固定費を抑えたい個人カフェ・喫茶店向けに、月間カード決済66万円の損益分岐ラインをもとに月額0円プランと有料低料率プランの実質負担を比較します。</p>
     </div>
   </header>
 
-  <main class="container container-overlap">
+  <main class="container">
     <!-- Mandatory PR Disclosure enforced at HTML template level -->
     <div class="pr-bar" role="note" aria-label="広告表記">
-      <div><span class="pr-badge">PR</span>[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。</div>
-      <div>初期セット：月商90万円・比率50%</div>
+      <div><span class="pr-badge" style="margin-right:6px;">PR</span>[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。</div>
+      <div>初期設定：月商90万円・比率50%</div>
     </div>
 
     <section class="card" aria-label="このページの試算要点">
-      <span class="section-kicker">30-SECOND SUMMARY</span>
-      <h2 style="font-size:1.05rem;margin:2px 0 10px;">個人カフェ・小規模飲食店モデルケースの試算要点</h2>
-      <ul style="margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px;">
+      <h2 style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 10px;">個人カフェ・小規模飲食店モデルケースの要点</h2>
+      <ul style="margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px;color:var(--ink-soft);">
         <li>個人カフェ・小規模飲食店（月商90万円・キャッシュレス比率50%想定）の月間カード決済額は約45万円です。</li>
 <li>月商90万円・キャッシュレス比率50%（月間決済額 約45万円）の個人カフェ・小規模飲食店では、月間カード決済額が損益分岐ラインの66万円未満となるため、月額固定費0円のAirペイ（2.48%ディスカウント適用時）やSquare（2.50%中小条件適用時）から始める方が、月額3,300円プランより年間約12,600円固定費負担を抑えられる試算になります。</li>
 <li>新規開業フェーズでは初期費用・月額0円プランで固定費リスクをゼロにし、月66万円到達時に見直す手順が堅実です。</li>
@@ -102,7 +96,7 @@
 <section><h2>個人カフェ・小規模飲食店の新規開業時に押さえるべき端末選びと審査スケジュール</h2><p>新規開業時は店舗内装やメニュー準備と並行して決済審査を進める必要があり、オープン日に端末が間に合わない事態は避けなければなりません。まずオンライン登録だけで最短当日からスマホタッチ決済・カード決済に対応できるSquare（初期・月額0円）を開業前に確保し、並行してQR・交通系電子マネーまで幅広くカバーできるAirペイの端末無償キャンペーンを申し込む二段構えが小規模開業の定石です。開業後に売上が伸びて月間カード決済額が66万円を超えた段階で、1.98%プランへの移行を再試算してください。</p></section>
 
       <div class="source-box">
-        <strong>参照した公式料金表・一次情報ソース（自動監査照合済み）：</strong>
+        <strong>参照した各社公式料金ページ（一次情報）：</strong>
         <ul style="margin:6px 0 0;padding-left:18px;">
           <li>スマレジ・PAYGATE 中小事業者プラン 1.98%〜 / 月額3,300円 — <a href='https://smaregi.jp/payment/' target='_blank' rel='noopener noreferrer'>https://smaregi.jp/payment/</a></li>
 <li>STORES 決済 スタンダードプラン 月額3,300円 / Visa・Master 1.98% — <a href='https://stores.jp/payments' target='_blank' rel='noopener noreferrer'>https://stores.jp/payments</a></li>
@@ -112,18 +106,18 @@
       </div>
     </article>
 
-    <section style="margin-top:28px;" aria-label="よくある質問">
-      <div class="section-heading-wrap" style="margin-top:10px;">
-        <span class="section-kicker">FAQ</span>
-        <h2 class="section-title">個人カフェ・小規模飲食店の導入でよくある質問</h2>
+    <section style="margin-top:32px;" aria-label="よくあるご質問">
+      <div class="chapter-head" style="margin-top:12px;">
+        <span class="chapter-num">FAQ</span>
+        <h2 class="chapter-title">個人カフェ・小規模飲食店の導入でよくあるご質問</h2>
       </div>
       <details class='faq-item'><summary>Q. 個人カフェ・小規模飲食店でも中小事業者向けプラン（1.98%や2.48%〜2.50%）の対象になりますか？</summary><p>中小企業庁の中小企業定義や年間キャッシュレス決済高（例：Squareは年間3,000万円未満など）、新規導入条件等を満たす店舗が対象となります。上場企業やフランチャイズ一部形態など対象外条件があるため、必ず各公式サイトの適用要件をご確認ください。</p></details>
 <details class='faq-item'><summary>Q. 決済端末代や振込手数料も含めて比較するにはどうすればよいですか？</summary><p>AirペイやSquareは振込手数料0円、STORES 決済はスタンダードプラン（月額3,300円）で端末無償・入金10万円以上で振込手数料0円、スマレジ・PAYGATEはキャンペーン適用でマルチ端末0円条件があります。最新のキャンペーン実施状況は各社の公式資料にてご確認ください。</p></details>
     </section>
 
-    <div style="margin-top:22px;">
+    <div style="margin-top:24px;">
       <a href="../index.html" class="btn-secondary" style="text-decoration:none;">
-        ← 総合トップページ（全業種シミュレーター）へ戻る
+        ← 総合トップページへ戻る
       </a>
     </div>
 
@@ -132,7 +126,7 @@
     </footer>
   </main>
 
-  <script src="../assets/providers-data.js?v=90f769ff"></script>
-  <script src="../assets/simulator.js?v=90f769ff"></script>
+  <script src="../assets/providers-data.js?v=5f693f69"></script>
+  <script src="../assets/simulator.js?v=5f693f69"></script>
 </body>
 </html>

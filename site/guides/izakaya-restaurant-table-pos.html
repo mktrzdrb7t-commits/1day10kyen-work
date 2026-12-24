@@ -7,8 +7,8 @@
   <meta name="description" content="団体会計やテーブル会計が多くカード比率が高い飲食店向けに、レジ締め自動化と1.98%低料率プランの組み合わせによる年間コスト削減額を試算します。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v=90f769ff" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css?v=5f693f69" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,49 +38,43 @@
   <nav class="top-nav" aria-label="サイトナビゲーション">
     <div class="top-nav-inner">
       <a href="../index.html" class="brand-mark">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 3v18h18" />
-            <path d="m19 9-5 5-4-4-3 3" />
-          </svg>
-        </span>
-        <span>店舗DX損益ラボ</span>
+        <span class="brand-name">店舗DX損益ラボ</span>
+        <span class="brand-sub">中小店舗のための決済・POSコスト実務試算</span>
       </a>
       <div class="nav-links">
         <a href="../index.html">総合トップ</a>
-        <a href="#calculator-section">専用シミュレーター</a>
-        <a href="#ranking-section">比較ランキング</a>
+        <a href="#calculator-section">専用試算</a>
+        <a href="#ranking-section">比較結果</a>
       </div>
       <span class="nav-pr-pill"><span class="pr-badge">PR</span>広告を含みます</span>
     </div>
   </nav>
 
-  <header class="hero-banner" style="padding:26px 16px 38px;">
-    <div class="hero-inner">
-      <div class="hero-meta-row">
+  <header class="editorial-hero" style="padding:26px 20px 30px;">
+    <div class="editorial-hero-inner">
+      <div class="hero-dateline" style="margin-bottom:16px;">
         <nav aria-label="パンくずリスト" style="font-size:12px;">
-          <a href="../index.html" style="color:#ffd166;text-decoration:none;font-weight:700;">トップ</a>
-          <span style="opacity:0.7;margin:0 6px;">/</span>
-          <span>居酒屋・ディナー飲食店（月商300万円規模）専用試算</span>
+          <a href="../index.html" style="color:var(--brand);text-decoration:none;font-weight:700;">トップ</a>
+          <span style="margin:0 6px;color:var(--ink-faint);">/</span>
+          <span>居酒屋・ディナー飲食店（月商300万円規模）の試算ガイド</span>
         </nav>
-        <span>料金監査日：<strong class="tabular">2026-12-23</strong></span>
+        <span>公式料金確認日：<strong class="tabular">2026-12-23</strong></span>
       </div>
-      <h1 class="hero-title" style="font-size:clamp(1.35rem,2.8vw,1.9rem);margin-bottom:10px;">居酒屋・レストラン（月商300万円規模）のPOSレジ連携＆キャッシュレス手数料最適化ガイド</h1>
+      <h1 class="hero-title" style="font-size:clamp(1.38rem,2.7vw,1.9rem);margin-bottom:10px;">居酒屋・レストラン（月商300万円規模）のPOSレジ連携＆キャッシュレス手数料最適化ガイド</h1>
       <p class="hero-lead" style="margin-bottom:0;">団体会計やテーブル会計が多くカード比率が高い飲食店向けに、レジ締め自動化と1.98%低料率プランの組み合わせによる年間コスト削減額を試算します。</p>
     </div>
   </header>
 
-  <main class="container container-overlap">
+  <main class="container">
     <!-- Mandatory PR Disclosure enforced at HTML template level -->
     <div class="pr-bar" role="note" aria-label="広告表記">
-      <div><span class="pr-badge">PR</span>[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。</div>
-      <div>初期セット：月商300万円・比率65%</div>
+      <div><span class="pr-badge" style="margin-right:6px;">PR</span>[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。</div>
+      <div>初期設定：月商300万円・比率65%</div>
     </div>
 
     <section class="card" aria-label="このページの試算要点">
-      <span class="section-kicker">30-SECOND SUMMARY</span>
-      <h2 style="font-size:1.05rem;margin:2px 0 10px;">居酒屋・ディナー飲食店（月商300万円規模）モデルケースの試算要点</h2>
-      <ul style="margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px;">
+      <h2 style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 10px;">居酒屋・ディナー飲食店（月商300万円規模）モデルケースの要点</h2>
+      <ul style="margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px;color:var(--ink-soft);">
         <li>月商300万円・キャッシュレス決済比率65%の居酒屋では、月間カード決済額が1,950,000円（年間23,400,000円）に達します。</li>
 <li>カード決済額が月間660,000円の損益分岐点を超えているため、月額固定費3,300円を支払っても1.98%の低料率プラン（スマレジ・PAYGATE、STORES 決済）を選ぶ方が年間負担を大幅に抑えられます。</li>
 <li>従来型料率3.24%と比較して、1.98%プランの導入により年間で最大255,240円のコスト削減が可能です。</li>
@@ -103,7 +97,7 @@
 <section><h2>POSレジ連携と決済端末の特徴・選び方</h2><p>居酒屋運営では、ホールスタッフのテーブル会計やレジ締めの効率化が不可欠です。スマレジ・PAYGATEは高機能POS『スマレジ』連携とレシート印刷一体型端末でレジ業務を自動化できます。STORES 決済はスタンダードプラン契約で決済端末が無償となり、ネットショップ在庫連携にも強みを持っています。Airペイは月額固定費0円、振込手数料0円で対応決済ブランド数が国内最大級（無料POS『Airレジ』連携）という特徴があり、Squareは月額0円＆最短翌営業日入金で資金繰りや審査スピードを重視する店舗に適しています。STORES 決済の端末については、スタンダードプラン契約により無償で提供されます。</p></section>
 
       <div class="source-box">
-        <strong>参照した公式料金表・一次情報ソース（自動監査照合済み）：</strong>
+        <strong>参照した各社公式料金ページ（一次情報）：</strong>
         <ul style="margin:6px 0 0;padding-left:18px;">
           <li>スマレジ・PAYGATEの中小事業者プランは月額3,300円、カード決済手数料率1.98%です。 — <a href='https://smaregi.jp/payment/' target='_blank' rel='noopener noreferrer'>https://smaregi.jp/payment/</a></li>
 <li>STORES 決済のスタンダードプランは月額3,300円、カード決済手数料率1.98%です。 — <a href='https://stores.jp/payments' target='_blank' rel='noopener noreferrer'>https://stores.jp/payments</a></li>
@@ -112,18 +106,18 @@
       </div>
     </article>
 
-    <section style="margin-top:28px;" aria-label="よくある質問">
-      <div class="section-heading-wrap" style="margin-top:10px;">
-        <span class="section-kicker">FAQ</span>
-        <h2 class="section-title">居酒屋・ディナー飲食店（月商300万円規模）の導入でよくある質問</h2>
+    <section style="margin-top:32px;" aria-label="よくあるご質問">
+      <div class="chapter-head" style="margin-top:12px;">
+        <span class="chapter-num">FAQ</span>
+        <h2 class="chapter-title">居酒屋・ディナー飲食店（月商300万円規模）の導入でよくあるご質問</h2>
       </div>
       <details class='faq-item'><summary>Q. 月商300万円の居酒屋で1.98%プランを選ぶべき理由は？</summary><p>月間カード決済額が1,950,000円（損益分岐点である660,000円を大きく超過）となるため、月額固定費3,300円を支払っても手数料率が1.98%と低いプランを選ぶ方が、年間トータルの決済コストを大幅に抑えられるためです。</p></details>
 <details class='faq-item'><summary>Q. 月額0円のAirペイやSquareと、月額3,300円のスマレジ・PAYGATEやSTORES 決済はどちらがお得ですか？</summary><p>月間カード決済額が660,000円を超える規模の店舗では、手数料率の差（1.98% vs 2.48%〜2.50%）による節約効果が月額固定費（3,300円）を上回るため、1.98%プラン（スマレジ・PAYGATE、STORES 決済）の方が年間負担額が安くなります。</p></details>
     </section>
 
-    <div style="margin-top:22px;">
+    <div style="margin-top:24px;">
       <a href="../index.html" class="btn-secondary" style="text-decoration:none;">
-        ← 総合トップページ（全業種シミュレーター）へ戻る
+        ← 総合トップページへ戻る
       </a>
     </div>
 
@@ -132,7 +126,7 @@
     </footer>
   </main>
 
-  <script src="../assets/providers-data.js?v=90f769ff"></script>
-  <script src="../assets/simulator.js?v=90f769ff"></script>
+  <script src="../assets/providers-data.js?v=5f693f69"></script>
+  <script src="../assets/simulator.js?v=5f693f69"></script>
 </body>
 </html>
