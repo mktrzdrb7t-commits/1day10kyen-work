@@ -85,6 +85,8 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(article['title'])}｜店舗DX損益ラボ</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="theme-color" content="#1c3d5a" />
   <meta name="description" content="{esc(article['meta_description'])}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
