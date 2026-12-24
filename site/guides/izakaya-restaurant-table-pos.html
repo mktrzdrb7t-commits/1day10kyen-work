@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v=5f693f69" />
+  <link rel="stylesheet" href="../assets/styles.css?v=a7146c90" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +36,7 @@
 </head>
 <body>
   <nav class="top-nav" aria-label="サイトナビゲーション">
-    <div class="top-nav-inner">
+    <div class="layout-frame top-nav-inner">
       <a href="../index.html" class="brand-mark">
         <span class="brand-name">店舗DX損益ラボ</span>
         <span class="brand-sub">中小店舗のための決済・POSコスト実務試算</span>
@@ -50,31 +50,31 @@
     </div>
   </nav>
 
-  <header class="editorial-hero" style="padding:26px 20px 30px;">
-    <div class="editorial-hero-inner">
-      <div class="hero-dateline" style="margin-bottom:16px;">
+  <header class="editorial-hero" style="padding-block:var(--space-300) var(--space-400);">
+    <div class="layout-frame">
+      <div class="hero-dateline" style="margin-bottom:var(--space-200);">
         <nav aria-label="パンくずリスト" style="font-size:12px;">
           <a href="../index.html" style="color:var(--brand);text-decoration:none;font-weight:700;">トップ</a>
-          <span style="margin:0 6px;color:var(--ink-faint);">/</span>
+          <span style="margin:0 var(--space-075);color:var(--ink-faint);">/</span>
           <span>居酒屋・ディナー飲食店（月商300万円規模）の試算ガイド</span>
         </nav>
         <span>公式料金確認日：<strong class="tabular">2026-12-23</strong></span>
       </div>
-      <h1 class="hero-title" style="font-size:clamp(1.38rem,2.7vw,1.9rem);margin-bottom:10px;">居酒屋・レストラン（月商300万円規模）のPOSレジ連携＆キャッシュレス手数料最適化ガイド</h1>
+      <h1 class="hero-title" style="font-size:clamp(1.38rem,2.7vw,1.9rem);margin-bottom:var(--space-150);">居酒屋・レストラン（月商300万円規模）のPOSレジ連携＆キャッシュレス手数料最適化ガイド</h1>
       <p class="hero-lead" style="margin-bottom:0;">団体会計やテーブル会計が多くカード比率が高い飲食店向けに、レジ締め自動化と1.98%低料率プランの組み合わせによる年間コスト削減額を試算します。</p>
     </div>
   </header>
 
-  <main class="container">
+  <main class="layout-frame main-content">
     <!-- Mandatory PR Disclosure enforced at HTML template level -->
     <div class="pr-bar" role="note" aria-label="広告表記">
-      <div><span class="pr-badge" style="margin-right:6px;">PR</span>[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。</div>
+      <div><span class="pr-badge" style="margin-right:var(--space-075);">PR</span>[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。</div>
       <div>初期設定：月商300万円・比率65%</div>
     </div>
 
     <section class="card" aria-label="このページの試算要点">
-      <h2 style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 10px;">居酒屋・ディナー飲食店（月商300万円規模）モデルケースの要点</h2>
-      <ul style="margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px;color:var(--ink-soft);">
+      <h2 style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 var(--space-150);">居酒屋・ディナー飲食店（月商300万円規模）モデルケースの要点</h2>
+      <ul style="margin:0;padding-left:var(--space-250);font-size:14px;display:grid;gap:var(--space-100);color:var(--ink-soft);">
         <li>月商300万円・キャッシュレス決済比率65%の居酒屋では、月間カード決済額が1,950,000円（年間23,400,000円）に達します。</li>
 <li>カード決済額が月間660,000円の損益分岐点を超えているため、月額固定費3,300円を支払っても1.98%の低料率プラン（スマレジ・PAYGATE、STORES 決済）を選ぶ方が年間負担を大幅に抑えられます。</li>
 <li>従来型料率3.24%と比較して、1.98%プランの導入により年間で最大255,240円のコスト削減が可能です。</li>
@@ -90,7 +90,7 @@
       data-preset-priority="pos"
     ></div>
 
-    <article class="article-body card" style="margin-top:26px;">
+    <article class="article-body card page-section">
       <section><h2>月商300万円・カード比率65%の居酒屋におけるキャッシュレス決済現状</h2><p>居酒屋・ディナー飲食店において、団体客の宴会会計やテーブル会計の増加に伴いキャッシュレス決済比率は年々高まっています。月商300万円、キャッシュレス決済比率65%の店舗を想定した場合、月間のカード決済額は1,950,000円（年間23,400,000円）となります。従来の決済手数料率3.24%で計算すると、年間コストは758,160円にものぼり、店舗経営の大きな負担となっています。</p></section>
 <section><h2>月額固定費あり（1.98%）と月額0円（2.48%〜2.50%）の損益分岐点分析</h2><p>キャッシュレス決済のコスト最適化において重要となるのが、月額固定費がかかる代わりに手数料率が低いプランと、月額固定費0円で手数料率がやや高いプランの比較です。本シミュレーションにおける損益分岐点は月間カード決済額660,000円です。月商300万円・カード比率65%（月間カード決済額1,950,000円）の店舗はこの損益分岐点を大きく超えているため、月額3,300円の固定費を支払ってでも手数料率1.98%のプランを選択する方が年間負担を軽減できます。</p></section>
 <section><h2>主要決済サービスの年間コスト試算と削減額</h2><p>月商300万円・カード比率65%の条件における各サービスの年間コスト（月額固定費＋決済手数料）は以下の通りです。スマレジ・PAYGATE（中小事業者プラン）およびSTORES 決済（スタンダードプラン）は月額3,300円、カード決済手数料率1.98%で年間コストは502,920円となります。一方、Airペイ（決済手数料ディスカウントプログラム）は月額0円、カード決済手数料率2.48%で年間コストは580,320円、Square（中小事業者向け決済手数料）は月額0円、カード決済手数料率2.50%で年間コストは585,000円となります。従来型料率3.24%の年間コスト758,160円と比較すると、スマレジ・PAYGATEおよびSTORES 決済の導入により最大255,240円の年間コスト削減が実現します。</p></section>
@@ -98,7 +98,7 @@
 
       <div class="source-box">
         <strong>参照した各社公式料金ページ（一次情報）：</strong>
-        <ul style="margin:6px 0 0;padding-left:18px;">
+        <ul style="margin:var(--space-100) 0 0;padding-left:var(--space-250);">
           <li>スマレジ・PAYGATEの中小事業者プランは月額3,300円、カード決済手数料率1.98%です。 — <a href='https://smaregi.jp/payment/' target='_blank' rel='noopener noreferrer'>https://smaregi.jp/payment/</a></li>
 <li>STORES 決済のスタンダードプランは月額3,300円、カード決済手数料率1.98%です。 — <a href='https://stores.jp/payments' target='_blank' rel='noopener noreferrer'>https://stores.jp/payments</a></li>
 <li>Airペイの決済手数料ディスカウントプログラム適用時は手数料率2.48%、月額固定費0円です。 — <a href='https://airregi.jp/payment/' target='_blank' rel='noopener noreferrer'>https://airregi.jp/payment/</a></li>
@@ -106,8 +106,8 @@
       </div>
     </article>
 
-    <section style="margin-top:32px;" aria-label="よくあるご質問">
-      <div class="chapter-head" style="margin-top:12px;">
+    <section class="page-section" aria-label="よくあるご質問">
+      <div class="chapter-head">
         <span class="chapter-num">FAQ</span>
         <h2 class="chapter-title">居酒屋・ディナー飲食店（月商300万円規模）の導入でよくあるご質問</h2>
       </div>
@@ -115,7 +115,7 @@
 <details class='faq-item'><summary>Q. 月額0円のAirペイやSquareと、月額3,300円のスマレジ・PAYGATEやSTORES 決済はどちらがお得ですか？</summary><p>月間カード決済額が660,000円を超える規模の店舗では、手数料率の差（1.98% vs 2.48%〜2.50%）による節約効果が月額固定費（3,300円）を上回るため、1.98%プラン（スマレジ・PAYGATE、STORES 決済）の方が年間負担額が安くなります。</p></details>
     </section>
 
-    <div style="margin-top:24px;">
+    <div style="margin-top:var(--space-300);">
       <a href="../index.html" class="btn-secondary" style="text-decoration:none;">
         ← 総合トップページへ戻る
       </a>
@@ -126,7 +126,7 @@
     </footer>
   </main>
 
-  <script src="../assets/providers-data.js?v=5f693f69"></script>
-  <script src="../assets/simulator.js?v=5f693f69"></script>
+  <script src="../assets/providers-data.js?v=a7146c90"></script>
+  <script src="../assets/simulator.js?v=a7146c90"></script>
 </body>
 </html>

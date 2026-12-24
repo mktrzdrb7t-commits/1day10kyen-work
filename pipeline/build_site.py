@@ -96,7 +96,7 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
 </head>
 <body>
   <nav class="top-nav" aria-label="サイトナビゲーション">
-    <div class="top-nav-inner">
+    <div class="layout-frame top-nav-inner">
       <a href="../index.html" class="brand-mark">
         <span class="brand-name">店舗DX損益ラボ</span>
         <span class="brand-sub">中小店舗のための決済・POSコスト実務試算</span>
@@ -110,31 +110,31 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
     </div>
   </nav>
 
-  <header class="editorial-hero" style="padding:26px 20px 30px;">
-    <div class="editorial-hero-inner">
-      <div class="hero-dateline" style="margin-bottom:16px;">
+  <header class="editorial-hero" style="padding-block:var(--space-300) var(--space-400);">
+    <div class="layout-frame">
+      <div class="hero-dateline" style="margin-bottom:var(--space-200);">
         <nav aria-label="パンくずリスト" style="font-size:12px;">
           <a href="../index.html" style="color:var(--brand);text-decoration:none;font-weight:700;">トップ</a>
-          <span style="margin:0 6px;color:var(--ink-faint);">/</span>
+          <span style="margin:0 var(--space-075);color:var(--ink-faint);">/</span>
           <span>{esc(article['industry_label'])}の試算ガイド</span>
         </nav>
         <span>公式料金確認日：<strong class="tabular">{verified_date}</strong></span>
       </div>
-      <h1 class="hero-title" style="font-size:clamp(1.38rem,2.7vw,1.9rem);margin-bottom:10px;">{esc(article['title'])}</h1>
+      <h1 class="hero-title" style="font-size:clamp(1.38rem,2.7vw,1.9rem);margin-bottom:var(--space-150);">{esc(article['title'])}</h1>
       <p class="hero-lead" style="margin-bottom:0;">{esc(article['meta_description'])}</p>
     </div>
   </header>
 
-  <main class="container">
+  <main class="layout-frame main-content">
     <!-- Mandatory PR Disclosure enforced at HTML template level -->
     <div class="pr-bar" role="note" aria-label="広告表記">
-      <div><span class="pr-badge" style="margin-right:6px;">PR</span>{pr_notice}</div>
+      <div><span class="pr-badge" style="margin-right:var(--space-075);">PR</span>{pr_notice}</div>
       <div>初期設定：月商{int(article.get('preset_sales_man', 180))}万円・比率{int(article.get('preset_cashless_ratio', 60))}%</div>
     </div>
 
     <section class="card" aria-label="このページの試算要点">
-      <h2 style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 10px;">{esc(article['industry_label'])}モデルケースの要点</h2>
-      <ul style="margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px;color:var(--ink-soft);">
+      <h2 style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 var(--space-150);">{esc(article['industry_label'])}モデルケースの要点</h2>
+      <ul style="margin:0;padding-left:var(--space-250);font-size:14px;display:grid;gap:var(--space-100);color:var(--ink-soft);">
         {summary_lis}
       </ul>
     </section>
@@ -148,26 +148,26 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
       data-preset-priority="{esc(article.get('preset_priority', 'cost'))}"
     ></div>
 
-    <article class="article-body card" style="margin-top:26px;">
+    <article class="article-body card page-section">
       {sections_html}
 
       <div class="source-box">
         <strong>参照した各社公式料金ページ（一次情報）：</strong>
-        <ul style="margin:6px 0 0;padding-left:18px;">
+        <ul style="margin:var(--space-100) 0 0;padding-left:var(--space-250);">
           {citations_html}
         </ul>
       </div>
     </article>
 
-    <section style="margin-top:32px;" aria-label="よくあるご質問">
-      <div class="chapter-head" style="margin-top:12px;">
+    <section class="page-section" aria-label="よくあるご質問">
+      <div class="chapter-head">
         <span class="chapter-num">FAQ</span>
         <h2 class="chapter-title">{esc(article['industry_label'])}の導入でよくあるご質問</h2>
       </div>
       {faqs_html}
     </section>
 
-    <div style="margin-top:24px;">
+    <div style="margin-top:var(--space-300);">
       <a href="../index.html" class="btn-secondary" style="text-decoration:none;">
         ← 総合トップページへ戻る
       </a>

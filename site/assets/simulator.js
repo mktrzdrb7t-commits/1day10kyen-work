@@ -154,32 +154,36 @@
           `).join('')}
         </div>
 
-        <div class="sim-dashboard-grid">
-          <section class="sim-inputs-panel" aria-label="売上・決済条件の入力">
+        <div class="grid-12">
+          <section class="sim-inputs-panel col-span-5" aria-label="売上・決済条件の入力">
             <div class="sim-step-label" style="margin-bottom:0;">
               <span class="step-num">2</span>
               <span>お店の月商とキャッシュレス比率を合わせる</span>
             </div>
 
-            <div>
+            <div class="field-group">
               <label class="field-label" for="sim-sales">
                 <span>月間総売上（税込の目安）</span>
                 <output id="out-sales" for="sim-sales" class="tabular">${initSales}万円 / 月</output>
               </label>
-              <input id="sim-sales" type="range" min="40" max="800" step="10" value="${initSales}" />
+              <div class="range-hit-wrap">
+                <input id="sim-sales" type="range" min="40" max="800" step="10" value="${initSales}" />
+              </div>
               <div class="slider-ticks tabular"><span>40万</span><span>200万</span><span>400万</span><span>600万</span><span>800万</span></div>
             </div>
 
-            <div>
+            <div class="field-group">
               <label class="field-label" for="sim-ratio">
                 <span>キャッシュレス決済の割合</span>
                 <output id="out-ratio" for="sim-ratio" class="tabular">${initRatio}%</output>
               </label>
-              <input id="sim-ratio" type="range" min="15" max="95" step="5" value="${initRatio}" />
+              <div class="range-hit-wrap">
+                <input id="sim-ratio" type="range" min="15" max="95" step="5" value="${initRatio}" />
+              </div>
               <div class="slider-ticks tabular"><span>15%</span><span>35%</span><span>55%</span><span>75%</span><span>95%</span></div>
             </div>
 
-            <div>
+            <div class="field-group">
               <label class="field-label" for="sim-mode"><span>現在のご状況</span></label>
               <select id="sim-mode" class="field-select">
                 <option value="3.24" ${initMode === '3.24' ? 'selected' : ''}>既存契約の見直し（3.24%前後を利用中）</option>
@@ -188,7 +192,7 @@
               </select>
             </div>
 
-            <div>
+            <div class="field-group">
               <label class="field-label" for="sim-priority"><span>重視したいポイント</span></label>
               <select id="sim-priority" class="field-select">
                 <option value="cost" ${initPriority === 'cost' ? 'selected' : ''}>年間コスト（手数料＋固定費）を最安にしたい</option>
@@ -198,7 +202,7 @@
             </div>
           </section>
 
-          <div class="verdict-panel">
+          <div class="verdict-panel col-span-7">
             <section class="verdict-hero" aria-live="polite">
               <div class="verdict-top">
                 <span style="font-size:12px;font-weight:700;color:var(--ink-soft);">試算結果の判定</span>
@@ -229,7 +233,7 @@
               </div>
             </section>
 
-            <div class="chart-card">
+            <div class="chart-block">
               <div class="chart-header">
                 <span>月間コストの交差グラフ（分岐点：月66万円）</span>
                 <div class="chart-legend">
@@ -242,7 +246,7 @@
           </div>
         </div>
 
-        <div class="chart-card" style="margin-top:20px;">
+        <div class="chart-block" style="margin-top:var(--space-300);">
           <div class="chart-header">
             <span>年間実質負担額の比較（決済手数料＋月額固定費の1年合計）</span>
             <span style="font-size:11.5px;color:var(--ink-faint);font-weight:500;">棒が短いほど手元に残る金額が増えます</span>
@@ -251,15 +255,15 @@
         </div>
       </div>
 
-      <section id="ranking-section" aria-label="年間実質コスト比較ランキング">
-        <div class="chapter-head" style="margin-top:18px;">
+      <section id="ranking-section" class="page-section" style="margin-top:var(--space-500);" aria-label="年間実質コスト比較ランキング">
+        <div class="chapter-head">
           <span class="chapter-num">01</span>
           <h2 class="chapter-title">この条件に合う決済サービス比較（年間負担の少ない順）</h2>
         </div>
         <p class="chapter-lead">
           決済審査の通過期間やブランド対応の違いによるリスクを避けるため、1位と2位の2社をあわせて比較・資料確認しておく店舗オーナーが多く見られます。
         </p>
-        <div id="sim-ranking-list"></div>
+        <div id="sim-ranking-list" class="provider-list"></div>
         <div id="sim-cross-sell-list"></div>
       </section>
     `;

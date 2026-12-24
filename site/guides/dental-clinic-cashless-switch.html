@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v=5f693f69" />
+  <link rel="stylesheet" href="../assets/styles.css?v=a7146c90" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +36,7 @@
 </head>
 <body>
   <nav class="top-nav" aria-label="サイトナビゲーション">
-    <div class="top-nav-inner">
+    <div class="layout-frame top-nav-inner">
       <a href="../index.html" class="brand-mark">
         <span class="brand-name">店舗DX損益ラボ</span>
         <span class="brand-sub">中小店舗のための決済・POSコスト実務試算</span>
@@ -50,31 +50,31 @@
     </div>
   </nav>
 
-  <header class="editorial-hero" style="padding:26px 20px 30px;">
-    <div class="editorial-hero-inner">
-      <div class="hero-dateline" style="margin-bottom:16px;">
+  <header class="editorial-hero" style="padding-block:var(--space-300) var(--space-400);">
+    <div class="layout-frame">
+      <div class="hero-dateline" style="margin-bottom:var(--space-200);">
         <nav aria-label="パンくずリスト" style="font-size:12px;">
           <a href="../index.html" style="color:var(--brand);text-decoration:none;font-weight:700;">トップ</a>
-          <span style="margin:0 6px;color:var(--ink-faint);">/</span>
+          <span style="margin:0 var(--space-075);color:var(--ink-faint);">/</span>
           <span>歯科医院・整体・自由診療クリニックの試算ガイド</span>
         </nav>
         <span>公式料金確認日：<strong class="tabular">2026-12-23</strong></span>
       </div>
-      <h1 class="hero-title" style="font-size:clamp(1.38rem,2.7vw,1.9rem);margin-bottom:10px;">歯科・整体クリニックのカード決済手数料3.24%→1.98%乗り換え削減額シミュレーター</h1>
+      <h1 class="hero-title" style="font-size:clamp(1.38rem,2.7vw,1.9rem);margin-bottom:var(--space-150);">歯科・整体クリニックのカード決済手数料3.24%→1.98%乗り換え削減額シミュレーター</h1>
       <p class="hero-lead" style="margin-bottom:0;">自費診療や回数券で1回あたりの決済単価が高いクリニック・整体院向けに、旧来の3.24%契約から中小事業者向け低料率プランへ見直した場合の年間削減額を試算します。</p>
     </div>
   </header>
 
-  <main class="container">
+  <main class="layout-frame main-content">
     <!-- Mandatory PR Disclosure enforced at HTML template level -->
     <div class="pr-bar" role="note" aria-label="広告表記">
-      <div><span class="pr-badge" style="margin-right:6px;">PR</span>[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。</div>
+      <div><span class="pr-badge" style="margin-right:var(--space-075);">PR</span>[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。</div>
       <div>初期設定：月商280万円・比率55%</div>
     </div>
 
     <section class="card" aria-label="このページの試算要点">
-      <h2 style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 10px;">歯科医院・整体・自由診療クリニックモデルケースの要点</h2>
-      <ul style="margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px;color:var(--ink-soft);">
+      <h2 style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 var(--space-150);">歯科医院・整体・自由診療クリニックモデルケースの要点</h2>
+      <ul style="margin:0;padding-left:var(--space-250);font-size:14px;display:grid;gap:var(--space-100);color:var(--ink-soft);">
         <li>歯科医院・整体・自由診療クリニック（月商280万円・キャッシュレス比率55%想定）の月間カード決済額は約154万円です。</li>
 <li>月商280万円・キャッシュレス比率55%（月間決済額 約154万円）の歯科医院・整体・自由診療クリニックでは、損益分岐ラインの月66万円を超えているため、月額3,300円の1.98%プラン（スマレジ・PAYGATEやSTORES 決済スタンダードプラン）を選ぶ方が、月額0円プラン（2.48%）より年間約52,800円実質負担を抑えられる試算になります。</li>
 <li>旧来の3.24%契約を利用中の店舗が見直した場合、条件適用で年間最大約193,248円のコスト改善余地があります（適用条件は各公式サイト要確認）。</li>
@@ -90,14 +90,14 @@
       data-preset-priority="cashflow"
     ></div>
 
-    <article class="article-body card" style="margin-top:26px;">
+    <article class="article-body card page-section">
       <section><h2>歯科医院・整体・自由診療クリニックにおける損益分岐ライン（月66万円）の判定結果</h2><p>月商280万円・キャッシュレス比率55%（月間決済額 約154万円）の歯科医院・整体・自由診療クリニックでは、損益分岐ラインの月66万円を超えているため、月額3,300円の1.98%プラン（スマレジ・PAYGATEやSTORES 決済スタンダードプラン）を選ぶ方が、月額0円プラン（2.48%）より年間約52,800円実質負担を抑えられる試算になります。</p></section>
 <section><h2>月商280万円モデルでの主要4社・年間実質コスト試算内訳</h2><p>年間キャッシュレス決済額 18,480,000円（月約154万円）を基準とした年間負担目安（手数料＋月額固定費）は、スマレジ・PAYGATEが約405,504円、STORES 決済（スタンダード）が約405,504円、Airペイが約458,304円、Squareが約462,000円です。ページ上部のシミュレーターで貴店の実際の月商やキャッシュレス比率にスライダーを合わせると、リアルタイムで順位と差額が再計算されます。</p></section>
 <section><h2>高額決済が多い歯科医院・整体・自由診療クリニックにおける入金サイクルと資金繰り対策</h2><p>自由診療や回数券・コース契約など1回あたりの決済単価が数万円に及ぶ歯科医院・整体・自由診療クリニックでは、手数料率の低さだけでなく売上の入金スピードが運転資金の安定に直結します。旧来の3.24%契約から1.98%プラン（スマレジ・PAYGATEやSTORES 決済スタンダード）へ切り替えると年間最大約193,248円の手数料削減が見込めますが、月初の仕入れや人件費支払いに備えて最短翌営業日入金（振込手数料0円）のSquareをサブ端末として併用し、高額決済時のキャッシュフローを平準化する運用も有効です。</p></section>
 
       <div class="source-box">
         <strong>参照した各社公式料金ページ（一次情報）：</strong>
-        <ul style="margin:6px 0 0;padding-left:18px;">
+        <ul style="margin:var(--space-100) 0 0;padding-left:var(--space-250);">
           <li>スマレジ・PAYGATE 中小事業者プラン 1.98%〜 / 月額3,300円 — <a href='https://smaregi.jp/payment/' target='_blank' rel='noopener noreferrer'>https://smaregi.jp/payment/</a></li>
 <li>STORES 決済 スタンダードプラン 月額3,300円 / Visa・Master 1.98% — <a href='https://stores.jp/payments' target='_blank' rel='noopener noreferrer'>https://stores.jp/payments</a></li>
 <li>Airペイ ディスカウントプログラム 2.48%（通常3.24%）/ 月額0円 — <a href='https://airregi.jp/payment/' target='_blank' rel='noopener noreferrer'>https://airregi.jp/payment/</a></li>
@@ -106,8 +106,8 @@
       </div>
     </article>
 
-    <section style="margin-top:32px;" aria-label="よくあるご質問">
-      <div class="chapter-head" style="margin-top:12px;">
+    <section class="page-section" aria-label="よくあるご質問">
+      <div class="chapter-head">
         <span class="chapter-num">FAQ</span>
         <h2 class="chapter-title">歯科医院・整体・自由診療クリニックの導入でよくあるご質問</h2>
       </div>
@@ -115,7 +115,7 @@
 <details class='faq-item'><summary>Q. 決済端末代や振込手数料も含めて比較するにはどうすればよいですか？</summary><p>AirペイやSquareは振込手数料0円、STORES 決済はスタンダードプラン（月額3,300円）で端末無償・入金10万円以上で振込手数料0円、スマレジ・PAYGATEはキャンペーン適用でマルチ端末0円条件があります。最新のキャンペーン実施状況は各社の公式資料にてご確認ください。</p></details>
     </section>
 
-    <div style="margin-top:24px;">
+    <div style="margin-top:var(--space-300);">
       <a href="../index.html" class="btn-secondary" style="text-decoration:none;">
         ← 総合トップページへ戻る
       </a>
@@ -126,7 +126,7 @@
     </footer>
   </main>
 
-  <script src="../assets/providers-data.js?v=5f693f69"></script>
-  <script src="../assets/simulator.js?v=5f693f69"></script>
+  <script src="../assets/providers-data.js?v=a7146c90"></script>
+  <script src="../assets/simulator.js?v=a7146c90"></script>
 </body>
 </html>

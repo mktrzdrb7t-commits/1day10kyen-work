@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=5f693f69" />
+  <link rel="stylesheet" href="./assets/styles.css?v=a7146c90" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,7 +51,7 @@
 </head>
 <body>
   <nav class="top-nav" aria-label="サイトナビゲーション">
-    <div class="top-nav-inner">
+    <div class="layout-frame top-nav-inner">
       <a href="./index.html" class="brand-mark">
         <span class="brand-name">店舗DX損益ラボ</span>
         <span class="brand-sub">中小店舗のための決済・POSコスト実務試算</span>
@@ -67,14 +67,14 @@
   </nav>
 
   <header class="editorial-hero">
-    <div class="editorial-hero-inner">
+    <div class="layout-frame">
       <div class="hero-dateline">
         <span class="hero-category">店舗経営・決済コスト見直しガイド</span>
         <span>公式料金データ確認日：<strong class="tabular" id="verified-date">2026-12-23</strong></span>
       </div>
 
-      <div class="hero-grid">
-        <div>
+      <div class="grid-12">
+        <div class="col-span-7">
           <h1 class="hero-title">
             その決済手数料、<em>年間15万円以上</em><br />
             払い過ぎていませんか？
@@ -108,7 +108,7 @@
           </div>
         </div>
 
-        <aside class="ledger-box" aria-label="旧契約3.24%からの見直し試算早見表">
+        <aside class="ledger-box col-span-5" aria-label="旧契約3.24%からの見直し試算早見表">
           <div class="ledger-head">
             <span>旧3.24%契約からの見直し早見表</span>
             <span style="font-size:11px;color:var(--ink-faint);font-weight:500;">年間改善目安</span>
@@ -151,10 +151,10 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="layout-frame main-content">
     <div id="simulator-root" data-preset-sales="180" data-preset-ratio="65" data-preset-mode="3.24" data-preset-priority="cost"></div>
 
-    <section id="case-notes" aria-label="現場でよくある見直しケース">
+    <section id="case-notes" class="page-section" aria-label="現場でよくある見直しケース">
       <div class="chapter-head">
         <span class="chapter-num">02</span>
         <h2 class="chapter-title">現場でよくある見直し・導入の3つのケース</h2>
@@ -202,7 +202,7 @@
       </div>
     </section>
 
-    <section id="breakeven-logic" aria-label="月66万円ラインの計算根拠と4社比較">
+    <section id="breakeven-logic" class="page-section" aria-label="月66万円ラインの計算根拠と4社比較">
       <div class="chapter-head">
         <span class="chapter-num">03</span>
         <h2 class="chapter-title">「月間カード決済66万円」が分岐点になる計算根拠</h2>
@@ -212,12 +212,12 @@
         <p style="margin-top:0;font-size:14.5px;color:var(--ink-soft);">
           中小店舗向けの決済サービスは、大きく<strong>「月額固定費0円・手数料2.48〜2.50%（Airペイ・Square等）」</strong>と<strong>「月額3,300円・手数料1.98%（スマレジ・PAYGATE・STORES 決済スタンダード等）」</strong>の2グループに分かれます。
         </p>
-        <p style="font-size:14.5px;background:var(--bg-paper);border-left:3px solid var(--brand);padding:12px 16px;margin:16px 0 22px;">
+        <p style="font-size:14.5px;background:var(--bg-paper);border-left:3px solid var(--brand);padding:var(--space-150) var(--space-200);margin:var(--space-200) 0 var(--space-300);">
           2つのグループの料率差は <strong>0.50%（2.48% − 1.98%）</strong> です。したがって、
           <strong class="tabular" style="color:var(--brand);">月額固定費 3,300円 ÷ 0.005 ＝ 月間決済額 660,000円</strong> を超えるかどうかが、損得が入れ替わる正確な境界線になります。
         </p>
 
-        <h3 id="compare-matrix" style="font-family:var(--font-serif);font-size:1.05rem;margin:0 0 12px;">主要4サービス 中小事業者向けプラン比較一覧</h3>
+        <h3 id="compare-matrix" style="font-family:var(--font-serif);font-size:1.05rem;margin:0 0 var(--space-150);">主要4サービス 中小事業者向けプラン比較一覧</h3>
         <div class="table-scroll">
           <table class="comp-table tabular">
             <thead>
@@ -277,7 +277,7 @@
       </aside>
     </section>
 
-    <section aria-label="よくあるご質問">
+    <section class="page-section" aria-label="よくあるご質問">
       <div class="chapter-head">
         <span class="chapter-num">04</span>
         <h2 class="chapter-title">導入・乗り換え前によくあるご質問</h2>
@@ -300,7 +300,7 @@
       </details>
     </section>
 
-    <section id="industry-guides" aria-label="業種別・売上規模別の専用シミュレーター一覧">
+    <section id="industry-guides" class="page-section" aria-label="業種別・売上規模別の専用シミュレーター一覧">
       <div class="chapter-head">
         <span class="chapter-num">05</span>
         <h2 class="chapter-title">業種・売上規模別の専用試算ガイド</h2>
@@ -344,7 +344,7 @@
     </form>
   </dialog>
 
-  <script src="./assets/providers-data.js?v=5f693f69"></script>
-  <script src="./assets/simulator.js?v=5f693f69"></script>
+  <script src="./assets/providers-data.js?v=a7146c90"></script>
+  <script src="./assets/simulator.js?v=a7146c90"></script>
 </body>
 </html>
