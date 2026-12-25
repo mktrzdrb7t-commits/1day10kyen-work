@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T23:53:50.487542+00:00",
+  "checked_at": "2026-12-25T23:37:26.000381+00:00",
   "warning_count": 2,
   "warnings": [
     "スマレジ・PAYGATE: 公式URL取得失敗 (<urlopen error [Errno -2] Name or service not known>)",
@@ -38,7 +38,7 @@
       "reachable": true,
       "rate_found": true,
       "changed": true,
-      "hash": "2de7a27fa25b812d"
+      "hash": "a4ba80b222840eaa"
     }
   ]
 }
