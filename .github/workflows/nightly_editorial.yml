@@ -20,11 +20,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Sync existing weekly staging branch if open
+      - name: Sync existing weekly staging branch data onto latest main
         run: |
           if git ls-remote --exit-code --heads origin automated/weekly-verified-pages; then
             git fetch origin automated/weekly-verified-pages
-            git checkout -B main origin/automated/weekly-verified-pages
+            git checkout origin/automated/weekly-verified-pages -- data/verified_articles data/topics_queue.json data/weekly_approval_summary.md data/latest_fee_audit.json || true
           fi
 
       - name: Set up Python

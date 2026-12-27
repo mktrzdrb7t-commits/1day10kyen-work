@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T08:22:45.669355+00:00",
+  "checked_at": "2026-12-25T23:37:26.000381+00:00",
   "warning_count": 2,
   "warnings": [
     "スマレジ・PAYGATE: 公式URL取得失敗 (<urlopen error [Errno -2] Name or service not known>)",
@@ -37,7 +37,7 @@
       "url": "https://squareup.com/jp/ja/payments",
       "reachable": true,
       "rate_found": true,
-      "changed": false,
+      "changed": true,
       "hash": "a4ba80b222840eaa"
     }
   ]
