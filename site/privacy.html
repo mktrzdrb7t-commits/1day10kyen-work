@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=75cf2bc9" />
+  <link rel="stylesheet" href="./assets/styles.css?v=44b0c3d6" />
 </head>
 <body>
   <nav class="top-nav" aria-label="サイトナビゲーション">
@@ -22,7 +22,7 @@
       <div class="nav-links">
         <a href="./index.html">損益分岐シミュレーター</a>
         <a href="./about.html">運営方針・試算基準</a>
-        <a href="./privacy.html" style="color:var(--ink);border-bottom-color:var(--brand);">プライバシーポリシー</a>
+        <a href="./privacy.html" class="is-current">プライバシーポリシー</a>
       </div>
       <span class="nav-pr-pill"><span class="pr-badge">PR</span>広告を含みます</span>
     </div>
@@ -31,9 +31,9 @@
   <header class="compact-header">
     <div class="layout-frame">
       <div class="compact-header-top">
-        <nav aria-label="パンくずリスト">
-          <a href="./index.html" style="color:var(--brand);text-decoration:none;font-weight:700;">トップ</a>
-          <span style="margin:0 var(--space-075);color:var(--ink-faint);">/</span>
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="./index.html">トップ</a>
+          <span class="breadcrumb-sep">/</span>
           <span>プライバシーポリシー・免責事項</span>
         </nav>
         <span>制定日：<strong class="tabular">2026-12-23</strong> ／ 最終改定：<strong class="tabular">2026-12-24</strong></span>
@@ -46,9 +46,9 @@
   </header>
 
   <main class="layout-frame main-content">
-    <article class="card article-body" style="max-width:800px;margin:0 auto;">
+    <article class="card article-body policy-article">
       <section>
-        <h2 style="margin-top:0;">1. シミュレーター入力情報の取り扱い</h2>
+        <h2 style="margin-top:var(--space-0);">1. シミュレーター入力情報の取り扱い</h2>
         <p>
           当サイトの「キャッシュレス決済・POSレジ 損益分岐シミュレーター」において、利用者が入力する月商・キャッシュレス比率・契約状況などの数値は、すべて<strong>利用者のブラウザ内のみで計算処理</strong>されます。入力された数値が当サイトのサーバーへ送信・保存されることは一切ありません。また、当サイト内で氏名・電話番号・メールアドレス等の個人情報を求めることはありません。
         </p>
@@ -94,19 +94,19 @@
         </p>
       </section>
 
-      <div style="margin-top:var(--space-400);display:flex;flex-wrap:wrap;gap:var(--space-150);">
-        <a href="./index.html" class="btn-secondary" style="text-decoration:none;">← 損益分岐シミュレーターへ戻る</a>
-        <a href="./about.html" class="btn-secondary" style="text-decoration:none;">運営方針・試算基準を見る</a>
+      <div style="margin-top:var(--space-8);display:flex;flex-wrap:wrap;gap:var(--space-3);">
+        <a href="./index.html" class="btn-secondary">← 損益分岐シミュレーターへ戻る</a>
+        <a href="./about.html" class="btn-secondary">運営方針・試算基準を見る</a>
       </div>
     </article>
 
-    <footer class="site-footer" style="max-width:800px;margin-inline:auto;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-150);">
-        <div style="display:flex;flex-wrap:wrap;gap:var(--space-200);">
-          <a href="./index.html" style="color:var(--ink-soft);text-decoration:underline;">トップページ</a>
-          <a href="./about.html" style="color:var(--ink-soft);text-decoration:underline;">運営方針・試算基準</a>
-          <a href="./privacy.html" style="color:var(--ink);font-weight:700;text-decoration:underline;">プライバシーポリシー・免責事項</a>
-        </div>
+    <footer class="site-footer policy-article">
+      <div class="footer-inner" style="margin-top:var(--space-0);">
+        <nav class="footer-links" aria-label="フッターリンク">
+          <a class="footer-link" href="./index.html">トップページ</a>
+          <a class="footer-link" href="./about.html">運営方針・試算基準</a>
+          <a class="footer-link is-current" href="./privacy.html">プライバシーポリシー・免責事項</a>
+        </nav>
         <span>店舗DX損益ラボ</span>
       </div>
     </footer>

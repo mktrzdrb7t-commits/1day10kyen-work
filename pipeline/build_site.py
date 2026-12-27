@@ -112,31 +112,31 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
     </div>
   </nav>
 
-  <header class="editorial-hero" style="padding-block:var(--space-300) var(--space-400);">
+  <header class="editorial-hero">
     <div class="layout-frame">
-      <div class="hero-dateline" style="margin-bottom:var(--space-200);">
-        <nav aria-label="パンくずリスト" style="font-size:12px;">
-          <a href="../index.html" style="color:var(--brand);text-decoration:none;font-weight:700;">トップ</a>
-          <span style="margin:0 var(--space-075);color:var(--ink-faint);">/</span>
+      <div class="hero-dateline">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="../index.html">トップ</a>
+          <span class="breadcrumb-sep">/</span>
           <span>{esc(article['industry_label'])}の試算ガイド</span>
         </nav>
         <span>公式料金確認日：<strong class="tabular">{verified_date}</strong></span>
       </div>
-      <h1 class="hero-title" style="font-size:clamp(1.38rem,2.7vw,1.9rem);margin-bottom:var(--space-150);">{esc(article['title'])}</h1>
-      <p class="hero-lead" style="margin-bottom:0;">{esc(article['meta_description'])}</p>
+      <h1 class="hero-title">{esc(article['title'])}</h1>
+      <p class="hero-lead">{esc(article['meta_description'])}</p>
     </div>
   </header>
 
   <main class="layout-frame main-content">
     <!-- Mandatory PR Disclosure enforced at HTML template level -->
     <div class="pr-bar" role="note" aria-label="広告表記">
-      <div><span class="pr-badge" style="margin-right:var(--space-075);">PR</span>{pr_notice}</div>
+      <div><span class="pr-badge pr-badge-inline">PR</span>{pr_notice}</div>
       <div>初期設定：月商{int(article.get('preset_sales_man', 180))}万円・比率{int(article.get('preset_cashless_ratio', 60))}%</div>
     </div>
 
     <section class="card" aria-label="このページの試算要点">
-      <h2 style="font-family:var(--font-serif);font-size:1.08rem;margin:0 0 var(--space-150);">{esc(article['industry_label'])}モデルケースの要点</h2>
-      <ul style="margin:0;padding-left:var(--space-250);font-size:14px;display:grid;gap:var(--space-100);color:var(--ink-soft);">
+      <h2 class="sub-heading">{esc(article['industry_label'])}モデルケースの要点</h2>
+      <ul style="margin:var(--space-0);padding-left:var(--space-6);display:grid;gap:var(--space-2);color:var(--ink-soft);">
         {summary_lis}
       </ul>
     </section>
@@ -155,7 +155,7 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
 
       <div class="source-box">
         <strong>参照した各社公式料金ページ（一次情報）：</strong>
-        <ul style="margin:var(--space-100) 0 0;padding-left:var(--space-250);">
+        <ul style="margin:var(--space-2) var(--space-0) var(--space-0);padding-left:var(--space-6);">
           {citations_html}
         </ul>
       </div>
@@ -169,19 +169,19 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
       {faqs_html}
     </section>
 
-    <div style="margin-top:var(--space-300);">
-      <a href="../index.html" class="btn-secondary" style="text-decoration:none;">
+    <div style="margin-top:var(--space-6);">
+      <a href="../index.html" class="btn-secondary">
         ← 総合トップページへ戻る
       </a>
     </div>
 
     <footer class="site-footer">
       <p>※免責事項：{disclaimer}</p>
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-150);margin-top:var(--space-150);">
-        <nav aria-label="フッターリンク" style="display:flex;flex-wrap:wrap;gap:var(--space-200);">
-          <a href="../index.html" style="color:var(--ink-soft);text-decoration:underline;">トップページ</a>
-          <a href="../about.html" style="color:var(--ink-soft);text-decoration:underline;">運営方針・試算基準</a>
-          <a href="../privacy.html" style="color:var(--ink-soft);text-decoration:underline;">プライバシーポリシー・免責事項</a>
+      <div class="footer-inner">
+        <nav class="footer-links" aria-label="フッターリンク">
+          <a class="footer-link" href="../index.html">トップページ</a>
+          <a class="footer-link" href="../about.html">運営方針・試算基準</a>
+          <a class="footer-link" href="../privacy.html">プライバシーポリシー・免責事項</a>
         </nav>
         <span>店舗DX損益ラボ</span>
       </div>
@@ -198,11 +198,11 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
 def _render_guide_card(a: Dict[str, Any]) -> str:
     return (
         f"          <a class='guide-link-card' href='./guides/{esc(a['slug'])}.html'>"
-        f"<span style='display:inline-block;font-size:11.5px;color:var(--brand);font-weight:700;'>"
+        f"<span class='guide-link-meta'>"
         f"{esc(a['industry_label'])}（月商{int(a.get('preset_sales_man', 150))}万円・比率{int(a.get('preset_cashless_ratio', 60))}%）"
         f"</span>"
-        f"<span style='display:block;font-weight:700;font-size:14px;line-height:1.5;'>{esc(a['title'])}</span>"
-        f"<span style='display:block;font-size:12px;color:var(--ink-soft);margin-top:2px;'>この業種の条件で試算する →</span>"
+        f"<span class='guide-link-title'>{esc(a['title'])}</span>"
+        f"<span class='guide-link-cta'>この業種の条件で試算する →</span>"
         f"</a>"
     )
 
@@ -219,11 +219,11 @@ def update_index_guides_list(articles: List[Dict[str, Any]], verified_date: str,
     if extra_articles:
         extra_html = "\n".join(_render_guide_card(a) for a in extra_articles)
         more_block = (
-            f"\n        <details class=\"card\" style=\"margin-top:12px;padding:14px;\">\n"
-            f"          <summary style=\"cursor:pointer;font-weight:700;font-size:14px;\">"
+            f"\n        <details class=\"card\" style=\"margin-top:var(--space-3);padding:var(--space-4);\">\n"
+            f"          <summary style=\"cursor:pointer;font-weight:700;font-size:var(--text-label-size);min-height:var(--target-min);display:flex;align-items:center;\">"
             f"さらに他の業種別シミュレーターを見る（残り{len(extra_articles)}業種・全{len(articles)}業種）"
             f"</summary>\n"
-            f"          <div class=\"guide-grid\" style=\"margin-top:12px;\">\n{extra_html}\n          </div>\n"
+            f"          <div class=\"guide-grid\" style=\"margin-top:var(--space-3);\">\n{extra_html}\n          </div>\n"
             f"        </details>"
         )
 

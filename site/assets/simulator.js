@@ -153,9 +153,9 @@
             <h3 class="provider-name">${escapeHtml(p.name)}</h3>
           </div>
           <div class="cost-box tabular">
-            <div style="font-size:11px;color:var(--ink-faint);font-weight:600;">年間実質負担（手数料＋月額）</div>
-            <div class="cost-figure">${formatYen(p.annualFeeYen)}<span style="font-size:12px;font-weight:600;"> / 年</span></div>
-            <div style="font-size:11.5px;color:var(--ink-faint);">3年累計目安：${formatYen(p.threeYearYen)}</div>
+            <div class="cost-caption">年間実質負担（手数料＋月額）</div>
+            <div class="cost-figure">${formatYen(p.annualFeeYen)}<span class="cost-unit"> / 年</span></div>
+            <div class="cost-caption">3年累計目安：${formatYen(p.threeYearYen)}</div>
           </div>
         </div>
 
@@ -171,8 +171,8 @@
           <div><span class="spec-cell-label">入金サイクル</span><strong>${escapeHtml(p.payout_cycle)}</strong></div>
         </div>
 
-        <p style="margin:0 0 var(--space-050);font-size:13.5px;font-weight:700;color:var(--ink);">${escapeHtml(p.highlight_tag)}</p>
-        <p style="margin:0 0 var(--space-200);font-size:12px;color:var(--ink-soft);">
+        <p style="margin:var(--space-0) var(--space-0) var(--space-1);font-weight:700;color:var(--ink);">${escapeHtml(p.highlight_tag)}</p>
+        <p style="margin:var(--space-0) var(--space-0) var(--space-4);font-size:var(--text-caption-size);line-height:var(--text-caption-lh);color:var(--ink-soft);">
           端末・適用条件：${escapeHtml(p.terminal_note)} ／ ${escapeHtml(p.eligibility_note)}
         </p>
 
@@ -203,11 +203,11 @@
           <div class="control-pane-card">
             <div class="control-pane-head">
               <h2>試算条件を入力</h2>
-              <div style="font-size:12px;color:var(--ink-faint);">個人情報不要・スライダー連動</div>
+              <div class="control-pane-sub">個人情報不要・スライダー連動</div>
             </div>
 
             <div>
-              <div class="field-label" style="margin-bottom:var(--space-100);"><span>業種プリセット</span></div>
+              <div class="field-label" style="margin-bottom:var(--space-2);"><span>業種プリセット</span></div>
               <div class="preset-compact-grid" role="group" aria-label="業種別プリセット選択">
                 ${Object.entries(PRESETS).map(([key, p]) => `
                   <button type="button" class="preset-chip" data-preset="${key}" aria-pressed="false">
@@ -257,7 +257,7 @@
               </select>
             </div>
 
-            <div class="action-toolbar" style="margin-top:0;padding-top:var(--space-150);border-top:1px solid var(--border);">
+            <div class="action-toolbar">
               <button type="button" id="btn-copy-memo" class="btn-secondary" style="flex:1;">
                 ${ICON_COPY} 検討メモ
               </button>
@@ -265,7 +265,7 @@
                 ${ICON_PRINT} PDF印刷
               </button>
             </div>
-            <div id="copy-feedback" style="font-size:12px;color:var(--positive);font-weight:700;min-height:18px;"></div>
+            <div id="copy-feedback" style="font-size:var(--text-caption-size);line-height:var(--text-caption-lh);color:var(--positive);font-weight:700;min-height:1.25rem;"></div>
           </div>
         </aside>
 
@@ -280,7 +280,7 @@
             </div>
             <div class="kpi-card">
               <div class="kpi-card-label">損益分岐の判定（分岐：月66万）</div>
-              <div id="kpi-2-val" class="kpi-card-num" style="font-size:1.05rem;"></div>
+              <div id="kpi-2-val" class="kpi-card-num is-verdict"></div>
               <div id="kpi-2-sub" class="kpi-card-sub tabular"></div>
             </div>
             <div class="kpi-card">
@@ -327,12 +327,12 @@
                 </div>
               </div>
               <div id="sim-svg-chart" class="svg-chart-wrap"></div>
-              <p id="sim-chart-caption" style="margin:var(--space-150) 0 0;font-size:13px;color:var(--ink-soft);"></p>
+              <p id="sim-chart-caption" class="chart-caption"></p>
 
-              <div class="chart-block" style="margin-top:var(--space-300);">
+              <div class="chart-block">
                 <div class="chart-header">
                   <span>年間実質負担額の視覚比較（手数料＋月額固定費）</span>
-                  <span style="font-size:11.5px;color:var(--ink-faint);font-weight:500;">棒が短いほどお得</span>
+                  <span class="chart-note">棒が短いほどお得</span>
                 </div>
                 <div id="sim-bar-compare" class="bar-compare-list tabular"></div>
               </div>
@@ -344,7 +344,7 @@
             <div class="card">
               <div class="chart-header">
                 <span>この試算条件での主要4社・横並び比較表</span>
-                <span style="font-size:11.5px;color:var(--ink-faint);font-weight:500;">スライダーに連動して年間負担を再計算</span>
+                <span class="chart-note">スライダーに連動して年間負担を再計算</span>
               </div>
               <div class="table-scroll">
                 <table class="comp-table tabular">
@@ -373,8 +373,8 @@
       stickyBar.className = 'mobile-sticky-bar';
       stickyBar.innerHTML = `
         <div style="min-width:0;">
-          <div style="font-size:10.5px;opacity:0.75;">現在の試算結果</div>
-          <div id="sticky-bar-text" class="tabular" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+          <div class="mobile-sticky-label">現在の試算結果</div>
+          <div id="sticky-bar-text" class="tabular" style="font-size:var(--text-label-size);line-height:var(--text-label-lh);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
         </div>
         <a href="#ranking-section" class="mobile-sticky-cta">結果を見る</a>
       `;
@@ -494,11 +494,11 @@
       if (crossSellRoot) {
         crossSellRoot.innerHTML = crossSells.map((cs) => `
           <aside class="cross-sell-box" aria-label="あわせて検討される店舗業務ツール">
-            <div style="margin-bottom:var(--space-075);">
+            <div style="margin-bottom:var(--space-2);">
               <span class="rank-tag rank-2">${escapeHtml(cs.badge || '店舗業務の同時見直し')}</span>
             </div>
-            <h3 style="font-family:var(--font-serif);margin:var(--space-050) 0 var(--space-075);font-size:1.02rem;">${escapeHtml(cs.title)}</h3>
-            <p style="margin:0 0 var(--space-150);font-size:13px;color:var(--ink-soft);">${escapeHtml(cs.description)}</p>
+            <h3 class="sub-heading" style="margin-top:var(--space-1);margin-bottom:var(--space-2);">${escapeHtml(cs.title)}</h3>
+            <p style="margin:var(--space-0) var(--space-0) var(--space-3);color:var(--ink-soft);">${escapeHtml(cs.description)}</p>
             <a class="sub-cta-link" style="width:100%;" href="${escapeHtml(cs.affiliate_url)}" target="_blank" rel="sponsored noopener noreferrer">
               <span>${escapeHtml(cs.cta_label)}</span><span class="cta-arrow" aria-hidden="true">→</span>
             </a>
@@ -539,7 +539,7 @@
         const targetHref = p.affiliate_url.includes('REPLACE_WITH_') ? p.official_pricing_url : p.affiliate_url;
         return `
           <tr>
-            <td><span class="rank-tag ${idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : ''}" style="margin-right:6px;">${idx + 1}位</span><strong>${escapeHtml(p.short_name)}</strong></td>
+            <td><span class="rank-tag ${idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : ''}" style="margin-right:var(--space-2);">${idx + 1}位</span><strong>${escapeHtml(p.short_name)}</strong></td>
             <td>${formatYen(p.monthly_fee_yen)}</td>
             <td><span class="rate-em">${(p.card_fee_rate * 100).toFixed(2)}%</span></td>
             <td><strong>${formatYen(p.annualFeeYen)}</strong></td>
