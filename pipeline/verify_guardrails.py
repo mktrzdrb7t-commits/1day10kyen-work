@@ -253,7 +253,55 @@ def run_guardrail_checks(master: dict) -> list[str]:
     if "guide-card-visual" not in index_txt or "industry-filter-bar" not in index_txt:
         errors.append("Phase 3 visual industry cards / filter bar missing in index.html")
 
-    print("  [PASS Guardrails] URLs (13/13, 0 broken, 0 orphans), Search Console, robots.txt, PR, rel, 8 events, Phase 1-3: OK")
+    # Phase 4 checks: deterministic fee monitor classification & workflow cadence
+    from check_official_fees import classify_provider_audit, extract_primary_static_text
+
+    sample_paygate = master["providers"][0]
+    prev_snap = {"hash": "abc123", "rate_found": True}
+
+    # 4A: Transient DNS failure preserves previous snapshot & is NOT fee_changed_suspected
+    dns_entry, dns_snap = classify_provider_audit(
+        sample_paygate,
+        {"ok": False, "attempts": 3, "error": "DNS temp fail", "text": "", "hash": ""},
+        prev_snap,
+    )
+    if dns_entry["status"] != "fetch_error" or dns_snap != prev_snap or dns_entry["breakeven_impact"]:
+        errors.append(f"Phase 4 DNS fallback misclassified: {dns_entry}")
+
+    # 4B: JS-only SPA shell is classified as manual_review_js (NOT fee_changed_suspected)
+    js_entry, _ = classify_provider_audit(
+        sample_paygate,
+        {"ok": True, "text": "Airペイ 読み込み中...", "hash": "spa001"},
+        None,
+    )
+    if js_entry["status"] != "manual_review_js" or js_entry["breakeven_impact"]:
+        errors.append(f"Phase 4 JS-only page misclassified: {js_entry}")
+
+    # 4C: Readable pricing page with changed rate triggers fee_changed_suspected + breakeven_impact=True
+    long_changed_text = ("スマレジ PAYGATE キャッシュレス決済 料金プラン 月額3,300円 手数料 2.20% " * 15)
+    chg_entry, _ = classify_provider_audit(
+        sample_paygate,
+        {"ok": True, "text": long_changed_text, "hash": "new999"},
+        prev_snap,
+    )
+    if chg_entry["status"] != "fee_changed_suspected" or not chg_entry["breakeven_impact"]:
+        errors.append(f"Phase 4 real rate change did not flag breakeven_impact: {chg_entry}")
+
+    # 4D: JSON-LD + meta static extractor works
+    ext = extract_primary_static_text(
+        '<html><head><meta name="description" content="手数料1.98%・月額3,300円">'
+        '<script type="application/ld+json">{"price":"3300"}</script></head><body>テスト</body></html>'
+    )
+    if "1.98%" not in ext["combined"] or "3300" not in ext["combined"]:
+        errors.append("Phase 4 static JSON-LD/meta extraction failed")
+
+    # 4E: Workflow keeps 3x/week cadence, --max-topics 1, --self-test, verify_guardrails, and body-path
+    wf_txt = (ROOT_DIR / ".github" / "workflows" / "nightly_editorial.yml").read_text(encoding="utf-8")
+    for wf_tok in ('cron: "0 20 * * 1,3,5"', "--max-topics 1", "--self-test", "verify_guardrails.py", "body-path: data/sunday_pr_body.md"):
+        if wf_tok not in wf_txt:
+            errors.append(f"Workflow missing required Phase 4 token: {wf_tok}")
+
+    print("  [PASS Guardrails] URLs (13/13, 0 broken, 0 orphans), Search Console, robots.txt, PR, rel, 8 events, Phase 1-4: OK")
     return errors
 
 
