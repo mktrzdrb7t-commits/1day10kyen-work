@@ -1,7 +1,17 @@
 {
   "name": "tenpo-pos-simulator",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-12-28",
+  "main": "./worker/index.js",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
   "assets": {
-    "directory": "./site"
+    "directory": "./site",
+    "run_worker_first": [
+      "/api/*"
+    ]
   }
 }

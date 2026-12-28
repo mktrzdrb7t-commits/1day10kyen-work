@@ -43,6 +43,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python pipeline/run_pipeline.py --run-queue --max-topics 1
 
+      - name: Step 3.5 - Verify Calculation Math, Links, Guardrails & Build Sunday PR Summary
+        run: |
+          python pipeline/verify_guardrails.py
+          python pipeline/generate_pr_body.py
+
       - name: Step 4 - Bundle Verified Output into Single Sunday Approval Pull Request
         uses: peter-evans/create-pull-request@v8
         with:
@@ -51,9 +56,4 @@ jobs:
           delete-branch: true
           title: "【日曜10分承認キュー】3役AI監査通過ページ＆公式料金巡回レポート"
           commit-message: "chore(editorial): add 3-agent verified guide page and fee audit"
-          body: |
-            ## 日曜朝10分 スマホ確認チェックリスト
-            1. `data/latest_fee_audit.json` に公式料金改定の警告（`warning_count > 0`）が出ていないか確認
-            2. `data/weekly_approval_summary.md` で今週合格した記事テーマに違和感がないか確認
-            3. ASP（A8.net等）から案件終了・条件変更メールが来ていないか確認
-            4. 問題なければ下の緑色の **Merge pull request** ボタンを1回タップ → Cloudflare Pages が自動で本番公開します！
+          body-path: data/sunday_pr_body.md

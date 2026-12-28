@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v=44b0c3d6" />
+  <link rel="stylesheet" href="../assets/styles.css?v=083cb6d3" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,9 +44,10 @@
         <span class="brand-sub">中小店舗のための決済・POSコスト実務試算</span>
       </a>
       <div class="nav-links">
-        <a href="../index.html">総合トップ</a>
-        <a href="#calculator-section">専用試算</a>
-        <a href="#ranking-section">比較結果</a>
+        <a href="../index.html#calculator-section">総合シミュレーター</a>
+        <a href="#calculator-section">この業種で試算</a>
+        <a href="#concern-guides">悩み別比較軸</a>
+        <a href="../about.html">運営方針</a>
       </div>
       <span class="nav-pr-pill"><span class="pr-badge">PR</span>広告を含みます</span>
     </div>
@@ -56,11 +57,13 @@
     <div class="layout-frame">
       <div class="hero-dateline">
         <nav class="breadcrumb" aria-label="パンくずリスト">
-          <a href="../index.html">トップ</a>
+          <a href="../index.html">総合トップ</a>
           <span class="breadcrumb-sep">/</span>
-          <span>ネイル・まつエク・個人エステルームの試算ガイド</span>
+          <a href="../index.html#industry-guides">業種別ガイド</a>
+          <span class="breadcrumb-sep">/</span>
+          <span>ネイル・まつエク・個人エステルーム</span>
         </nav>
-        <span>公式料金確認日：<strong class="tabular">2026-12-23</strong></span>
+        <span>公式料金確認日：<strong class="tabular">2026-12-28</strong></span>
       </div>
       <h1 class="hero-title">個人ネイル・まつエクサロン向け｜初期費用0円・最短翌日入金のキャッシュレス決済比較</h1>
       <p class="hero-lead">自宅サロンやひとりサロン開業向けに、専用iPad不要・スマホタッチ決済や翌日入金に対応したキャッシュレス決済の年間実質コストを試算します。</p>
@@ -68,14 +71,13 @@
   </header>
 
   <main class="layout-frame main-content">
-    <!-- Mandatory PR Disclosure enforced at HTML template level -->
     <div class="pr-bar" role="note" aria-label="広告表記">
       <div><span class="pr-badge pr-badge-inline">PR</span>[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。</div>
       <div>初期設定：月商70万円・比率70%</div>
     </div>
 
     <section class="card" aria-label="このページの試算要点">
-      <h2 class="sub-heading">ネイル・まつエク・個人エステルームモデルケースの要点</h2>
+      <h2 class="sub-heading">ネイル・まつエク・個人エステルームモデル試算の要点</h2>
       <ul style="margin:var(--space-0);padding-left:var(--space-6);display:grid;gap:var(--space-2);color:var(--ink-soft);">
         <li>月間売上70万円・キャッシュレス決済比率70%の場合、月間カード決済額は490,000円、年間カード決済額は5,880,000円となります。</li>
 <li>今回の売上規模（月間カード決済49万円）では、月額固定費0円のAirペイ（2.48%）やSquare（2.50%）が年間実質コストを抑えやすくなります。</li>
@@ -83,7 +85,6 @@
       </ul>
     </section>
 
-    <!-- Industry-Preset Interactive Calculator -->
     <div
       id="simulator-root"
       data-preset-sales="70"
@@ -98,7 +99,7 @@
 <section><h2>資金繰り・入金サイクルと初期コストの比較</h2><p>サロン経営においてキャッシュフローは重要な要素です。Squareは最短翌営業日入金に対応しており、売上代金をすぐに手元に反映させたい場合に便利です。さらに、iPhoneやAndroidのタッチ決済を活用すれば専用端末0円でスタートできる場合があります。Airペイは月3回または月6回の入金サイクルで、すべての金融機関（ゆうちょ銀行除く）で振込手数料0円となっています。スマレジ・PAYGATEやSTORES 決済は月額3,300円の固定費がかかるものの、月間カード決済額が66万円を超える規模になると低い手数料率（1.98%）のメリットが大きくなります。</p></section>
 
       <div class="source-box">
-        <strong>参照した各社公式料金ページ（一次情報）：</strong>
+        <strong>本ページの試算で参照した各社公式料金ページ（一次情報）：</strong>
         <ul style="margin:var(--space-2) var(--space-0) var(--space-0);padding-left:var(--space-6);">
           <li>Squareの決済手数料や入金サイクル、サービス仕様に関する情報 — <a href='https://squareup.com/jp/ja/payments' target='_blank' rel='noopener noreferrer'>https://squareup.com/jp/ja/payments</a></li>
 <li>STORES 決済のプラン別料金体系や利用条件に関する情報 — <a href='https://stores.jp/payments' target='_blank' rel='noopener noreferrer'>https://stores.jp/payments</a></li>
@@ -116,26 +117,102 @@
 <details class='faq-item'><summary>Q. 最短翌日入金に対応しているサービスはどれですか？</summary><p>Squareが最短翌営業日入金に対応しており、資金繰りを重視する店舗に適しています。また、スマホのタッチ決済を利用することで専用端末の導入費用を抑えて始めることも可能です。</p></details>
     </section>
 
-    <div style="margin-top:var(--space-6);">
-      <a href="../index.html" class="btn-secondary">
-        ← 総合トップページへ戻る
-      </a>
-    </div>
+    <section id="concern-guides" class="page-section" aria-label="導入前の悩み・比較軸ガイド">
+      <div class="chapter-head">
+        <span class="chapter-num">GUIDE</span>
+        <h2 class="chapter-title">審査・入金サイクル・POS連携など悩み別の比較ガイド</h2>
+      </div>
+      <div class="concern-grid">
+          <a class="concern-card" href="../topics/screening-and-backup.html"><div><span class="rank-tag rank-2" style="margin-bottom:var(--space-2);">審査・開業日対策</span><h3 class="sub-heading" style="margin-bottom:var(--space-1);">決済審査の期間・不通過リスクと「本命＋予備」二段構えガイド</h3><p style="margin:var(--space-0);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">対象目安：新規開業店舗・クリニック・美容サロン・飲食店全般</p></div><span style="font-size:var(--text-caption-size);font-weight:700;color:var(--brand);">比較基準と試算を見る →</span></a>
+          <a class="concern-card" href="../topics/payout-cycle-cashflow.html"><div><span class="rank-tag rank-2" style="margin-bottom:var(--space-2);">入金サイクル・資金繰り</span><h3 class="sub-heading" style="margin-bottom:var(--space-1);">最短翌日入金・振込手数料0円で選ぶキャッシュフロー重視の決済比較</h3><p style="margin:var(--space-0);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">対象目安：歯科・自由診療クリニック・エステ・ネイルサロン・仕入れ先行の飲食店</p></div><span style="font-size:var(--text-caption-size);font-weight:700;color:var(--brand);">比較基準と試算を見る →</span></a>
+          <a class="concern-card" href="../topics/pos-integration-efficiency.html"><div><span class="rank-tag rank-2" style="margin-bottom:var(--space-2);">POS連携・業務効率化</span><h3 class="sub-heading" style="margin-bottom:var(--space-1);">金額二度打ち防止・レシート印刷一体型・EC在庫連携で選ぶPOS×決済比較</h3><p style="margin:var(--space-0);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">対象目安：複数スタッフの飲食店・美容室・アパレル・小売セレクトショップ</p></div><span style="font-size:var(--text-caption-size);font-weight:700;color:var(--brand);">比較基準と試算を見る →</span></a>
+          <a class="concern-card" href="../topics/pre-opening-zero-fixed.html"><div><span class="rank-tag rank-2" style="margin-bottom:var(--space-2);">開業前の0円スタート</span><h3 class="sub-heading" style="margin-bottom:var(--space-1);">新規開業で固定費リスクをゼロにする「月額0円→月66万円超で切替」二段階ガイド</h3><p style="margin:var(--space-0);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">対象目安：新規開業の個人カフェ・美容室・ネイルサロン・小規模物販・クリニック</p></div><span style="font-size:var(--text-caption-size);font-weight:700;color:var(--brand);">比較基準と試算を見る →</span></a>
+      </div>
+    </section>
 
+    <section class="sim-funnel-bridge" aria-label="総合トップ診断へのご案内">
+      <div>
+        <strong style="display:block;font-family:var(--font-serif);font-size:var(--text-title-sm-size);line-height:var(--text-title-sm-lh);">自店の正確な月商・キャッシュレス比率で損益分岐を判定しませんか？</strong>
+        <span style="font-size:var(--text-caption-size);color:var(--ink-soft);">総合トップでは全業種プリセットと4社横断スペック比較・社内稟議用PDF印刷が使えます。</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);">
+        <a href="#calculator-section" class="btn-secondary">このページの試算機へ ↑</a>
+        <a href="../index.html#calculator-section" class="btn-secondary" style="border-color:var(--brand);color:var(--brand);font-weight:700;">総合トップで30秒診断する →</a>
+      </div>
+    </section>
+
+    <!-- EEAT_BOX_START -->
+    <aside class="eeat-box" aria-label="編集・試算基準および一次情報出典">
+      <div class="eeat-grid">
+        <div>
+          <h3 class="eeat-title">運営・試算基準（公式料金確認日：<span class="tabular">2026-12-28</span>）</h3>
+          <p style="margin:var(--space-0) var(--space-0) var(--space-2);">
+            <strong>店舗DX損益ラボ 編集部</strong>：実店舗運営におけるレジ会計・キャッシュレス導入の実務視点に基づき、各決済事業者の公開一次情報と統一計算式（<code>年間実質負担＝年間カード決済額×主要カード料率＋月額固定費×12ヶ月</code>）で検証しています。
+          </p>
+          <p style="margin:var(--space-0);">
+            損益分岐点：月額0円（2.48%）比＝<strong>月間66万円</strong>（Square 2.50%比＝<strong>月約63.5万円</strong>）。広告提携の有無で試算最安判定を歪めることはありません。詳細は <a href="../about.html" style="color:var(--brand);font-weight:700;">運営方針・試算基準</a> をご覧ください。
+          </p>
+        </div>
+        <div>
+          <h3 class="eeat-title">参照している一次情報（各社公式ページ）</h3>
+          <ul class="eeat-sources">
+          <li>スマレジ・PAYGATE 公式料金・条件ページ：<a href="https://smaregi.jp/payment/" target="_blank" rel="noopener noreferrer">https://smaregi.jp/payment/</a></li>
+          <li>STORES 決済 公式料金・条件ページ：<a href="https://stores.jp/payments" target="_blank" rel="noopener noreferrer">https://stores.jp/payments</a></li>
+          <li>Airペイ 公式料金・条件ページ：<a href="https://airregi.jp/payment/" target="_blank" rel="noopener noreferrer">https://airregi.jp/payment/</a></li>
+          <li>Square 公式料金・条件ページ：<a href="https://squareup.com/jp/ja/payments" target="_blank" rel="noopener noreferrer">https://squareup.com/jp/ja/payments</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+    <!-- EEAT_BOX_END -->
+
+    <!-- FOOTER_DIR_START -->
     <footer class="site-footer">
-      <p>※免責事項：本シミュレーションは各社公開の中小事業者向けプラン（Visa/Mastercard等）を基準とした概算試算です。業種・年間キャッシュレス決済高・審査結果・QR/電子マネー比率等により実際の適用料率は異なります。お申し込み前に必ず各公式サイトの最新規約・料金表をご確認ください。</p>
+      <p style="margin:var(--space-0);">※免責事項：本シミュレーションは各社公開の中小事業者向けプラン（Visa/Mastercard等）を基準とした概算試算です。業種・年間キャッシュレス決済高・審査結果・QR/電子マネー比率等により実際の適用料率は異なります。お申し込み前に必ず各公式サイトの最新規約・料金表をご確認ください。</p>
+      <div class="footer-directory" aria-label="主要カテゴリ別ページ一覧">
+        <div>
+          <h3 class="footer-col-title">業種別の損益分岐シミュレーター</h3>
+          <ul class="footer-col-list">
+            <li><a href="../guides/apparel-selectshop-ec-pos-sync.html">アパレル・雑貨セレクトショップ（月商220万円試算）</a></li>
+            <li><a href="../guides/dental-clinic-cashless-switch.html">歯科医院・整体・自由診療クリニック（月商280万円試算）</a></li>
+            <li><a href="../guides/hair-salon-cashless-breakeven.html">美容室・ヘアサロン（月商180万円試算）</a></li>
+            <li><a href="../guides/izakaya-restaurant-table-pos.html">居酒屋・ディナー飲食店（月商300万円規模）（月商300万円試算）</a></li>
+            <li><a href="../guides/nail-eyelash-salon-nextday-payout.html">ネイル・まつエク・個人エステルーム（月商70万円試算）</a></li>
+            <li><a href="../guides/personal-cafe-opening-pos.html">個人カフェ・小規模飲食店（月商90万円試算）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">導入前の悩み・比較軸ガイド</h3>
+          <ul class="footer-col-list">
+            <li><a href="../topics/screening-and-backup.html">【審査・開業日対策】決済審査の期間・不通過リスクと「本命＋予備」二段構えガイド</a></li>
+            <li><a href="../topics/payout-cycle-cashflow.html">【入金サイクル・資金繰り】最短翌日入金・振込手数料0円で選ぶキャッシュフロー重視の決済比較</a></li>
+            <li><a href="../topics/pos-integration-efficiency.html">【POS連携・業務効率化】金額二度打ち防止・レシート印刷一体型・EC在庫連携で選ぶPOS×決済比較</a></li>
+            <li><a href="../topics/pre-opening-zero-fixed.html">【開業前の0円スタート】新規開業で固定費リスクをゼロにする「月額0円→月66万円超で切替」二段階ガイド</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">総合診断・運営基準・法務情報</h3>
+          <ul class="footer-col-list">
+            <li><a href="../index.html#calculator-section">30秒 損益分岐シミュレーター（総合トップ）</a></li>
+            <li><a href="../index.html#case-notes">売上規模別のモデル試算例・66万円の根拠</a></li>
+            <li><a href="../about.html">運営方針・計算基準・更新体制</a></li>
+            <li><a href="../privacy.html">プライバシーポリシー・免責事項</a></li>
+          </ul>
+        </div>
+      </div>
       <div class="footer-inner">
-        <nav class="footer-links" aria-label="フッターリンク">
-          <a class="footer-link" href="../index.html">トップページ</a>
+        <nav class="footer-links" aria-label="フッター基本リンク">
+          <a class="footer-link" href="../index.html">総合トップ</a>
           <a class="footer-link" href="../about.html">運営方針・試算基準</a>
           <a class="footer-link" href="../privacy.html">プライバシーポリシー・免責事項</a>
         </nav>
-        <span>店舗DX損益ラボ</span>
+        <span>店舗DX損益ラボ（料金確認日：<span class="tabular">2026-12-28</span>）</span>
       </div>
     </footer>
+    <!-- FOOTER_DIR_END -->
   </main>
 
-  <script src="../assets/providers-data.js?v=44b0c3d6"></script>
-  <script src="../assets/simulator.js?v=44b0c3d6"></script>
+  <script src="../assets/providers-data.js?v=083cb6d3"></script>
+  <script src="../assets/simulator.js?v=083cb6d3"></script>
 </body>
 </html>

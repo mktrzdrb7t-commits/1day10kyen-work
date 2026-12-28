@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=44b0c3d6" />
+  <link rel="stylesheet" href="./assets/styles.css?v=083cb6d3" />
 </head>
 <body>
   <nav class="top-nav" aria-label="サイトナビゲーション">
@@ -36,7 +36,7 @@
           <span class="breadcrumb-sep">/</span>
           <span>運営方針・試算基準</span>
         </nav>
-        <span>最終更新日：<strong class="tabular">2026-12-24</strong></span>
+        <span>最終更新日：<strong class="tabular">2026-12-28</strong></span>
       </div>
       <h1 class="compact-title">運営方針・試算基準について</h1>
       <p class="compact-sub">
@@ -48,9 +48,9 @@
   <main class="layout-frame main-content">
     <article class="card article-body policy-article">
       <section>
-        <h2 style="margin-top:var(--space-0);">1. サイト運営の目的</h2>
+        <h2>1. サイト運営の目的と編集視点</h2>
         <p>
-          <strong>店舗DX損益ラボ</strong>は、飲食店・美容室・クリニック・小売店などの中小店舗オーナーおよび新規開業予定者に向けて、「キャッシュレス決済手数料」と「POSレジ月額費用」の実質負担を客観的な数値で比較検討できるよう支援する実務情報メディアです。
+          <strong>店舗DX損益ラボ</strong>は、飲食店・美容室・クリニック・小売店などの中小店舗オーナーおよび新規開業予定者に向けて、「キャッシュレス決済手数料」と「POSレジ月額費用」の実質負担を客観的な数値で比較検討できるよう支援する実務情報メディアです。実店舗運営におけるレジ締め・決済導入・コスト見直しの実務視点をもとに、各社公式の一次情報と統一計算式に基づいて編集しています。
         </p>
         <p>
           中小事業者向けの決済手数料引き下げプランが複数登場する一方で、「月額0円×2.48〜2.50%」と「月額3,300円×1.98%」のどちらが自店にとって有利なのかを即座に判断しづらいという課題があります。当サイトでは、個人情報入力なしで使える損益分岐シミュレーターを通じて、店舗ごとの納得感ある意思決定をサポートすることを目指しています。
@@ -66,7 +66,7 @@
           年間実質負担額 ＝（月間総売上 × キャッシュレス比率 × 12ヶ月 × 主要カード料率）＋（月額固定費 × 12ヶ月）
         </div>
         <ul>
-          <li><strong>損益分岐ラインの根拠</strong>：月額0円プラン（2.48%）と月額3,300円プラン（1.98%）の料率差0.50%から、<code>3,300円 ÷ 0.005 ＝ 月間660,000円</code> を境界線として判定しています。</li>
+          <li><strong>損益分岐ラインの根拠</strong>：月額0円プラン（2.48%：Airペイ等）と月額3,300円プラン（1.98%：スマレジ・PAYGATE／STORES 決済 年契約）の料率差0.50%から、<code>3,300円 ÷ 0.005 ＝ 月間660,000円</code> を境界線として判定しています（※Squareの2.50%と比較した場合の分岐点は <code>3,300円 ÷ 0.0052 ≒ 月間63.5万円</code> となります）。</li>
           <li><strong>料率の前提条件</strong>：Visa・Mastercard等の主要クレジットカードにおける中小事業者向け優遇プラン適用時を基準としています。電子マネー・QRコード決済比率や年間決済高上限・審査条件により実際の負担額は異なります。</li>
         </ul>
       </section>
@@ -120,16 +120,50 @@
       </div>
     </article>
 
-    <footer class="site-footer policy-article">
-      <div class="footer-inner" style="margin-top:var(--space-0);">
-        <nav class="footer-links" aria-label="フッターリンク">
-          <a class="footer-link" href="./index.html">トップページ</a>
+    <!-- FOOTER_DIR_START -->
+    <footer class="site-footer">
+      <p style="margin:var(--space-0);">※免責事項：本シミュレーションは各社公開の中小事業者向けプラン（Visa/Mastercard等）を基準とした概算試算です。業種・年間キャッシュレス決済高・審査結果・QR/電子マネー比率等により実際の適用料率は異なります。お申し込み前に必ず各公式サイトの最新規約・料金表をご確認ください。</p>
+      <div class="footer-directory" aria-label="主要カテゴリ別ページ一覧">
+        <div>
+          <h3 class="footer-col-title">業種別の損益分岐シミュレーター</h3>
+          <ul class="footer-col-list">
+            <li><a href="./guides/apparel-selectshop-ec-pos-sync.html">アパレル・雑貨セレクトショップ（月商220万円試算）</a></li>
+            <li><a href="./guides/dental-clinic-cashless-switch.html">歯科医院・整体・自由診療クリニック（月商280万円試算）</a></li>
+            <li><a href="./guides/hair-salon-cashless-breakeven.html">美容室・ヘアサロン（月商180万円試算）</a></li>
+            <li><a href="./guides/izakaya-restaurant-table-pos.html">居酒屋・ディナー飲食店（月商300万円規模）（月商300万円試算）</a></li>
+            <li><a href="./guides/nail-eyelash-salon-nextday-payout.html">ネイル・まつエク・個人エステルーム（月商70万円試算）</a></li>
+            <li><a href="./guides/personal-cafe-opening-pos.html">個人カフェ・小規模飲食店（月商90万円試算）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">導入前の悩み・比較軸ガイド</h3>
+          <ul class="footer-col-list">
+            <li><a href="./topics/screening-and-backup.html">【審査・開業日対策】決済審査の期間・不通過リスクと「本命＋予備」二段構えガイド</a></li>
+            <li><a href="./topics/payout-cycle-cashflow.html">【入金サイクル・資金繰り】最短翌日入金・振込手数料0円で選ぶキャッシュフロー重視の決済比較</a></li>
+            <li><a href="./topics/pos-integration-efficiency.html">【POS連携・業務効率化】金額二度打ち防止・レシート印刷一体型・EC在庫連携で選ぶPOS×決済比較</a></li>
+            <li><a href="./topics/pre-opening-zero-fixed.html">【開業前の0円スタート】新規開業で固定費リスクをゼロにする「月額0円→月66万円超で切替」二段階ガイド</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">総合診断・運営基準・法務情報</h3>
+          <ul class="footer-col-list">
+            <li><a href="./index.html#calculator-section">30秒 損益分岐シミュレーター（総合トップ）</a></li>
+            <li><a href="./index.html#case-notes">売上規模別のモデル試算例・66万円の根拠</a></li>
+            <li><a href="./about.html">運営方針・計算基準・更新体制</a></li>
+            <li><a href="./privacy.html">プライバシーポリシー・免責事項</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <nav class="footer-links" aria-label="フッター基本リンク">
+          <a class="footer-link" href="./index.html">総合トップ</a>
           <a class="footer-link is-current" href="./about.html">運営方針・試算基準</a>
           <a class="footer-link" href="./privacy.html">プライバシーポリシー・免責事項</a>
         </nav>
-        <span>店舗DX損益ラボ</span>
+        <span>店舗DX損益ラボ（料金確認日：<span class="tabular">2026-12-28</span>）</span>
       </div>
     </footer>
+    <!-- FOOTER_DIR_END -->
   </main>
 </body>
 </html>
