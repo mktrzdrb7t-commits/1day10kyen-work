@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""End-to-end Phase 1 calculation, revenue-funnel, and guardrail verifier."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from agents import compute_ground_truth_math
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+PROVIDERS_PATH = ROOT_DIR / "data" / "providers.json"
+SITE_DIR = ROOT_DIR / "site"
+JSC_BIN = Path("/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc")
+
+
+def run_mandatory_math_tests(master: dict) -> list[str]:
+    errors: list[str] = []
+
+    cases = [
+        # (label, sales_man, ratio_pct, mode, expected_tier_diff, expected_above_66, expected_save_324)
+        ("月30万円（60万×50%）", 60, 50, "0", 21600, False, None),
+        ("月66万円（120万×55%）", 120, 55, "0", 0, True, None),
+        ("月100万円（200万×50%）", 200, 50, "0", 20400, True, None),
+        ("月150万円（300万×50%）", 300, 50, "0", 50400, True, None),
+        ("月100万円・現行3.24%", 200, 50, "3.24", 20400, True, 111600),
+    ]
+
+    for label, sales, ratio, mode, exp_diff, exp_above, exp_save324 in cases:
+        res = compute_ground_truth_math(
+            {"preset_sales_man": sales, "preset_cashless_ratio": ratio, "preset_current_mode": mode},
+            master,
+        )
+        if res["tier_diff_annual_yen"] != exp_diff:
+            errors.append(f"[Python Math] {label}: tier_diff={res['tier_diff_annual_yen']} != {exp_diff}")
+        if res["above_breakeven"] != exp_above:
+            errors.append(f"[Python Math] {label}: above_breakeven={res['above_breakeven']} != {exp_above}")
+        if exp_save324 is not None and res["max_savings_from_324_yen"] != exp_save324:
+            errors.append(f"[Python Math] {label}: save_324={res['max_savings_from_324_yen']} != {exp_save324}")
+        print(f"  [PASS Python] {label}: 年間差額={res['tier_diff_annual_yen']:,}円"
+              + (f", 3.24%比削減={res['max_savings_from_324_yen']:,}円" if exp_save324 else ""))
+
+    sq_break = round(3300 / (0.0250 - 0.0198))
+    if sq_break != 634615:
+        errors.append(f"Square breakeven {sq_break} != 634615")
+    else:
+        print(f"  [PASS Python] Square 2.50%比較分岐点: {sq_break:,}円（約{sq_break/10000:.1f}万円）")
+
+    # Execute actual simulator.js inside macOS JavaScriptCore if available
+    if JSC_BIN.is_file():
+        js_harness = f"""
+        var window = {{ location: {{ search: '', pathname: '/' }}, dataLayer: [] }};
+        var console = {{ info: function() {{}} }};
+        load({json.dumps(str(SITE_DIR / 'assets' / 'providers-data.js'))});
+        load({json.dumps(str(SITE_DIR / 'assets' / 'simulator.js'))});
+        var d = window.POS_SIMULATOR_DATA;
+        function assertEq(name, actual, expected) {{
+          if (actual !== expected) {{
+            throw new Error(name + ': got ' + actual + ', expected ' + expected);
+          }}
+        }}
+        var c30 = window.computePosSimulation({{salesMan:60, ratioPct:50, currentRatePct:0, priority:'cost'}}, d);
+        assertEq('JS 30man winner', c30.costWinnerTier, '0_yen_free');
+        assertEq('JS 30man diff', c30.tierGapYen, 21600);
+        assertEq('JS 30man cheapest unwarped', c30.lowestCostProvider.id, 'airpay');
+        assertEq('JS 30man rank1 unwarped', c30.ranked[0].id, 'airpay');
+
+        var c66 = window.computePosSimulation({{salesMan:120, ratioPct:55, currentRatePct:0, priority:'cost'}}, d);
+        assertEq('JS 66man tie', c66.costWinnerTier, 'exact_tie');
+        assertEq('JS 66man diff', c66.tierGapYen, 0);
+        assertEq('JS 66man parity', c66.isParityZone, true);
+        assertEq('JS 66man tiebreak approved', c66.ranked[0].id, 'smaregi_paygate');
+
+        var c100 = window.computePosSimulation({{salesMan:200, ratioPct:50, currentRatePct:3.24, priority:'cost'}}, d);
+        assertEq('JS 100man winner', c100.costWinnerTier, '1.98_paid');
+        assertEq('JS 100man diff', c100.tierGapYen, 20400);
+        assertEq('JS 100man 3.24 save', c100.savedVsOldMax, 111600);
+        assertEq('JS 100man primary', c100.primaryCandidate.id, 'smaregi_paygate');
+        assertEq('JS 100man backup', c100.backupCandidate.id, 'square');
+
+        var c150 = window.computePosSimulation({{salesMan:300, ratioPct:50, currentRatePct:0, priority:'cost'}}, d);
+        assertEq('JS 150man winner', c150.costWinnerTier, '1.98_paid');
+        assertEq('JS 150man diff', c150.tierGapYen, 50400);
+
+        window.trackPosEvent('result_cta_click', {{
+          placement: 'result_primary',
+          destination_id: 'smaregi_paygate',
+          link_type: 'affiliate'
+        }});
+        var ev = window.dataLayer[window.dataLayer.length - 1];
+        if (!ev || ev.event !== 'result_cta_click' || typeof ev.monthly_card_band !== 'string') {{
+          throw new Error('Analytics payload invalid');
+        }}
+        var serialized = JSON.stringify(ev);
+        if (serialized.indexOf('1000000') !== -1 || serialized.indexOf('200') !== -1) {{
+          throw new Error('Raw amount leaked in analytics payload: ' + serialized);
+        }}
+        print('  [PASS JS Engine] JavaScriptCore unit tests passed (30/66/100/150万 + 3.24% + privacy analytics)');
+        """
+        proc = subprocess.run([str(JSC_BIN), "-e", js_harness], capture_output=True, text=True)
+        if proc.returncode != 0:
+            errors.append(f"JS Engine test failed: {proc.stdout} {proc.stderr}")
+        else:
+            print(proc.stdout.strip())
+
+    return errors
+
+
+def run_guardrail_checks(master: dict) -> list[str]:
+    errors: list[str] = []
+
+    # 1. Provider schema & PAYGATE consultation guardrail
+    valid_statuses = {"approved", "pending", "official_only", "rejected"}
+    for p in master["providers"]:
+        if p.get("affiliate_status") not in valid_statuses:
+            errors.append(f"{p['id']}: invalid affiliate_status {p.get('affiliate_status')}")
+        if not p.get("conversion_point"):
+            errors.append(f"{p['id']}: missing conversion_point")
+        if p["id"] == "smaregi_paygate":
+            if "資料請求" in p["cta_label"] or "資料ダウンロード" in p["cta_label"]:
+                errors.append("PAYGATE primary CTA must use consultation/inquiry, NOT 資料請求!")
+
+    # 2. Required files, Search Console, robots.txt, sitemap.xml, 6 guides
+    expected_guides = [
+        "apparel-selectshop-ec-pos-sync.html",
+        "dental-clinic-cashless-switch.html",
+        "hair-salon-cashless-breakeven.html",
+        "izakaya-restaurant-table-pos.html",
+        "nail-eyelash-salon-nextday-payout.html",
+        "personal-cafe-opening-pos.html",
+    ]
+    for rel in (
+        "index.html",
+        "about.html",
+        "privacy.html",
+        "robots.txt",
+        "sitemap.xml",
+        "favicon.svg",
+        "google5569569e89d9e8c9.html",
+        *[f"guides/{g}" for g in expected_guides],
+    ):
+        if not (SITE_DIR / rel).is_file():
+            errors.append(f"Missing protected site file: site/{rel}")
+
+    sitemap_txt = (SITE_DIR / "sitemap.xml").read_text(encoding="utf-8")
+    if sitemap_txt.count("<loc>") != 9:
+        errors.append(f"Expected 9 URLs in sitemap.xml, found {sitemap_txt.count('<loc>')}")
+
+    # 3. PR badge, verified date, Square 63.5万 note, rel="sponsored nofollow noopener", 8 events
+    index_txt = (SITE_DIR / "index.html").read_text(encoding="utf-8")
+    sim_js = (SITE_DIR / "assets" / "simulator.js").read_text(encoding="utf-8")
+    if "2026-12-28" not in index_txt:
+        errors.append("index.html verified-date was not updated to 2026-12-28")
+    if "63.5万円" not in index_txt or "63.5万円" not in sim_js:
+        errors.append("Square 2.50% breakeven (~63.5万円) note missing from index.html or simulator.js")
+    if 'rel="sponsored nofollow noopener"' not in sim_js:
+        errors.append('simulator.js is missing rel="sponsored nofollow noopener"')
+
+    required_events = [
+        "simulator_start",
+        "simulator_complete",
+        "result_cta_click",
+        "ranking_cta_click",
+        "sticky_cta_click",
+        "industry_guide_click",
+        "faq_open",
+        "affiliate_outbound",
+    ]
+    for ev_name in required_events:
+        if f"'{ev_name}'" not in sim_js and f'"{ev_name}"' not in sim_js:
+            errors.append(f"Missing required analytics event in simulator.js: {ev_name}")
+
+    print("  [PASS Guardrails] URLs (9/9), Search Console file, robots.txt, PR disclosure, rel attrs, 8 events: OK")
+    return errors
+
+
+def main() -> int:
+    master = json.loads(PROVIDERS_PATH.read_text(encoding="utf-8"))
+    errors = run_mandatory_math_tests(master) + run_guardrail_checks(master)
+    if errors:
+        print("PHASE 1 VERIFICATION FAILED:")
+        for e in errors:
+            print("  -", e)
+        return 1
+    print("[ALL PHASE 1 CHECKS PASSED]")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

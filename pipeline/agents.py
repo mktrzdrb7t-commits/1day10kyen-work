@@ -107,8 +107,16 @@ class WriterAgent:
                 {"claim": "引用した数値主張", "source_url": "公式URL"}
             ],
         }
+        excluded_keys = {
+            "affiliate_url",
+            "affiliate_status",
+            "conversion_point",
+            "cta_label",
+            "cta_microcopy",
+            "sub_actions",
+        }
         providers_for_llm = [
-            {k: v for k, v in p.items() if k not in ("affiliate_url", "sub_actions")}
+            {k: v for k, v in p.items() if k not in excluded_keys}
             for p in master["providers"]
         ]
         return (

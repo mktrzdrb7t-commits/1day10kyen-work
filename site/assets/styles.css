@@ -545,6 +545,100 @@ h1, h2, h3, h4,
   margin-top: var(--space-1);
 }
 
+/* Dual-CTA Action Box ("本命1社＋予備1社" Funnel Step) */
+.dual-action-box {
+  background: var(--surface);
+  border-top: var(--border-accent) solid var(--brand);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-paper);
+}
+
+@media (min-width: 37.5rem) {
+  .dual-action-box {
+    padding: var(--space-6);
+  }
+}
+
+.dual-action-head {
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: var(--border-thin) solid var(--border);
+}
+
+.dual-action-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-title-sm-size);
+  line-height: var(--text-title-sm-lh);
+  font-weight: 700;
+  margin: var(--space-0) var(--space-0) var(--space-1);
+  color: var(--ink);
+}
+
+.dual-action-note {
+  margin: var(--space-0);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-body-sm-lh);
+  color: var(--ink-soft);
+}
+
+.dual-action-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 52.5rem) {
+  .dual-action-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: stretch;
+  }
+}
+
+.dual-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--bg-paper);
+}
+
+.dual-slot.is-backup {
+  background: var(--surface-tint);
+}
+
+.dual-slot-role {
+  display: inline-block;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-lh);
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: var(--space-1);
+}
+
+.dual-slot.is-backup .dual-slot-role {
+  color: var(--ink-soft);
+}
+
+.dual-slot-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-title-sm-size);
+  line-height: var(--text-title-sm-lh);
+  font-weight: 700;
+  margin: var(--space-0) var(--space-0) var(--space-1);
+  color: var(--ink);
+}
+
+.dual-slot-desc {
+  margin: var(--space-0);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-body-sm-lh);
+  color: var(--ink-soft);
+}
+
 /* Progressive Disclosure Segmented Tabs (44px+ touch targets) */
 .result-tabs {
   display: flex;
@@ -1223,6 +1317,29 @@ select.field-select {
 
 .cta-button.is-hot:hover {
   background: var(--accent-hover);
+}
+
+.cta-button.is-official {
+  min-height: var(--target-min);
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--border-thin) solid var(--border-control);
+}
+
+.cta-button.is-official:hover {
+  background: var(--surface-tint);
+  border-color: var(--ink);
+}
+
+.cta-button.is-backup-outline {
+  min-height: var(--target-min);
+  background: var(--surface);
+  color: var(--brand);
+  border: var(--border-thin) solid var(--brand);
+}
+
+.cta-button.is-backup-outline:hover {
+  background: var(--brand-soft);
 }
 
 .cta-arrow {

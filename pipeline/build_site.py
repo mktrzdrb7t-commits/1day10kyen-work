@@ -252,7 +252,7 @@ def update_index_guides_list(articles: List[Dict[str, Any]], verified_date: str,
             flags=re.DOTALL,
         )
     content = re.sub(
-        r'(<span class="tabular" id="verified-date">).*?(</span>)',
+        r'(<(?:span|strong) class="tabular" id="verified-date">).*?(</(?:span|strong)>)',
         rf"\g<1>{esc(verified_date)}\g<2>",
         content,
     )
