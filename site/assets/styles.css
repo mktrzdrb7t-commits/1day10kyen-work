@@ -1876,7 +1876,14 @@ details.faq-item p {
   color: var(--ink-soft);
 }
 
-/* Guide Cards (Clean CSS Classes — Zero Inline Styles, Auto-Phrase Titles) */
+/* Guide Cards v3: Visual Artwork + Industry Name + Condition + 1 Tag + 1 Button */
+.industry-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
 .guide-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1887,8 +1894,11 @@ details.faq-item p {
   .guide-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .col-span-6 .guide-grid {
-    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 52.5rem) {
+  .guide-grid.is-3col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1896,15 +1906,18 @@ details.faq-item p {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-2);
   min-height: var(--target-min);
-  padding: var(--space-4);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
   box-shadow: var(--shadow-paper);
+  overflow: hidden;
   transition: box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.guide-link-card[hidden] {
+  display: none;
 }
 
 .guide-link-card:hover {
@@ -1912,27 +1925,201 @@ details.faq-item p {
   box-shadow: var(--shadow-lift);
 }
 
-.guide-link-meta {
+.guide-card-visual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-paper);
+  border-bottom: var(--border-thin) solid var(--border);
+}
+
+.guide-card-illust {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.guide-card-illust svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.guide-card-tag {
   display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: var(--border-thin) solid var(--border);
   font-size: var(--text-caption-size);
   line-height: var(--text-caption-lh);
-  color: var(--brand);
   font-weight: 700;
+  color: var(--brand);
+}
+
+.guide-card-body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+}
+
+.guide-link-meta {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--text-title-sm-size);
+  line-height: var(--text-title-sm-lh);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.guide-card-cond {
+  display: block;
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-lh);
+  color: var(--ink-faint);
+  font-weight: 600;
 }
 
 .guide-link-title {
   display: block;
-  font-weight: 700;
-  font-size: var(--text-label-size);
-  line-height: var(--text-body-lh);
+  font-weight: 500;
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-lh);
+  color: var(--ink-soft);
+}
+
+.guide-card-footer {
+  padding: var(--space-0) var(--space-4) var(--space-4);
 }
 
 .guide-link-cta {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-thin) solid var(--border-control);
+  background: var(--surface);
   font-size: var(--text-caption-size);
   line-height: var(--text-caption-lh);
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.guide-link-card:hover .guide-link-cta {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+/* Curated Concern-Axis Cards (4 Manual Topic Pages) */
+.concern-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 37.5rem) {
+  .concern-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.concern-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border-left: var(--border-accent) solid var(--brand);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.concern-card:hover {
+  background: var(--bg-paper);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Sub-page -> Top Simulator Funnel Bridge */
+.sim-funnel-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  margin-top: var(--space-6);
+  background: var(--bg-paper);
+  border-top: var(--border-thick) solid var(--brand);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-paper);
+}
+
+/* Unified E-E-A-T Trust & Primary Source Strip (Consistent across all pages) */
+.eeat-box {
+  margin-top: var(--space-12);
+  padding: var(--space-4);
+  background: var(--bg-paper);
+  border-top: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-caption-size);
+  line-height: var(--text-body-sm-lh);
   color: var(--ink-soft);
-  margin-top: var(--space-1);
+}
+
+@media (min-width: 37.5rem) {
+  .eeat-box {
+    padding: var(--space-6);
+  }
+}
+
+.eeat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 52.5rem) {
+  .eeat-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.eeat-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: var(--space-0) var(--space-0) var(--space-2);
+}
+
+.eeat-sources {
+  margin: var(--space-0);
+  padding-left: var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.eeat-sources a {
+  color: var(--brand);
+  text-decoration: underline;
 }
 
 /* Article & Policy Pages */
@@ -2033,14 +2220,65 @@ details.faq-item p {
   white-space: nowrap;
 }
 
-/* Unified Site Footer (Consistent across Top, Guide, and Policy pages) */
+/* Unified Site Footer with 3-Column Category Internal Links */
 .site-footer {
-  margin-top: var(--space-16);
+  margin-top: var(--space-12);
   padding-top: var(--space-6);
   border-top: var(--border-thin) solid var(--border-strong);
   font-size: var(--text-caption-size);
   line-height: var(--text-body-sm-lh);
   color: var(--ink-soft);
+}
+
+.footer-directory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-block: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: var(--border-thin) solid var(--border);
+}
+
+@media (min-width: 52.5rem) {
+  .footer-directory {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.footer-col-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: var(--space-0) var(--space-0) var(--space-2);
+}
+
+.footer-col-list {
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.footer-col-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (pointer: coarse) {
+  .footer-col-list a {
+    min-height: var(--target-min);
+  }
+}
+
+.footer-col-list a:hover {
+  color: var(--ink);
 }
 
 .footer-inner {
@@ -2075,6 +2313,11 @@ details.faq-item p {
   color: var(--ink);
 }
 
+/* Executive Approval Print Sheet (Hidden on screen, crisp A4 table on @media print) */
+.print-approval-sheet {
+  display: none;
+}
+
 /* Apple HIG / WCAG Motion Guard */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -2086,15 +2329,69 @@ details.faq-item p {
 }
 
 @media print {
-  .top-nav, .editorial-hero, .preset-strip, .action-toolbar, .cta-button, .cta-microcopy, .sub-cta-grid, .cross-sell-box, .mobile-sticky-bar {
+  .top-nav,
+  .compact-header,
+  .editorial-hero,
+  .pr-bar,
+  .workbench-grid,
+  .page-section,
+  .sim-funnel-bridge,
+  .eeat-box,
+  .site-footer,
+  .mobile-sticky-bar {
     display: none !important;
   }
   body {
     background: #ffffff;
     color: #000000;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
   }
-  .card, .provider-card, .case-list {
-    box-shadow: none;
-    break-inside: avoid;
+  .main-content {
+    padding-block: 0 !important;
+  }
+  .print-approval-sheet {
+    display: block !important;
+    color: #000000;
+  }
+  .print-sheet-header {
+    border-bottom: 2px solid #000000;
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  .print-sheet-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    margin: 0 0 var(--space-1);
+  }
+  .print-sheet-meta {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: #333333;
+  }
+  .print-section-head {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 700;
+    margin: var(--space-4) 0 var(--space-2);
+  }
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-3);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+  .print-table th,
+  .print-table td {
+    border: 1px solid #444444;
+    padding: var(--space-2);
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-table th {
+    background: #f2f2f2;
+    font-weight: 700;
   }
 }

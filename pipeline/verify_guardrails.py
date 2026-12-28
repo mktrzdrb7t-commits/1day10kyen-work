@@ -130,22 +130,64 @@ def run_guardrail_checks(master: dict) -> list[str]:
         "nail-eyelash-salon-nextday-payout.html",
         "personal-cafe-opening-pos.html",
     ]
-    for rel in (
+    expected_topics = [
+        "screening-and-backup.html",
+        "payout-cycle-cashflow.html",
+        "pos-integration-efficiency.html",
+        "pre-opening-zero-fixed.html",
+    ]
+    html_pages = [
         "index.html",
         "about.html",
         "privacy.html",
+        *[f"guides/{g}" for g in expected_guides],
+        *[f"topics/{t}" for t in expected_topics],
+    ]
+    for rel in (
+        *html_pages,
         "robots.txt",
         "sitemap.xml",
         "favicon.svg",
         "google5569569e89d9e8c9.html",
-        *[f"guides/{g}" for g in expected_guides],
     ):
         if not (SITE_DIR / rel).is_file():
             errors.append(f"Missing protected site file: site/{rel}")
 
     sitemap_txt = (SITE_DIR / "sitemap.xml").read_text(encoding="utf-8")
-    if sitemap_txt.count("<loc>") != 9:
-        errors.append(f"Expected 9 URLs in sitemap.xml, found {sitemap_txt.count('<loc>')}")
+    if sitemap_txt.count("<loc>") != 13:
+        errors.append(f"Expected 13 URLs in sitemap.xml, found {sitemap_txt.count('<loc>')}")
+
+    # Phase 3 internal link graph & zero-orphan audit across all 13 HTML pages
+    import re
+    inbound_counts = {p: 0 for p in html_pages}
+    for rel_page in html_pages:
+        page_path = SITE_DIR / rel_page
+        txt = page_path.read_text(encoding="utf-8")
+        if "footer-directory" not in txt:
+            errors.append(f"{rel_page}: missing unified 3-column footer-directory")
+        if rel_page not in ("about.html", "privacy.html") and 'class="eeat-box"' not in txt:
+            errors.append(f"{rel_page}: missing unified E-E-A-T trust box")
+
+        for href in re.findall(r'href=["\']([^"\']+)["\']', txt):
+            if href.startswith(("http://", "https://", "mailto:", "tel:", "#")):
+                continue
+            path_part = href.split("#", 1)[0].split("?", 1)[0]
+            if not path_part:
+                continue
+            resolved = (page_path.parent / path_part).resolve()
+            if not resolved.exists():
+                errors.append(f"Broken internal link in {rel_page}: {href} -> {resolved}")
+            else:
+                try:
+                    rel_target = str(resolved.relative_to(SITE_DIR.resolve()))
+                    if rel_target in inbound_counts and rel_target != rel_page:
+                        inbound_counts[rel_target] += 1
+                except ValueError:
+                    pass
+
+    for page_key, count in inbound_counts.items():
+        if count == 0:
+            errors.append(f"Orphan page detected (0 inbound internal links): {page_key}")
 
     # 3. PR badge, verified date, Square 63.5万 note, rel="sponsored nofollow noopener", 8 events
     index_txt = (SITE_DIR / "index.html").read_text(encoding="utf-8")
@@ -205,7 +247,13 @@ def run_guardrail_checks(master: dict) -> list[str]:
     if '"traces"' not in wrangler_txt or not worker_js.is_file():
         errors.append("Cloudflare Observability traces or worker/index.js missing")
 
-    print("  [PASS Guardrails] URLs (9/9), Search Console, robots.txt, PR, rel attrs, 8 events, Phase 2 UX & Worker: OK")
+    # Phase 3 checks: industry visual cards, approval print sheet & 2-company table, E-E-A-T
+    if 'id="print-approval-sheet"' not in sim_js or "推奨2社（本命候補 × 審査予備候補）" not in sim_js:
+        errors.append("Phase 3 executive approval print sheet / 2-company table missing in simulator.js")
+    if "guide-card-visual" not in index_txt or "industry-filter-bar" not in index_txt:
+        errors.append("Phase 3 visual industry cards / filter bar missing in index.html")
+
+    print("  [PASS Guardrails] URLs (13/13, 0 broken, 0 orphans), Search Console, robots.txt, PR, rel, 8 events, Phase 1-3: OK")
     return errors
 
 

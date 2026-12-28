@@ -558,14 +558,31 @@
      ------------------------------------------------------------------------ */
   function attachGlobalAnalyticsDelegation() {
     document.addEventListener('click', (ev) => {
+      //Industry category filter delegation (Phase 3-1)
+      const filterBtn = ev.target && ev.target.closest ? ev.target.closest('[data-industry-filter]') : null;
+      if (filterBtn) {
+        const selectedCat = filterBtn.getAttribute('data-industry-filter') || 'all';
+        const bar = filterBtn.closest('.industry-filter-bar');
+        if (bar) {
+          bar.querySelectorAll('[data-industry-filter]').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === filterBtn));
+          });
+        }
+        document.querySelectorAll('.guide-link-card[data-industry-cat]').forEach((card) => {
+          const cat = card.getAttribute('data-industry-cat') || '';
+          card.hidden = selectedCat !== 'all' && cat !== selectedCat;
+        });
+        return;
+      }
+
       const link = ev.target && ev.target.closest ? ev.target.closest('a') : null;
       if (!link) return;
 
-      if (link.classList.contains('guide-link-card')) {
+      if (link.classList.contains('guide-link-card') || link.classList.contains('concern-card')) {
         const href = link.getAttribute('href') || '';
         const slugMatch = href.match(/([^/]+)\.html$/);
         trackPosEvent('industry_guide_click', {
-          placement: 'guide_list',
+          placement: link.classList.contains('concern-card') ? 'concern_list' : 'guide_list',
           destination_id: slugMatch ? slugMatch[1] : href,
           link_type: 'internal'
         });
@@ -825,6 +842,9 @@
           </div>
         </div>
       </div>
+
+      <!-- Executive Approval Print Sheet (Phase 3-4: 試算条件・確認日・2社比較表・4社一覧・公式出典URL) -->
+      <section id="print-approval-sheet" class="print-approval-sheet" aria-label="印刷用・社内稟議比較シート"></section>
     `;
 
     // Mobile Sticky Bar (Phase 2-4: Pre-diagnosis "30秒診断" -> Post-diagnosis "年間差額 + 公式条件を確認")
@@ -873,6 +893,7 @@
     const svgChartEl = document.getElementById('sim-svg-chart');
     const chartCaptionEl = document.getElementById('sim-chart-caption');
     const liveTableBody = document.getElementById('sim-live-table-body');
+    const printSheetEl = document.getElementById('print-approval-sheet');
 
     const stickyLabel = document.getElementById('sticky-bar-label');
     const stickyText = document.getElementById('sticky-bar-text');
@@ -1246,14 +1267,147 @@
         `;
       }).join('');
 
+      const p1 = sim.primaryCandidate;
+      const p2 = sim.backupCandidate;
+      const sourceLines = data.providers.map((p) => `  - ${p.short_name} 公式料金・条件：${p.official_pricing_url}`);
+      const pageUrl = (typeof window.location !== 'undefined' && window.location.href && window.location.protocol.indexOf('http') === 0)
+        ? window.location.href
+        : 'https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev/';
+
       latestMemoText = [
-        '【店舗キャッシュレス決済 損益分岐試算メモ】',
-        `・試算条件：月商${sim.salesMan}万円 / キャッシュレス比率${sim.ratioPct}%（月間決済額 約${sim.monthlyCardMan}万円）`,
-        `・判定結果：${verdictText}（2.48%比 分岐月66万円／Square 2.50%比 月約63.5万円）`,
-        `・本命候補：${sim.primaryCandidate.name}（年間実質負担 ${formatYen(sim.primaryCandidate.annualFeeYen)}＝手数料${formatYen(sim.primaryCandidate.cardFeeOnlyAnnual)}＋固定費${formatYen(sim.primaryCandidate.fixedFeeAnnual)}）`,
-        `・予備候補：${sim.backupCandidate.name}（年間実質負担 ${formatYen(sim.backupCandidate.annualFeeYen)}）`,
-        `※料金確認日：${data.last_verified_date}（最新条件・適用上限は各公式サイトにてご確認ください）`
+        '============================================================',
+        '【社内検討・稟議用】店舗キャッシュレス決済・POSレジ 損益分岐試算メモ',
+        '============================================================',
+        `■ 1. 試算条件（公式料金確認日：${data.last_verified_date}）`,
+        `・月間総売上（税込目安）：${sim.salesMan}万円 ／ キャッシュレス比率：${sim.ratioPct}%`,
+        `・月間カード決済額 目安：約${sim.monthlyCardMan}万円（年間 約${formatMan(sim.annualCardYen)}）`,
+        `・比較前提：${MODE_LABELS[modeEl.value] || '既存見直し'} ／ 重視軸：${PRIORITY_LABELS[priorityEl.value] || 'コスト最安'}`,
+        `・損益分岐判定：${verdictText}`,
+        `・年間コスト影響：${heroDiffLabel.textContent} ＝ ${heroDiffNum.textContent}（月額差 ${heroMonthlyDiff.textContent} ／ 3年累計 ${hero3yrDiff.textContent}）`,
+        '  ※分岐点基準：月額0円(2.48%)比＝月66万円 ／ Square(2.50%)比＝月約63.5万円',
+        '',
+        '■ 2. 推奨2社（本命候補 × 審査予備候補）比較表',
+        `【本命候補】${p1.name}`,
+        `  - 月額固定費：${formatYen(p1.monthly_fee_yen)} ／ 主要カード料率：${p1.rate_display}`,
+        `  - 年間実質負担：${formatYen(p1.annualFeeYen)}（内訳：決済手数料 ${formatYen(p1.cardFeeOnlyAnnual)} ＋ 月額固定費 ${formatYen(p1.fixedFeeAnnual)}）`,
+        `  - 3年累計目安：${formatYen(p1.threeYearYen)} ／ 入金サイクル：${p1.payout_cycle}`,
+        `  - 端末・適用条件：${p1.terminal_note} ／ ${p1.eligibility_note}`,
+        '',
+        `【予備候補（審査・開業日リスク対策）】${p2.name}`,
+        `  - 月額固定費：${formatYen(p2.monthly_fee_yen)} ／ 主要カード料率：${p2.rate_display}`,
+        `  - 年間実質負担：${formatYen(p2.annualFeeYen)}（内訳：決済手数料 ${formatYen(p2.cardFeeOnlyAnnual)} ＋ 月額固定費 ${formatYen(p2.fixedFeeAnnual)}）`,
+        `  - 3年累計目安：${formatYen(p2.threeYearYen)} ／ 入金サイクル：${p2.payout_cycle}`,
+        `  - 端末・適用条件：${p2.terminal_note} ／ ${p2.eligibility_note}`,
+        '',
+        '■ 3. 一次情報（各社公式料金ページ出典URL）',
+        ...sourceLines,
+        `・試算ページURL：${pageUrl}`,
+        '※ご注意：年間決済高上限、年契約条件（STORESは2027年2月以降改定予定）、QR/電子マネー別料率（3.24%前後）、審査結果は各公式サイトで最終確認してください。'
       ].join('\n');
+
+      if (printSheetEl) {
+        printSheetEl.innerHTML = `
+          <div class="print-sheet-header">
+            <h2 class="print-sheet-title">キャッシュレス決済・POSレジ 損益分岐試算シート（社内検討・稟議用）</h2>
+            <div class="print-sheet-meta tabular">
+              公式料金確認日：${escapeHtml(data.last_verified_date)} ／ 試算元：店舗DX損益ラボ（${escapeHtml(pageUrl)}）
+            </div>
+          </div>
+
+          <h3 class="print-section-head">1. 試算前提条件と損益分岐判定</h3>
+          <table class="print-table tabular">
+            <tbody>
+              <tr>
+                <th style="width:28%;">試算売上・キャッシュレス比率</th>
+                <td>月間総売上 ${sim.salesMan}万円 × 比率 ${sim.ratioPct}% ＝ <strong>月間カード決済額 約${sim.monthlyCardMan}万円（年間 ${formatYen(sim.annualCardYen)}）</strong></td>
+              </tr>
+              <tr>
+                <th>比較前提・重視軸</th>
+                <td>${escapeHtml(MODE_LABELS[modeEl.value] || '')} ／ ${escapeHtml(PRIORITY_LABELS[priorityEl.value] || '')}</td>
+              </tr>
+              <tr>
+                <th>損益分岐判定・年間差額</th>
+                <td><strong>${escapeHtml(verdictText)}</strong> — ${escapeHtml(heroDiffLabel.textContent)}：<strong>${escapeHtml(heroDiffNum.textContent)}</strong>（月額差 ${escapeHtml(heroMonthlyDiff.textContent)} ／ 3年累計 ${escapeHtml(hero3yrDiff.textContent)}）</td>
+              </tr>
+              <tr>
+                <th>統一計算式・分岐基準</th>
+                <td>年間実質負担＝（年間カード決済額×主要カード料率）＋（月額固定費×12ヶ月） ／ 2.48%比 分岐点：月66万円（Square 2.50%比：月約63.5万円）</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="print-section-head">2. 推奨2社（本命候補 × 審査予備候補）詳細比較表</h3>
+          <table class="print-table tabular">
+            <thead>
+              <tr>
+                <th style="width:18%;">比較項目</th>
+                <th style="width:41%;">【本命候補】${escapeHtml(p1.name)}</th>
+                <th style="width:41%;">【予備候補】${escapeHtml(p2.name)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>月額固定費</th>
+                <td>${formatYen(p1.monthly_fee_yen)}</td>
+                <td>${formatYen(p2.monthly_fee_yen)}</td>
+              </tr>
+              <tr>
+                <th>主要カード料率</th>
+                <td>${escapeHtml(p1.rate_display)}</td>
+                <td>${escapeHtml(p2.rate_display)}</td>
+              </tr>
+              <tr>
+                <th>年間実質負担（内訳）</th>
+                <td><strong>${formatYen(p1.annualFeeYen)} / 年</strong><br />（手数料 ${formatYen(p1.cardFeeOnlyAnnual)} ＋ 固定費 ${formatYen(p1.fixedFeeAnnual)}）</td>
+                <td><strong>${formatYen(p2.annualFeeYen)} / 年</strong><br />（手数料 ${formatYen(p2.cardFeeOnlyAnnual)} ＋ 固定費 ${formatYen(p2.fixedFeeAnnual)}）</td>
+              </tr>
+              <tr>
+                <th>3年間累計目安</th>
+                <td>${formatYen(p1.threeYearYen)}</td>
+                <td>${formatYen(p2.threeYearYen)}</td>
+              </tr>
+              <tr>
+                <th>入金サイクル・振込手数料</th>
+                <td>${escapeHtml(p1.payout_cycle)} ／ ${escapeHtml(p1.transfer_fee_note)}</td>
+                <td>${escapeHtml(p2.payout_cycle)} ／ ${escapeHtml(p2.transfer_fee_note)}</td>
+              </tr>
+              <tr>
+                <th>端末代・適用上限条件</th>
+                <td>${escapeHtml(p1.terminal_note)}<br />${escapeHtml(p1.eligibility_note)}</td>
+                <td>${escapeHtml(p2.terminal_note)}<br />${escapeHtml(p2.eligibility_note)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="print-section-head">3. 主要4社 年間実質負担一覧（実計算順）</h3>
+          <table class="print-table tabular">
+            <thead>
+              <tr>
+                <th>サービス名</th>
+                <th>月額固定費</th>
+                <th>主要カード料率</th>
+                <th>年間実質負担（手数料＋固定費）</th>
+                <th>公式出典URL</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pureCostRows.map((p) => `
+                <tr>
+                  <td><strong>${escapeHtml(p.short_name)}</strong>${p.isLowestCostTie ? '（試算最安）' : ''}</td>
+                  <td>${formatYen(p.monthly_fee_yen)}</td>
+                  <td>${(p.card_fee_rate * 100).toFixed(2)}%</td>
+                  <td><strong>${formatYen(p.annualFeeYen)}</strong>（${formatYen(p.cardFeeOnlyAnnual)}＋${formatYen(p.fixedFeeAnnual)}）</td>
+                  <td>${escapeHtml(p.official_pricing_url)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          <p style="font-size:0.75rem;line-height:1.25rem;margin:var(--space-2) 0 0;">
+            ※稟議確認事項：本シートはVisa/Mastercard等の中小事業者向け優遇料率適用時の概算です。直近1年間の売上高上限、年契約条件（STORES 決済は2027年2月1日以降の新規・更新より年契約 月額4,950円へ改定予定）、JCBやQR・電子マネー（3.24%前後）の比率、端末キャンペーン条件は上記公式URLにて最終確認してください。
+          </p>
+        `;
+      }
 
       syncMobileStickyState();
     }
