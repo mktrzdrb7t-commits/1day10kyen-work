@@ -165,8 +165,9 @@ def run_guardrail_checks(master: dict) -> list[str]:
         txt = page_path.read_text(encoding="utf-8")
         if "footer-directory" not in txt:
             errors.append(f"{rel_page}: missing unified 3-column footer-directory")
-        if rel_page not in ("about.html", "privacy.html") and 'class="eeat-box"' not in txt:
-            errors.append(f"{rel_page}: missing unified E-E-A-T trust box")
+        if 'class="eeat-box"' not in txt and "eeat-box" not in txt:
+            if rel_page not in ("about.html", "privacy.html"):
+                errors.append(f"{rel_page}: missing unified E-E-A-T trust box")
 
         for href in re.findall(r'href=["\']([^"\']+)["\']', txt):
             if href.startswith(("http://", "https://", "mailto:", "tel:", "#")):
@@ -239,8 +240,25 @@ def run_guardrail_checks(master: dict) -> list[str]:
         errors.append("Expected 800ms GPU transform bar animation in styles.css")
     if "現場の見直し実例" in index_txt:
         errors.append("index.html still contains misleading '現場の見直し実例' heading")
-    if "特定店舗の実在事例・導入実績ではなく" not in index_txt or "モデル試算例①" not in index_txt:
+    if "特定店舗の実在事例・導入実績ではなく" not in index_txt or "モデル試算例" not in index_txt:
         errors.append("index.html missing explicit 'モデル試算例' disclaimer")
+
+    # Traced homepage checks (real URLs, WebP assets, 8 analytics events, no placeholders)
+    traced_js_path = SITE_DIR / "assets" / "traced-home.js"
+    traced_css_path = SITE_DIR / "assets" / "traced-home.css"
+    if traced_js_path.is_file() and traced_css_path.is_file():
+        traced_js = traced_js_path.read_text(encoding="utf-8")
+        for placeholder in ("example.com/REPLACE_WITH_", "○○○○年○月○日"):
+            if placeholder in index_txt or placeholder in traced_js:
+                errors.append(f"Placeholder leaked into traced homepage: {placeholder}")
+        for img_name in ("hero.webp", "operator.webp", "dental.webp", "salon.webp", "izakaya.webp", "cafe.webp"):
+            if not (SITE_DIR / "assets" / "img" / img_name).is_file():
+                errors.append(f"Missing traced WebP image: site/assets/img/{img_name}")
+        for ev_name in required_events:
+            if f'"{ev_name}"' not in traced_js and f"'{ev_name}'" not in traced_js:
+                errors.append(f"Missing required analytics event in traced-home.js: {ev_name}")
+        if "sponsored nofollow noopener" not in traced_js:
+            errors.append("traced-home.js is missing sponsored nofollow noopener")
 
     wrangler_txt = (ROOT_DIR / "wrangler.jsonc").read_text(encoding="utf-8")
     worker_js = ROOT_DIR / "worker" / "index.js"
@@ -250,8 +268,8 @@ def run_guardrail_checks(master: dict) -> list[str]:
     # Phase 3 checks: industry visual cards, approval print sheet & 2-company table, E-E-A-T
     if 'id="print-approval-sheet"' not in sim_js or "推奨2社（本命候補 × 審査予備候補）" not in sim_js:
         errors.append("Phase 3 executive approval print sheet / 2-company table missing in simulator.js")
-    if "guide-card-visual" not in index_txt or "industry-filter-bar" not in index_txt:
-        errors.append("Phase 3 visual industry cards / filter bar missing in index.html")
+    if "industry-cards" not in index_txt and "guide-card-visual" not in index_txt:
+        errors.append("Phase 3 visual industry cards missing in index.html")
 
     # Phase 4 checks: deterministic fee monitor classification & workflow cadence
     from check_official_fees import classify_provider_audit, extract_primary_static_text

@@ -75,7 +75,7 @@ def classify_industry_category(article: Dict[str, Any]) -> Tuple[str, str]:
 
 def compute_asset_version() -> str:
     h = hashlib.sha256()
-    for name in ("styles.css", "providers-data.js", "simulator.js"):
+    for name in ("styles.css", "providers-data.js", "simulator.js", "traced-home.css", "traced-home.js"):
         p = SITE_DIR / "assets" / name
         if p.exists():
             h.update(p.read_bytes())
@@ -666,8 +666,62 @@ def update_index_page(
         content,
     )
     content = re.sub(r"(\./assets/styles\.css)(?:\?v=[a-f0-9]+)?", rf"\1?v={asset_ver}", content)
+    content = re.sub(r"(\./assets/traced-home\.css)(?:\?v=[a-f0-9]+)?", rf"\1?v={asset_ver}", content)
     content = re.sub(r"(\./assets/providers-data\.js)(?:\?v=[a-f0-9]+)?", rf"\1?v={asset_ver}", content)
     content = re.sub(r"(\./assets/simulator\.js)(?:\?v=[a-f0-9]+)?", rf"\1?v={asset_ver}", content)
+    content = re.sub(r"(\./assets/traced-home\.js)(?:\?v=[a-f0-9]+)?", rf"\1?v={asset_ver}", content)
+    # Keep traced footer directory updated automatically when new verified articles are added
+    if "<!-- TRACED_FOOTER_START -->" in content and "<!-- TRACED_FOOTER_END -->" in content:
+        guide_lis = "\n".join(
+            f'          <li><a href="./guides/{esc(a["slug"])}.html">{esc(a["industry_label"])}（月商{int(a.get("preset_sales_man", 150))}万円）</a></li>'
+            for a in articles
+        )
+        topic_lis = "\n".join(
+            f'          <li><a href="./topics/{esc(t["slug"])}.html">【{esc(t["concern_tag"])}】{esc(t["short_title"])}</a></li>'
+            for t in curated_topics
+        )
+        traced_footer = (
+            "<!-- TRACED_FOOTER_START -->\n"
+            "<footer>\n"
+            '  <div class="wrap">\n'
+            "    <h3>店舗DX損益ラボについて</h3>\n"
+            "    <p>運営者情報：実店舗経営の視点で、キャッシュレス決済・POSレジの料金条件と試算根拠を公開しています。</p>\n"
+            "    <p>PR表記：本ページはPR・広告を含みます。リンク先で申込等が行われた場合、運営者が報酬を受け取ることがあります。</p>\n"
+            "    <p>推薦の基準：本ページの推薦は、月間カード決済額、月額固定費、主要カード料率、POS連携、導入速度をもとに判定しています。報酬額の順に並べたランキングではありません。</p>\n"
+            f'    <p>免責事項：試算は主要カード対象の前提値（月額0円・2.48%／月額3,300円・1.98%）による概算です。実際の料率・適用条件・上限・端末費用は各公式サイト（スマレジ・PAYGATE、STORES 決済、Airペイ、Square）でご確認ください。<span data-fee-date>料金確認日：{esc(master["last_verified_date"])}</span>。</p>\n'
+            '    <div class="footer-directory" aria-label="主要カテゴリ別ページ一覧">\n'
+            "      <div>\n"
+            "        <h3>業種別の損益分岐シミュレーター</h3>\n"
+            f'        <ul class="footer-col-list">\n{guide_lis}\n        </ul>\n'
+            "      </div>\n"
+            "      <div>\n"
+            "        <h3>導入前の悩み・比較軸ガイド</h3>\n"
+            f'        <ul class="footer-col-list">\n{topic_lis}\n        </ul>\n'
+            "      </div>\n"
+            "      <div>\n"
+            "        <h3>総合診断・運営基準・法務情報</h3>\n"
+            '        <ul class="footer-col-list">\n'
+            '          <li><a href="./index.html#simulator">30秒 損益分岐シミュレーター（トップ）</a></li>\n'
+            '          <li><a href="./index.html#case-notes">モデル試算例・66万円の根拠</a></li>\n'
+            '          <li><a href="./about.html">運営方針・計算基準・更新体制</a></li>\n'
+            '          <li><a href="./privacy.html">プライバシーポリシー・免責事項</a></li>\n'
+            "        </ul>\n"
+            "      </div>\n"
+            "    </div>\n"
+            '    <div class="footer-bottom">\n'
+            f'      <span>店舗DX損益ラボ（料金確認日：<span class="tabular">{esc(master["last_verified_date"])}</span>）</span>\n'
+            "      <span>※画像はAI生成のイメージイラストです。実在の店舗・ブランドではありません。</span>\n"
+            "    </div>\n"
+            "  </div>\n"
+            "</footer>\n"
+            "<!-- TRACED_FOOTER_END -->"
+        )
+        content = re.sub(
+            r"<!-- TRACED_FOOTER_START -->.*?<!-- TRACED_FOOTER_END -->",
+            traced_footer,
+            content,
+            flags=re.DOTALL,
+        )
     index_path.write_text(content, encoding="utf-8")
 
 

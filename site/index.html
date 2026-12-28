@@ -1,307 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0F2A44">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <title>店舗DX損益ラボ｜キャッシュレス決済・POSレジ 損益分岐シミュレーター</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <meta name="theme-color" content="#1c3d5a" />
-  <meta name="description" content="個人情報入力なし・30秒で試算。月額0円（2.48〜2.50%）と月額3,300円（1.98%）の損益分岐ライン（月間カード決済66万円）をグラフで可視化し、美容室・飲食店・クリニックの手残りを最大化する決済端末・POSレジを比較します。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=083cb6d3" />
+  <meta name="description" content="月額0円・2.48%と月額3,300円・1.98%。月66万円が損益分岐点。金額を入れるだけで、あなたの店の年間差額とおすすめプランが分かります。">
+  <link rel="canonical" href="https://tenpo-pos-simulator.horie-ya-sukagawa.workers.dev/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/traced-home.css?v=152ee28b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "FAQPage",
+    "mainEntity": [
       {
-        "@type": "WebApplication",
-        "name": "店舗キャッシュレス決済＆POSレジ 損益分岐シミュレーター",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "All",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
+        "@type": "Question",
+        "name": "この診断は無料ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "無料です。個人情報の入力も不要で、金額を入れるだけで年間差額が分かります。"
         }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "月間カード決済66万円が損益分岐ラインになるのはなぜですか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "月額0円プラン（2.48%）と月額3,300円プラン（1.98%）の手数料率差は0.50%です。月額固定費3,300円を0.005で割るとちょうど660,000円になるため、毎月のカード決済額が66万円を超えると1.98%プランの方が実質負担が安くなります。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "なぜ1社だけでなく上位2社の資料・条件を同時に確認するのがおすすめなのですか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "業種や審査タイミングによって希望日の開業・切替に間に合わないリスクや、ブランド別の審査通過条件が異なるケースがあるためです。コスト最安候補の資料を取り寄せつつ、導入が早い月額0円サービスを比較・予備として押さえておくと安心です。"
-            }
-          }
-        ]
+        "@type": "Question",
+        "name": "審査に落ちたらどうなりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "決済サービスには加盟店審査があります。開業日に間に合わないリスクを避けるため、本命と予備の2社を同時に確認するのがおすすめです。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "QR決済・電子マネーの料率も同じですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "QR決済や電子マネーは、主要カードと料率が異なる場合があります。適用ブランドと料率は公式サイトでご確認ください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "なぜ2社を確認するのですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "審査結果や導入時期によって最適な選択が変わるためです。本命と予備を並行して確認すると、開業・乗り換えの遅れを防げます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1.98%プランには対象外条件がありますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "中小事業者向けプランには、年間決済高の上限などの適用条件があります。申込前に公式サイトで条件をご確認ください。"
+        }
       }
     ]
   }
   </script>
 </head>
 <body>
-  <nav class="top-nav" aria-label="サイトナビゲーション">
-    <div class="layout-frame top-nav-inner">
-      <a href="./index.html" class="brand-mark">
-        <span class="brand-name">店舗DX損益ラボ</span>
-        <span class="brand-sub">中小店舗のための決済・POSコスト実務試算</span>
-      </a>
-      <div class="nav-links">
-        <a href="#calculator-section">損益分岐試算</a>
-        <a href="#case-notes">モデル試算例・根拠</a>
-        <a href="#industry-guides">業種・悩み別</a>
-        <a href="#faq-guides">よくある質問</a>
-        <a href="./about.html">運営方針</a>
-      </div>
-      <span class="nav-pr-pill"><span class="pr-badge">PR</span>広告を含みます</span>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="./index.html">店舗DX損益ラボ<span>キャッシュレス決済・POSレジ 損益分岐シミュレーター</span></a>
+    <span class="pr-badge">PR・広告を含みます</span>
+    <div class="spacer"></div>
+    <span class="hdate">料金確認日：<span class="tabular" id="verified-date">2026-12-28</span></span>
+    <a class="btn btn-primary hbtn" href="#simulator">30秒診断</a>
+  </div>
+</header>
+
+<!-- ファーストビュー＋シミュレーター -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>月<span class="hl">66万円</span>を超えたら、決済手数料の選び方が変わります。</h1>
+      <p class="lead">月額0円・2.48%と、月額3,300円・1.98%。どちらが得かは、月間カード決済額で決まります。金額を入れるだけで、あなたの店の年間差額とおすすめプランが分かります。</p>
+      <ul class="badges">
+        <li>PR／広告を含みます</li>
+        <li>個人情報の入力不要</li>
+        <li data-fee-date>料金確認日：2026-12-28</li>
+        <li>試算ロジック公開中</li>
+      </ul>
+      <p class="operator">実店舗経営の視点で、料金条件と試算根拠を公開しています。月額0円のプランでも決済手数料・端末代はかかります。1.98%は主要カード対象で、適用条件・上限があります（各公式サイトでご確認ください）。</p>
     </div>
-  </nav>
 
-  <!-- Compact Above-the-Fold Header: Simulator Workbench Starts Immediately Below -->
-  <header class="compact-header">
-    <div class="layout-frame">
-      <div class="compact-header-top">
-        <span class="hero-category">店舗経営・決済コスト見直しシミュレーター</span>
-        <span>公式料金確認日：<strong class="tabular" id="verified-date">2026-12-28</strong></span>
+    <div class="sim-card" id="simulator">
+      <h2>月のカード決済額はいくらですか？</h2>
+      <p class="small">主要カード（Visa／Mastercard等）の月間決済額を入れてください。</p>
+      <div class="amount-row">
+        <input id="amount" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="1000000" aria-label="月のカード決済額（円）">
+        <span class="unit">円／月</span>
       </div>
-      <h1 class="compact-title">
-        キャッシュレス決済手数料、<em>年間15万円以上</em> 払い過ぎていませんか？
-      </h1>
-      <p class="compact-sub">
-        <span>月額0円（2.48〜2.50%）と月額3,300円（1.98%）の損益分岐点（月66万円）を30秒で試算</span>
-        <span class="compact-sub-accent">・個人情報入力不要 ・そのまま稟議PDF印刷可</span>
-      </p>
+      <div class="amount-man" id="amount-man"></div>
+      <input id="slider" type="range" min="100000" max="3000000" step="10000" value="1000000" aria-label="月のカード決済額スライダー">
+      <div class="range-labels"><span>10万円</span><span>300万円</span></div>
+      <div class="chips" id="chips" role="group" aria-label="金額チップ"></div>
+      <div class="optional">
+        <p>結果をより正確にする（任意）</p>
+        <div class="opt-grid">
+          <label class="f">業種
+            <select id="industry">
+              <option value="">選択しない</option>
+              <option value="dental">歯科</option>
+              <option value="salon">美容室</option>
+              <option value="izakaya">居酒屋</option>
+              <option value="cafe">カフェ</option>
+              <option value="other">その他</option>
+            </select>
+          </label>
+          <label class="f">現在の手数料率（%）
+            <input id="current-rate" type="number" inputmode="decimal" min="0" max="10" step="0.01" placeholder="例：3.24">
+          </label>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="diagnose" type="button">無料で年間差額を診断する →</button>
+      <p class="micro">30秒／登録不要／電話番号・メールアドレス不要</p>
     </div>
-  </header>
 
-  <main class="layout-frame main-content">
-    <!-- Primary Above-the-Fold Supporting Pane Workbench -->
-    <div id="simulator-root" data-preset-sales="180" data-preset-ratio="65" data-preset-mode="3.24" data-preset-priority="cost"></div>
+    <figure class="hero-figure">
+      <img src="./assets/img/hero.webp" width="1440" height="900" fetchpriority="high"
+        alt="小規模店舗の店主がタブレットPOSレジの前でお客様のカード決済を受けているイラスト">
+      <figcaption>※画像はAI生成のイメージイラストです。実在の店舗・ブランドではありません。</figcaption>
+    </figure>
+  </div>
+</div>
 
-    <!-- Section 02: Asymmetric 2-Column Editorial Reference (7 cols Model Calculations / 5 cols Formula & Policy) -->
-    <section id="case-notes" class="page-section" aria-label="売上規模別のモデル試算例と66万円の計算根拠">
-      <div class="chapter-head">
-        <span class="chapter-num">02</span>
-        <h2 class="chapter-title">売上規模別のモデル試算例と「月66万円」分岐の根拠</h2>
+<!-- 結論3カード -->
+<section style="padding-top:8px">
+  <div class="wrap">
+    <h2 class="center">結論は、この3つだけです</h2>
+    <p class="lead center" style="margin-bottom:28px">診断しなくても、まずここだけ押さえてください。</p>
+    <div class="cards3">
+      <div class="card">
+        <span class="tag">月66万円未満</span>
+        <div class="big">月額0円が有利</div>
+        <p>Airペイ／Squareなど。売上が少ない月でも固定費がかからず、まず始めるリスクが小さい選択です。</p>
       </div>
-      <p style="margin:var(--space-0) var(--space-0) var(--space-4);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">
-        ※以下は特定店舗の実在事例・導入実績ではなく、各社公開の手数料率（旧契約3.24%想定／月額0円・2.48%／月額3,300円・1.98%）に売上条件を当てはめた概算モデル試算例です。
-      </p>
-
-      <div class="grid-12">
-        <div class="col-span-7">
-          <div class="case-list">
-            <article class="case-row">
-              <span class="case-tag">モデル試算例①：既存店舗（月商180万〜300万円・カード比率65%想定）</span>
-              <h3>3.24%契約から1.98%プラン（月額3,300円）比較 → 年間約13.7万〜25.5万円の試算差額</h3>
-              <p>月間カード決済額が117万〜195万円となるモデル条件では、3.24%のまま利用し続ける場合と比べて、中小事業者向け1.98%プラン（月額3,300円固定費込み）の年間実質負担が約137,304円〜255,240円軽くなる計算になります。</p>
-            </article>
-            <article class="case-row">
-              <span class="case-tag">モデル試算例②：新規開業（月商90万円・カード比率50%想定）</span>
-              <h3>月間決済45万円モデルでは月額0円プランが年間12,600円有利（66万円超で再検討）</h3>
-              <p>月間カード決済額が分岐点の66万円に届くまでは月額0円（2.48%〜2.50%）のAirペイやSquareの方が固定費リスクを抑えられ、売上が伸びて月66万円を超えた段階で1.98%プランを検討する二段階運用が合理的です。</p>
-            </article>
-            <article class="case-row">
-              <span class="case-tag">モデル試算例③：複数スタッフ店舗（POS連携・レジ締め運用モデル）</span>
-              <h3>手数料率だけでなく「金額二度打ち防止・EC在庫連携・翌日入金」の実務条件で比較</h3>
-              <p>月59万〜73万円前後の互角帯ではプラン間の手数料差が月数百円圏内になるため、スマレジ・PAYGATEのPOS一体型やSquareの最短翌営業日入金など、現場オペレーションに合う条件で選ぶのが堅実です。</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="col-span-5 card-stack">
-          <div class="card" style="margin-bottom:var(--space-0);">
-            <h3 class="sub-heading">なぜ月間カード決済66万円が境界線か？</h3>
-            <p style="margin:var(--space-0) var(--space-0) var(--space-3);color:var(--ink-soft);">
-              「月額0円・2.48%」と「月額3,300円・1.98%」の料率差はちょうど<strong>0.50%</strong>です。
-            </p>
-            <div class="tabular formula-callout">
-              3,300円 ÷ 0.005 ＝ 月間 660,000円
-            </div>
-            <p style="margin:var(--space-3) var(--space-0) var(--space-0);color:var(--ink-soft);">
-              毎月66万円を超える店舗は固定費3,300円を払っても1.98%の方が安く、未満の店舗は月額0円プランの方が安くなります（※Squareの2.50%と比較した場合の分岐点は、3,300円 ÷ 0.0052 ＝ <strong>月約63.5万円</strong>になります）。
-            </p>
-          </div>
-
-          <aside class="editorial-note" aria-label="試算ルールと更新方針">
-            <h3>試算ルールとデータ管理方針</h3>
-            <dl>
-              <div>
-                <dt>計算式</dt>
-                <dd class="tabular">（月商 × 比率 × 12ヶ月 × 料率）＋（月額固定費 × 12ヶ月）</dd>
-              </div>
-              <div>
-                <dt>料金データの定期確認</dt>
-                <dd>各社公式料金表を基準に一元管理し、改定有無を定期的に確認しています。</dd>
-              </div>
-              <div>
-                <dt>広告表記と中立性</dt>
-                <dd>正規アフィリエイト提携収益で運営していますが、試算順位は入力条件の計算結果どおりに表示します。</dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
+      <div class="card">
+        <span class="tag">月66万円前後（59万〜73万円）</span>
+        <div class="big">ほぼ互角</div>
+        <p>料金差は小さいので、POS連携・審査速度・入金サイクルで選んでください。本命と予備、両方の確認がおすすめです。</p>
       </div>
-    </section>
+      <div class="card good">
+        <span class="tag">月66万円超</span>
+        <div class="big">1.98%が有利</div>
+        <p>スマレジ・PAYGATE／STORES決済など。決済額が増えるほど、年間差額はそのまま広がります。</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Section 03: Industry-Axis Visual Cards + Curated Concern-Axis Guides -->
-    <section id="industry-guides" class="page-section" aria-label="業種別・悩み別の専用試算ガイド">
-      <div class="chapter-head">
-        <span class="chapter-num">03</span>
-        <h2 class="chapter-title">業種別の専用シミュレーター（初期条件プリセット済み）</h2>
+<!-- 診断結果 -->
+<section style="padding-top:0" id="result-section">
+  <div class="wrap">
+    <div class="result" aria-live="polite">
+      <span class="verdict" id="verdict"></span>
+      <div class="annual" id="annual"></div>
+      <p class="annual-sub" id="annual-sub"></p>
+      <div class="bars" id="bars"></div>
+      <div class="breakdown"><table id="breakdown" aria-label="月間コスト内訳"></table></div>
+      <p class="note" id="result-note"></p>
+      <div class="result-alert">
+        ※ <strong>料金改定の公式情報（2026-12-28確認）</strong>：STORES 決済スタンダードプランは2027年2月1日以降の新規・更新より、年契約 月額3,300円→<strong>4,950円</strong>（月契約 3,960円→6,930円）へ改定予定です。お申し込み前に必ず公式サイトで最新料金をご確認ください。
       </div>
-      <p style="margin:var(--space-0) var(--space-0) var(--space-4);color:var(--ink-soft);">
-        業種ごとの平均的な月商・キャッシュレス比率をあらかじめセットした専用試算ページです。業種カテゴリで絞り込めます。
-      </p>
-      <!-- GUIDES_LIST_START -->
-        <div class="industry-filter-bar" role="group" aria-label="業種カテゴリ絞り込み">
-          <button type="button" class="preset-chip" data-industry-filter="all" aria-pressed="true">すべて表示</button>
-          <button type="button" class="preset-chip" data-industry-filter="retail" aria-pressed="false">小売・物販</button>
-          <button type="button" class="preset-chip" data-industry-filter="clinic" aria-pressed="false">医療・クリニック</button>
-          <button type="button" class="preset-chip" data-industry-filter="salon" aria-pressed="false">美容・サロン</button>
-          <button type="button" class="preset-chip" data-industry-filter="food" aria-pressed="false">飲食・カフェ</button>
-        </div>
-        <div id="guides-list" class="guide-grid is-3col">
-          <a class="guide-link-card" data-industry-cat="retail" href="./guides/apparel-selectshop-ec-pos-sync.html"><div class="guide-card-visual"><span class="guide-card-illust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span class="guide-card-tag">小売・物販</span></div><div class="guide-card-body"><span class="guide-link-meta">アパレル・雑貨セレクトショップ</span><span class="guide-card-cond tabular">初期条件：月商220万円・比率75%（月約165万円）</span><span class="guide-link-title">アパレル・雑貨店（月商220万円）の実店舗POS×ネットショップ在庫連携＆決済手数料比較</span></div><div class="guide-card-footer"><span class="guide-link-cta">この業種で30秒試算する →</span></div></a>
-          <a class="guide-link-card" data-industry-cat="clinic" href="./guides/dental-clinic-cashless-switch.html"><div class="guide-card-visual"><span class="guide-card-illust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><span class="guide-card-tag">医療・クリニック</span></div><div class="guide-card-body"><span class="guide-link-meta">歯科医院・整体・自由診療クリニック</span><span class="guide-card-cond tabular">初期条件：月商280万円・比率55%（月約154万円）</span><span class="guide-link-title">歯科・整体クリニックのカード決済手数料3.24%→1.98%乗り換え削減額シミュレーター</span></div><div class="guide-card-footer"><span class="guide-link-cta">この業種で30秒試算する →</span></div></a>
-          <a class="guide-link-card" data-industry-cat="salon" href="./guides/hair-salon-cashless-breakeven.html"><div class="guide-card-visual"><span class="guide-card-illust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span><span class="guide-card-tag">美容・サロン</span></div><div class="guide-card-body"><span class="guide-link-meta">美容室・ヘアサロン</span><span class="guide-card-cond tabular">初期条件：月商180万円・比率65%（月約117万円）</span><span class="guide-link-title">美容室（月商180万円前後）のキャッシュレス決済手数料・POSレジ損益分岐シミュレーション</span></div><div class="guide-card-footer"><span class="guide-link-cta">この業種で30秒試算する →</span></div></a>
-          <a class="guide-link-card" data-industry-cat="food" href="./guides/izakaya-restaurant-table-pos.html"><div class="guide-card-visual"><span class="guide-card-illust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span><span class="guide-card-tag">飲食・カフェ</span></div><div class="guide-card-body"><span class="guide-link-meta">居酒屋・ディナー飲食店（月商300万円規模）</span><span class="guide-card-cond tabular">初期条件：月商300万円・比率65%（月約195万円）</span><span class="guide-link-title">居酒屋・レストラン（月商300万円規模）のPOSレジ連携＆キャッシュレス手数料最適化ガイド</span></div><div class="guide-card-footer"><span class="guide-link-cta">この業種で30秒試算する →</span></div></a>
-          <a class="guide-link-card" data-industry-cat="salon" href="./guides/nail-eyelash-salon-nextday-payout.html"><div class="guide-card-visual"><span class="guide-card-illust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></span><span class="guide-card-tag">美容・サロン</span></div><div class="guide-card-body"><span class="guide-link-meta">ネイル・まつエク・個人エステルーム</span><span class="guide-card-cond tabular">初期条件：月商70万円・比率70%（月約49万円）</span><span class="guide-link-title">個人ネイル・まつエクサロン向け｜初期費用0円・最短翌日入金のキャッシュレス決済比較</span></div><div class="guide-card-footer"><span class="guide-link-cta">この業種で30秒試算する →</span></div></a>
-          <a class="guide-link-card" data-industry-cat="food" href="./guides/personal-cafe-opening-pos.html"><div class="guide-card-visual"><span class="guide-card-illust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span><span class="guide-card-tag">飲食・カフェ</span></div><div class="guide-card-body"><span class="guide-link-meta">個人カフェ・小規模飲食店</span><span class="guide-card-cond tabular">初期条件：月商90万円・比率50%（月約45万円）</span><span class="guide-link-title">個人カフェ開業（月商90万円目安）で失敗しないキャッシュレス決済＆無料POSレジ費用比較</span></div><div class="guide-card-footer"><span class="guide-link-cta">この業種で30秒試算する →</span></div></a>
-        </div>
-        <!-- GUIDES_LIST_END -->
+      <div class="candidates" id="candidates"></div>
+      <p class="note">本命＋予備の2社提示は、審査落ちや開業遅れに備えるための実務上の理由です。どちらか一方に絞らず、並行して条件確認するのがおすすめです。</p>
+    </div>
+  </div>
+</section>
 
-      <div id="concern-guides" style="margin-top:var(--space-8);">
-        <h3 class="sub-heading">導入前の悩み・重視ポイントから比較軸を選ぶ</h3>
-        <!-- CONCERN_LIST_START -->
-      <div class="concern-grid">
-          <a class="concern-card" href="./topics/screening-and-backup.html"><div><span class="rank-tag rank-2" style="margin-bottom:var(--space-2);">審査・開業日対策</span><h3 class="sub-heading" style="margin-bottom:var(--space-1);">決済審査の期間・不通過リスクと「本命＋予備」二段構えガイド</h3><p style="margin:var(--space-0);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">対象目安：新規開業店舗・クリニック・美容サロン・飲食店全般</p></div><span style="font-size:var(--text-caption-size);font-weight:700;color:var(--brand);">比較基準と試算を見る →</span></a>
-          <a class="concern-card" href="./topics/payout-cycle-cashflow.html"><div><span class="rank-tag rank-2" style="margin-bottom:var(--space-2);">入金サイクル・資金繰り</span><h3 class="sub-heading" style="margin-bottom:var(--space-1);">最短翌日入金・振込手数料0円で選ぶキャッシュフロー重視の決済比較</h3><p style="margin:var(--space-0);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">対象目安：歯科・自由診療クリニック・エステ・ネイルサロン・仕入れ先行の飲食店</p></div><span style="font-size:var(--text-caption-size);font-weight:700;color:var(--brand);">比較基準と試算を見る →</span></a>
-          <a class="concern-card" href="./topics/pos-integration-efficiency.html"><div><span class="rank-tag rank-2" style="margin-bottom:var(--space-2);">POS連携・業務効率化</span><h3 class="sub-heading" style="margin-bottom:var(--space-1);">金額二度打ち防止・レシート印刷一体型・EC在庫連携で選ぶPOS×決済比較</h3><p style="margin:var(--space-0);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">対象目安：複数スタッフの飲食店・美容室・アパレル・小売セレクトショップ</p></div><span style="font-size:var(--text-caption-size);font-weight:700;color:var(--brand);">比較基準と試算を見る →</span></a>
-          <a class="concern-card" href="./topics/pre-opening-zero-fixed.html"><div><span class="rank-tag rank-2" style="margin-bottom:var(--space-2);">開業前の0円スタート</span><h3 class="sub-heading" style="margin-bottom:var(--space-1);">新規開業で固定費リスクをゼロにする「月額0円→月66万円超で切替」二段階ガイド</h3><p style="margin:var(--space-0);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">対象目安：新規開業の個人カフェ・美容室・ネイルサロン・小規模物販・クリニック</p></div><span style="font-size:var(--text-caption-size);font-weight:700;color:var(--brand);">比較基準と試算を見る →</span></a>
-      </div>
-      <!-- CONCERN_LIST_END -->
-      </div>
-    </section>
+<!-- 比較表 -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>候補サービスの比較</h2>
+    <p class="lead">ランキングではなく、あなたの決済額で有利な側を薄緑で示しています。端末費用・入金サイクル・適用上限などの詳細条件は、各公式サイトでご確認ください。</p>
+    <div class="table-scroll">
+      <table class="compare" id="compare" aria-label="決済サービス比較表"></table>
+    </div>
+    <p class="small" style="margin-top:10px">スマホでは表を横にスクロールして見られます。<span data-fee-date>料金確認日：2026-12-28</span>。料率は主要カード対象の前提値です。QR決済・電子マネーは料率が異なる場合があります。</p>
+  </div>
+</section>
 
-    <!-- Section 04: Pre-Application FAQ (Order: 定義 -> 対象 -> 競合差 -> 実務 -> 移行 -> 料金) -->
-    <section id="faq-guides" class="page-section" aria-label="申し込み直前のよくあるご質問">
-      <div class="chapter-head">
-        <span class="chapter-num">04</span>
-        <h2 class="chapter-title">導入・乗り換え前のよくあるご質問</h2>
-      </div>
-      <div class="card" style="margin-bottom:var(--space-0);">
-        <details class="faq-item">
-          <summary>【定義】なぜ「月間カード決済66万円」が損益分岐ラインなのですか？</summary>
-          <p>月額0円プラン（Airペイ 2.48%）と月額3,300円プラン（スマレジ・PAYGATE／STORES 決済 年契約 1.98%）の手数料率差は0.50%です。月額固定費3,300円 ÷ 0.005 ＝ 660,000円となるため、月66万円を超えると1.98%プランの方が実質負担が軽くなります（※Square 2.50%との比較では 3,300円 ÷ 0.0052 ≒ 月約63.5万円が分岐点です）。</p>
-        </details>
-        <details class="faq-item">
-          <summary>【対象】中小事業者向け優遇プラン（1.98%／2.48%〜2.50%）の対象外になる条件はありますか？</summary>
-          <p>上場企業・企業グループ関連店舗や、直近1年間の決済売上上限（PAYGATEはVisa/Master年2,500万円以内、AirペイはVisa年2,000万円以下・Master年1,000万円以下等、Squareは年間キャッシュレス3,000万円未満）を超える店舗、新規加盟条件を満たさない場合は通常料率（3.24%〜3.25%等）となります。</p>
-        </details>
-        <details class="faq-item">
-          <summary>【競合差】同じ1.98%の「スマレジ・PAYGATE」と「STORES 決済」はどう選べばよいですか？</summary>
-          <p>レシートプリンター内蔵のマルチ端末と高機能クラウドPOS『スマレジ』を一体運用したい店舗にはスマレジ・PAYGATEが向いています。ネットショップや予約システムと在庫連携したい場合はSTORES 決済が候補になりますが、STORES スタンダードプランは年契約時 月額3,300円（2027年2月1日以降の新規・更新から年契約 月額4,950円へ改定予定）のため、長期の固定費も踏まえて比較してください。</p>
-        </details>
-        <details class="faq-item">
-          <summary>【実務】PayPayなどのQRコード決済や交通系電子マネーの手数料も1.98%ですか？</summary>
-          <p>いいえ。1.98%は主にVisa・Mastercardの対面クレジットカード決済が対象です（PAYGATEのJCB等は2.48%）。PayPay等のQR決済や交通系電子マネーは各社とも3.24%前後の別料率となるため、QR比率が高い店舗はブランド別料率を公式窓口でご確認ください。</p>
-        </details>
-        <details class="faq-item">
-          <summary>【移行】既存の決済端末からの乗り換えや新規開業で、審査遅れを防ぐには？</summary>
-          <p>ブランドごとの審査には数日〜数週間かかる場合があります。現在の端末を解約する前に本命候補の無料導入相談・審査を進めつつ、初期・月額0円でオンライン登録が早いSquare等を予備として並行確保しておくと、営業を止めずに移行できます。</p>
-        </details>
-        <details class="faq-item">
-          <summary>【料金】当サイトの試算や、リンク先での導入相談・アカウント作成に費用はかかりますか？</summary>
-          <p>当サイトでの試算・稟議メモ作成・PDF印刷はすべて無料（個人情報登録も不要）です。また、スマレジ・PAYGATEの無料導入相談やSquareの無料アカウント作成、各社公式サイトでの条件確認自体にも費用はかかりません。</p>
-        </details>
-      </div>
-    </section>
+<!-- なぜ66万円か -->
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <h2 class="center">なぜ66万円が分岐点なのか</h2>
+    <p class="lead center">計算式を公開します。隠すものはありません。</p>
+    <div class="formula">
+      <p class="eq">月額の差 3,300円 ÷ 料率差 0.50%<br>＝ <b>660,000円</b></p>
+      <p>月額0円・2.48%と月額3,300円・1.98%の料率差は0.50%。月間決済額が66万円を超えると、0.50%分の節約が月額3,300円を上回ります。月間差額 ＝ 0.50% × 決済額 − 3,300円、年間差額はその12倍です。</p>
+      <p class="small">注意：Square（2.50%）と比較する場合の分岐点は約63.5万円（3,300円 ÷ 0.52%）と、比較対象で分岐点が変わります。中小事業者向けプランには年間決済高などの上限条件がある場合があります。</p>
+    </div>
+    <p class="center" style="margin-top:24px"><a class="btn btn-primary" href="#simulator" style="display:inline-flex;min-width:min(420px,100%)">自分の店の金額で診断する →</a></p>
+  </div>
+</section>
 
-    <!-- EEAT_BOX_START -->
-    <aside class="eeat-box" aria-label="編集・試算基準および一次情報出典">
-      <div class="eeat-grid">
-        <div>
-          <h3 class="eeat-title">運営・試算基準（公式料金確認日：<span class="tabular">2026-12-28</span>）</h3>
-          <p style="margin:var(--space-0) var(--space-0) var(--space-2);">
-            <strong>店舗DX損益ラボ 編集部</strong>：実店舗運営におけるレジ会計・キャッシュレス導入の実務視点に基づき、各決済事業者の公開一次情報と統一計算式（<code>年間実質負担＝年間カード決済額×主要カード料率＋月額固定費×12ヶ月</code>）で検証しています。
-          </p>
-          <p style="margin:var(--space-0);">
-            損益分岐点：月額0円（2.48%）比＝<strong>月間66万円</strong>（Square 2.50%比＝<strong>月約63.5万円</strong>）。広告提携の有無で試算最安判定を歪めることはありません。詳細は <a href="./about.html" style="color:var(--brand);font-weight:700;">運営方針・試算基準</a> をご覧ください。
-          </p>
-        </div>
-        <div>
-          <h3 class="eeat-title">参照している一次情報（各社公式ページ）</h3>
-          <ul class="eeat-sources">
-          <li>スマレジ・PAYGATE 公式料金・条件ページ：<a href="https://smaregi.jp/payment/" target="_blank" rel="noopener noreferrer">https://smaregi.jp/payment/</a></li>
-          <li>STORES 決済 公式料金・条件ページ：<a href="https://stores.jp/payments" target="_blank" rel="noopener noreferrer">https://stores.jp/payments</a></li>
-          <li>Airペイ 公式料金・条件ページ：<a href="https://airregi.jp/payment/" target="_blank" rel="noopener noreferrer">https://airregi.jp/payment/</a></li>
-          <li>Square 公式料金・条件ページ：<a href="https://squareup.com/jp/ja/payments" target="_blank" rel="noopener noreferrer">https://squareup.com/jp/ja/payments</a></li>
-          </ul>
-        </div>
-      </div>
-    </aside>
-    <!-- EEAT_BOX_END -->
+<!-- 業種別ガイド -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>業種別の見方</h2>
+    <p class="lead">料金の判定は同じでも、効いてくるポイントは業種で違います。</p>
+    <div class="cards4" id="industry-cards"></div>
+  </div>
+</section>
 
-    <!-- FOOTER_DIR_START -->
-    <footer class="site-footer">
-      <p style="margin:var(--space-0);">※免責事項：本シミュレーションは各社公開の中小事業者向けプラン（Visa/Mastercard等）を基準とした概算試算です。業種・年間キャッシュレス決済高・審査結果・QR/電子マネー比率等により実際の適用料率は異なります。お申し込み前に必ず各公式サイトの最新規約・料金表をご確認ください。</p>
-      <div class="footer-directory" aria-label="主要カテゴリ別ページ一覧">
-        <div>
-          <h3 class="footer-col-title">業種別の損益分岐シミュレーター</h3>
-          <ul class="footer-col-list">
-            <li><a href="./guides/apparel-selectshop-ec-pos-sync.html">アパレル・雑貨セレクトショップ（月商220万円試算）</a></li>
-            <li><a href="./guides/dental-clinic-cashless-switch.html">歯科医院・整体・自由診療クリニック（月商280万円試算）</a></li>
-            <li><a href="./guides/hair-salon-cashless-breakeven.html">美容室・ヘアサロン（月商180万円試算）</a></li>
-            <li><a href="./guides/izakaya-restaurant-table-pos.html">居酒屋・ディナー飲食店（月商300万円規模）（月商300万円試算）</a></li>
-            <li><a href="./guides/nail-eyelash-salon-nextday-payout.html">ネイル・まつエク・個人エステルーム（月商70万円試算）</a></li>
-            <li><a href="./guides/personal-cafe-opening-pos.html">個人カフェ・小規模飲食店（月商90万円試算）</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-col-title">導入前の悩み・比較軸ガイド</h3>
-          <ul class="footer-col-list">
-            <li><a href="./topics/screening-and-backup.html">【審査・開業日対策】決済審査の期間・不通過リスクと「本命＋予備」二段構えガイド</a></li>
-            <li><a href="./topics/payout-cycle-cashflow.html">【入金サイクル・資金繰り】最短翌日入金・振込手数料0円で選ぶキャッシュフロー重視の決済比較</a></li>
-            <li><a href="./topics/pos-integration-efficiency.html">【POS連携・業務効率化】金額二度打ち防止・レシート印刷一体型・EC在庫連携で選ぶPOS×決済比較</a></li>
-            <li><a href="./topics/pre-opening-zero-fixed.html">【開業前の0円スタート】新規開業で固定費リスクをゼロにする「月額0円→月66万円超で切替」二段階ガイド</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-col-title">総合診断・運営基準・法務情報</h3>
-          <ul class="footer-col-list">
-            <li><a href="./index.html#calculator-section">30秒 損益分岐シミュレーター（総合トップ）</a></li>
-            <li><a href="./index.html#case-notes">売上規模別のモデル試算例・66万円の根拠</a></li>
-            <li><a href="./about.html">運営方針・計算基準・更新体制</a></li>
-            <li><a href="./privacy.html">プライバシーポリシー・免責事項</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-inner">
-        <nav class="footer-links" aria-label="フッター基本リンク">
-          <a class="footer-link is-current" href="./index.html">総合トップ</a>
-          <a class="footer-link" href="./about.html">運営方針・試算基準</a>
-          <a class="footer-link" href="./privacy.html">プライバシーポリシー・免責事項</a>
-        </nav>
-        <span>店舗DX損益ラボ（料金確認日：<span class="tabular">2026-12-28</span>）</span>
-      </div>
-    </footer>
-    <!-- FOOTER_DIR_END -->
-  </main>
+<!-- 試算例 -->
+<section style="padding-top:0" id="case-notes">
+  <div class="wrap">
+    <h2>モデル試算例</h2>
+    <p class="lead">特定店舗の実在事例・導入実績ではなく、上記計算式に基づくモデル試算例です。</p>
+    <div class="cards3" id="examples"></div>
+  </div>
+</section>
 
-  <script src="./assets/providers-data.js?v=083cb6d3"></script>
-  <script src="./assets/simulator.js?v=083cb6d3"></script>
+<!-- 導入手順 -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>乗り換え・導入の手順</h2>
+    <p class="lead">審査期間を見込んで、本命と予備を同時に進めるのが失敗しない進め方です。</p>
+    <div class="steps">
+      <div class="card step"><div class="num">1</div><h3>金額で当たりを付ける</h3><p>月のカード決済額から、本命プランと予備候補を決めます。</p></div>
+      <div class="card step"><div class="num">2</div><h3>2社の条件を同時確認</h3><p>公式サイトで適用条件・上限・端末費用・入金サイクルを確認します。</p></div>
+      <div class="card step"><div class="num">3</div><h3>審査に申し込む</h3><p>加盟店審査には時間がかかる場合があります。開業日から逆算して早めに。</p></div>
+      <div class="card step"><div class="num">4</div><h3>POS連携と運用を整える</h3><p>レジ連携・入金確認・スタッフの操作まで整えて切り替えます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <h2 class="center">よくある質問</h2>
+    <div style="margin-top:24px" id="faq">
+      <details><summary>この診断は無料ですか？</summary><div class="a">無料です。個人情報の入力も不要で、金額を入れるだけで年間差額が分かります。</div></details>
+      <details><summary>審査に落ちたらどうなりますか？</summary><div class="a">決済サービスには加盟店審査があります。開業日に間に合わないリスクを避けるため、本命と予備の2社を同時に確認するのがおすすめです。</div></details>
+      <details><summary>QR決済・電子マネーの料率も同じですか？</summary><div class="a">QR決済や電子マネーは、主要カードと料率が異なる場合があります。適用ブランドと料率は公式サイトでご確認ください。</div></details>
+      <details><summary>なぜ2社を確認するのですか？</summary><div class="a">審査結果や導入時期によって最適な選択が変わるためです。本命と予備を並行して確認すると、開業・乗り換えの遅れを防げます。</div></details>
+      <details><summary>1.98%プランには対象外条件がありますか？</summary><div class="a">中小事業者向けプランには、年間決済高の上限などの適用条件がある場合があります。申込前に公式サイトで条件をご確認ください。</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 運営者について -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="operator-block eeat-box">
+      <figure>
+        <img src="./assets/img/operator.webp" width="1440" height="900" loading="lazy"
+          alt="店舗経営者が閉店後の店内でタブレットと電卓を使って売上数字を確認しているイラスト">
+      </figure>
+      <div>
+        <h2>運営者について</h2>
+        <p>実店舗経営の視点で、キャッシュレス決済・POSレジの料金条件と試算根拠を公開しています。数字は強く、条件は近くに、弱点は隠さない——それがこのサイトの基準です。</p>
+        <p class="small">本ページの推薦は月間カード決済額・月額固定費・主要カード料率・POS連携・導入速度をもとに判定しており、報酬額の順に並べたランキングではありません。画像はすべてAI生成のイメージイラストで、実在の店舗・ブランドではありません。</p>
+        <ul class="eeat-links">
+          <li>スマレジ・PAYGATE：<a href="https://smaregi.jp/payment/" target="_blank" rel="noopener noreferrer">公式料金・条件ページ</a></li>
+          <li>STORES 決済：<a href="https://stores.jp/payments" target="_blank" rel="noopener noreferrer">公式料金・改定情報ページ</a></li>
+          <li>Airペイ：<a href="https://airregi.jp/payment/" target="_blank" rel="noopener noreferrer">公式料金・ディスカウント条件</a></li>
+          <li>Square：<a href="https://squareup.com/jp/ja/payments" target="_blank" rel="noopener noreferrer">公式料金・中小条件ページ</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 最終CTA -->
+<section style="padding-top:0" id="final-section">
+  <div class="wrap">
+    <div class="final" id="final-cta"></div>
+  </div>
+</section>
+
+<!-- TRACED_FOOTER_START -->
+<footer>
+  <div class="wrap">
+    <h3>店舗DX損益ラボについて</h3>
+    <p>運営者情報：実店舗経営の視点で、キャッシュレス決済・POSレジの料金条件と試算根拠を公開しています。</p>
+    <p>PR表記：本ページはPR・広告を含みます。リンク先で申込等が行われた場合、運営者が報酬を受け取ることがあります。</p>
+    <p>推薦の基準：本ページの推薦は、月間カード決済額、月額固定費、主要カード料率、POS連携、導入速度をもとに判定しています。報酬額の順に並べたランキングではありません。</p>
+    <p>免責事項：試算は主要カード対象の前提値（月額0円・2.48%／月額3,300円・1.98%）による概算です。実際の料率・適用条件・上限・端末費用は各公式サイト（スマレジ・PAYGATE、STORES 決済、Airペイ、Square）でご確認ください。<span data-fee-date>料金確認日：2026-12-28</span>。</p>
+    <div class="footer-directory" aria-label="主要カテゴリ別ページ一覧">
+      <div>
+        <h3>業種別の損益分岐シミュレーター</h3>
+        <ul class="footer-col-list">
+          <li><a href="./guides/apparel-selectshop-ec-pos-sync.html">アパレル・雑貨セレクトショップ（月商220万円）</a></li>
+          <li><a href="./guides/dental-clinic-cashless-switch.html">歯科医院・整体・自由診療クリニック（月商280万円）</a></li>
+          <li><a href="./guides/hair-salon-cashless-breakeven.html">美容室・ヘアサロン（月商180万円）</a></li>
+          <li><a href="./guides/izakaya-restaurant-table-pos.html">居酒屋・ディナー飲食店（月商300万円規模）（月商300万円）</a></li>
+          <li><a href="./guides/nail-eyelash-salon-nextday-payout.html">ネイル・まつエク・個人エステルーム（月商70万円）</a></li>
+          <li><a href="./guides/personal-cafe-opening-pos.html">個人カフェ・小規模飲食店（月商90万円）</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>導入前の悩み・比較軸ガイド</h3>
+        <ul class="footer-col-list">
+          <li><a href="./topics/screening-and-backup.html">【審査・開業日対策】決済審査の期間・不通過リスクと「本命＋予備」二段構えガイド</a></li>
+          <li><a href="./topics/payout-cycle-cashflow.html">【入金サイクル・資金繰り】最短翌日入金・振込手数料0円で選ぶキャッシュフロー重視の決済比較</a></li>
+          <li><a href="./topics/pos-integration-efficiency.html">【POS連携・業務効率化】金額二度打ち防止・レシート印刷一体型・EC在庫連携で選ぶPOS×決済比較</a></li>
+          <li><a href="./topics/pre-opening-zero-fixed.html">【開業前の0円スタート】新規開業で固定費リスクをゼロにする「月額0円→月66万円超で切替」二段階ガイド</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>総合診断・運営基準・法務情報</h3>
+        <ul class="footer-col-list">
+          <li><a href="./index.html#simulator">30秒 損益分岐シミュレーター（トップ）</a></li>
+          <li><a href="./index.html#case-notes">モデル試算例・66万円の根拠</a></li>
+          <li><a href="./about.html">運営方針・計算基準・更新体制</a></li>
+          <li><a href="./privacy.html">プライバシーポリシー・免責事項</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>店舗DX損益ラボ（料金確認日：<span class="tabular">2026-12-28</span>）</span>
+      <span>※画像はAI生成のイメージイラストです。実在の店舗・ブランドではありません。</span>
+    </div>
+  </div>
+</footer>
+<!-- TRACED_FOOTER_END -->
+
+<div class="sticky" id="sticky">
+  <div class="sticky-in">
+    <a class="btn btn-primary" id="sticky-btn" href="#simulator">月66万円が分岐点｜30秒診断</a>
+    <button class="sticky-close" id="sticky-close" type="button" aria-label="追従バーを閉じる">✕</button>
+  </div>
+</div>
+
+<script src="./assets/providers-data.js?v=152ee28b"></script>
+<script src="./assets/traced-home.js?v=152ee28b"></script>
 </body>
 </html>
