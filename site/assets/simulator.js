@@ -10,6 +10,12 @@
     return (Math.round(man * 10) / 10).toLocaleString('ja-JP') + '万円';
   }
 
+  function clampNum(val, min, max, fallback) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -28,6 +34,18 @@
     dining: { label: '居酒屋・飲食', sales: 300, ratio: 65, mode: '3.24', priority: 'pos' },
     clinic: { label: '歯科・整体', sales: 280, ratio: 55, mode: '3.24', priority: 'cashflow' },
     apparel: { label: 'アパレル・小売', sales: 220, ratio: 75, mode: '3.24', priority: 'pos' }
+  };
+
+  const MODE_LABELS = {
+    '3.24': '既存3.24%見直し',
+    '3.74': '既存3.74%見直し',
+    '0': '新規開業'
+  };
+
+  const PRIORITY_LABELS = {
+    cost: 'コスト最安重視',
+    cashflow: '翌日入金重視',
+    pos: 'POS連携重視'
   };
 
   const BRAND_META = {
@@ -59,10 +77,14 @@
   const analyticsState = {
     monthlyCardBand: '74_to_149man',
     industry: 'default',
-    recommendedPlan: '1.98_paid'
+    recommendedPlan: '1.98_paid',
+    firstPartyEndpoint: '/api/event'
   };
 
   function trackPosEvent(eventName, params) {
+    const pagePath = (typeof window.location !== 'undefined' && window.location.pathname)
+      ? window.location.pathname
+      : '/';
     const safePayload = {
       placement: (params && params.placement) || 'page',
       monthly_card_band: (params && params.monthly_card_band) || analyticsState.monthlyCardBand,
@@ -79,6 +101,22 @@
       window.gtag('event', eventName, safePayload);
     }
 
+    // First-party Cloudflare Worker beacon (active on http/https; zero raw sales numbers)
+    if (
+      typeof navigator !== 'undefined' &&
+      typeof navigator.sendBeacon === 'function' &&
+      typeof window.location !== 'undefined' &&
+      (window.location.protocol === 'https:' || window.location.protocol === 'http:') &&
+      analyticsState.firstPartyEndpoint
+    ) {
+      try {
+        const body = JSON.stringify(Object.assign({ event: eventName, page_path: pagePath }, safePayload));
+        navigator.sendBeacon(analyticsState.firstPartyEndpoint, body);
+      } catch (_err) {
+        // Ignore beacon failures gracefully
+      }
+    }
+
     window.__POS_ANALYTICS_QUEUE__ = window.__POS_ANALYTICS_QUEUE__ || [];
     window.__POS_ANALYTICS_QUEUE__.push({
       event: eventName,
@@ -89,13 +127,13 @@
       window.__POS_ANALYTICS_QUEUE__.shift();
     }
 
-    if (typeof window.CustomEvent === 'function') {
+    if (typeof window.CustomEvent === 'function' && typeof window.dispatchEvent === 'function') {
       window.dispatchEvent(new CustomEvent('pos:analytics', {
         detail: { event: eventName, payload: safePayload }
       }));
     }
 
-    if (typeof window.location !== 'undefined' && window.location.search.indexOf('debug_analytics=1') !== -1) {
+    if (typeof window.location !== 'undefined' && String(window.location.search || '').indexOf('debug_analytics=1') !== -1) {
       console.info('[POS Analytics]', eventName, safePayload);
     }
   }
@@ -139,20 +177,25 @@
     const parityMax = Number(parityRange[1]);
 
     const monthlyCardYen = Math.round(salesMan * 10000 * (ratioPct / 100));
-    const monthlyCardMan = Math.round(monthlyCardYen / 10000);
+    const monthlyCardMan = Math.round((monthlyCardYen / 10000) * 10) / 10;
     const annualCardYen = monthlyCardYen * 12;
 
     const freeTierAnnual = Math.round(annualCardYen * 0.0248);
     const paidTierAnnual = Math.round(annualCardYen * 0.0198 + 3300 * 12);
     const tierGapYen = Math.abs(freeTierAnnual - paidTierAnnual);
+    const tierMonthlyGapYen = Math.round(tierGapYen / 12);
     const oldAnnual = currentRatePct > 0 ? Math.round(annualCardYen * (currentRatePct / 100)) : 0;
 
-    // 1. Unbiased cost calculation for each provider
+    // 1. Unbiased cost calculation + fee/fixed breakdown for each provider
     const withCosts = masterData.providers.map((p) => {
-      const annualFeeYen = Math.round(annualCardYen * p.card_fee_rate + p.monthly_fee_yen * 12);
+      const cardFeeOnlyAnnual = Math.round(annualCardYen * p.card_fee_rate);
+      const fixedFeeAnnual = Math.round(p.monthly_fee_yen * 12);
+      const annualFeeYen = cardFeeOnlyAnnual + fixedFeeAnnual;
       const threeYearYen = annualFeeYen * 3;
       const approved = isApprovedAffiliate(p);
       return Object.assign({}, p, {
+        cardFeeOnlyAnnual: cardFeeOnlyAnnual,
+        fixedFeeAnnual: fixedFeeAnnual,
         annualFeeYen: annualFeeYen,
         threeYearYen: threeYearYen,
         isApprovedAffiliate: approved
@@ -166,8 +209,8 @@
     });
     const lowestCostProvider = pureCostSorted[0];
     const savedVsOldMax = currentRatePct > 0 ? Math.max(0, oldAnnual - minAnnualCost) : 0;
+    const savedVsOldMonthly = Math.round(savedVsOldMax / 12);
 
-    // Pure cost judgment (NEVER distorted by affiliate_status)
     let costWinnerTier = 'exact_tie';
     if (paidTierAnnual < freeTierAnnual) {
       costWinnerTier = '1.98_paid';
@@ -180,7 +223,6 @@
       ? 'parity_zone'
       : (monthlyCardYen > parityMax ? '1.98_paid' : '0_yen_free');
 
-    // 2. Display ranking: keeps true cost order, only breaking ties & parity-zone near-ties in favor of approved offer
     const ranked = withCosts.map((p) => {
       let sortScore = p.annualFeeYen;
       if (priority === 'cashflow' && p.cashflow_strength) sortScore -= 45000;
@@ -197,13 +239,11 @@
       });
     }).sort((a, b) => a.sortScore - b.sortScore);
 
-    // 3. Select "本命1社 + 予備1社" pair (distinct risk-hedging pair: main + fast/0-yen screening backup)
     const primaryCandidate = ranked[0];
     let backupCandidate = ranked.find((p) => p.id !== primaryCandidate.id && p.monthly_fee_yen === 0);
     if (!backupCandidate) {
       backupCandidate = ranked[1];
     }
-    // Prefer Square as screening/opening-date backup when primary is a paid 1.98% terminal
     if (primaryCandidate.monthly_fee_yen > 0) {
       const squareItem = ranked.find((p) => p.id === 'square');
       if (squareItem && squareItem.id !== primaryCandidate.id) {
@@ -229,9 +269,11 @@
       freeTierAnnual: freeTierAnnual,
       paidTierAnnual: paidTierAnnual,
       tierGapYen: tierGapYen,
+      tierMonthlyGapYen: tierMonthlyGapYen,
       oldAnnual: oldAnnual,
       minAnnualCost: minAnnualCost,
       savedVsOldMax: savedVsOldMax,
+      savedVsOldMonthly: savedVsOldMonthly,
       lowestCostProvider: lowestCostProvider,
       primaryCandidate: primaryCandidate,
       backupCandidate: backupCandidate,
@@ -332,13 +374,13 @@
       headTitle = sim.tierGapYen === 0
         ? '月66万円ちょうどで両プラン同額 — 実務相性（本命＋予備）で選ぶゾーンです'
         : `月59万〜73万円は「ほぼ互角」（年間差額 ${formatYen(sim.tierGapYen)}）— 機能と審査速度で選ぶのが合理的です`;
-      headNote = '手数料差が月数百円圏内のため、POSレジ一体運用を見据える本命1社と、審査・開業日遅延に備える月額0円の予備1社を確認しておくと失敗しません（※Square 2.50%比較時の分岐点は月約63.5万円）。';
+      headNote = '手数料差が月数百円圏内のため、POSレジ一体運用を見据える本命1社と、審査・開業日遅延に備える月額0円の予備1社を確認しておくと失敗しません。';
     } else if (sim.costWinnerTier === '1.98_paid') {
       headTitle = `1.98%プランが年間 ${formatYen(sim.tierGapYen)} 有利 — 本命1社＋審査予備1社の確認ステップ`;
-      headNote = '月66万円を超えているため1.98%プランが最安圏になります。審査落ちや導入日遅延リスクに備え、固定費0円の予備候補も並行確認するのが現場の定石です（※Square 2.50%比較時の分岐点は月約63.5万円）。';
+      headNote = '月66万円を超えているため1.98%プランが最安圏になります。審査落ちや導入日遅延リスクに備え、固定費0円の予備候補も並行確認するのが現場の定石です。';
     } else {
       headTitle = `月額0円プランが年間 ${formatYen(sim.tierGapYen)} 有利 — 固定費0円の本命＋予備候補`;
-      headNote = '月66万円未満のため、まずは月額固定費0円のサービスから始めるのが最も低リスクです（※Square 2.50%比較時の分岐点は月約63.5万円）。';
+      headNote = '月66万円未満のため、まずは月額固定費0円のサービスから始めるのが最も低リスクです。';
     }
 
     const p1BtnClass = p1IsAff ? 'cta-button is-hot' : 'cta-button is-backup-outline';
@@ -352,7 +394,6 @@
       ? p2.cta_label
       : `審査に備えて予備候補（${p2.short_name}公式）も確認する`;
 
-    // If <59万 and neither p1 nor p2 is PAYGATE, provide a quiet 1-line link for stores wanting POS integration from day 1
     const paygate = sim.ranked.find((p) => p.id === 'smaregi_paygate');
     const posConsultNote = (!p1IsAff && paygate && paygate.isApprovedAffiliate) ? `
       <div style="margin-top:var(--space-3);padding-top:var(--space-3);border-top:var(--border-thin) solid var(--border);font-size:var(--text-caption-size);line-height:var(--text-body-sm-lh);color:var(--ink-soft);">
@@ -369,7 +410,7 @@
     ` : '';
 
     return `
-      <section class="dual-action-box" aria-label="推奨される本命1社と予備1社の確認ステップ">
+      <section class="dual-action-box" id="dual-action-section" aria-label="推奨される本命1社と予備1社の確認ステップ">
         <div class="dual-action-head">
           <h3 class="dual-action-title">${escapeHtml(headTitle)}</h3>
           <p class="dual-action-note">${escapeHtml(headNote)}</p>
@@ -380,7 +421,7 @@
             <div>
               <span class="dual-slot-role">本命候補（${p1.isLowestCostTie ? 'この条件で試算最安' : '実務・POS連携推奨'}）</span>
               <h4 class="dual-slot-name">${escapeHtml(p1.name)}</h4>
-              <p class="dual-slot-desc">年間実質負担 目安：<strong class="tabular">${formatYen(p1.annualFeeYen)}</strong> ／ ${escapeHtml(p1.highlight_tag)}</p>
+              <p class="dual-slot-desc">年間実質負担：<strong class="tabular">${formatYen(p1.annualFeeYen)}</strong>（手数料${formatYen(p1.cardFeeOnlyAnnual)}＋固定費${formatYen(p1.fixedFeeAnnual)}）</p>
             </div>
             <div>
               <a class="${p1BtnClass}"
@@ -458,7 +499,6 @@
       </div>
     ` : '';
 
-    // Visual CTA strength strictly reflects approved revenue status vs official reference link
     const ctaClass = isAff
       ? (idx === 0 ? 'cta-button is-hot' : 'cta-button')
       : 'cta-button is-official';
@@ -475,7 +515,7 @@
             <h3 class="provider-name">${escapeHtml(p.name)}</h3>
           </div>
           <div class="cost-box tabular">
-            <div class="cost-caption">年間実質負担（手数料＋月額）</div>
+            <div class="cost-caption">年間実質負担（手数料${formatYen(p.cardFeeOnlyAnnual)}＋固定費${formatYen(p.fixedFeeAnnual)}）</div>
             <div class="cost-figure">${formatYen(p.annualFeeYen)}<span class="cost-unit"> / 年</span></div>
             <div class="cost-caption">3年累計目安：${formatYen(p.threeYearYen)}</div>
           </div>
@@ -514,7 +554,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Page-Wide Delegated Analytics Listeners (Guides, FAQs, Outbound CTAs)
+     Page-Wide Delegated Analytics Listeners
      ------------------------------------------------------------------------ */
   function attachGlobalAnalyticsDelegation() {
     document.addEventListener('click', (ev) => {
@@ -569,7 +609,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Interactive Simulator Initialization
+     Interactive Simulator Initialization (Phase 2 Mobile FV + Motion + Sticky)
      ------------------------------------------------------------------------ */
   function initSimulator() {
     attachGlobalAnalyticsDelegation();
@@ -578,10 +618,15 @@
     const data = window.POS_SIMULATOR_DATA;
     if (!root || !data || !Array.isArray(data.providers)) return;
 
-    const initSales = Number(root.dataset.presetSales || 180);
-    const initRatio = Number(root.dataset.presetRatio || 65);
+    if (data.analytics && data.analytics.first_party_endpoint) {
+      analyticsState.firstPartyEndpoint = data.analytics.first_party_endpoint;
+    }
+
+    const initSales = clampNum(root.dataset.presetSales, 10, 2000, 180);
+    const initRatio = clampNum(root.dataset.presetRatio, 5, 100, 65);
     const initMode = root.dataset.presetMode || '3.24';
     const initPriority = root.dataset.presetPriority || 'cost';
+    const isDesktopInit = typeof window.innerWidth === 'number' && window.innerWidth >= 840;
 
     const pathMatch = (typeof window.location !== 'undefined' && window.location.pathname)
       ? window.location.pathname.match(/guides\/([^/]+)\.html/)
@@ -590,64 +635,77 @@
 
     root.innerHTML = `
       <div class="workbench-grid" id="calculator-section">
-        <!-- Supporting Left Control Pane (Sticky on Expanded 840px+) -->
+        <!-- Supporting Left Control Pane (Fits inside Mobile 375x667 First View) -->
         <aside class="pane-controls" aria-label="試算条件の入力">
           <div class="control-pane-card">
             <div class="control-pane-head">
-              <h2>試算条件を入力</h2>
-              <div class="control-pane-sub">個人情報不要・スライダー連動</div>
+              <h2>30秒 損益分岐試算</h2>
+              <span class="control-pane-sub">個人情報不要・直接入力可</span>
             </div>
 
-            <div>
-              <div class="field-label" style="margin-bottom:var(--space-2);"><span>業種プリセット</span></div>
-              <div class="preset-compact-grid" role="group" aria-label="業種別プリセット選択">
-                ${Object.entries(PRESETS).map(([key, p]) => `
-                  <button type="button" class="preset-chip" data-preset="${key}" aria-pressed="false">
-                    ${escapeHtml(p.label)}
-                  </button>
-                `).join('')}
-              </div>
+            <div class="preset-compact-grid" role="group" aria-label="業種別プリセット選択">
+              ${Object.entries(PRESETS).map(([key, p]) => `
+                <button type="button" class="preset-chip" data-preset="${key}" aria-pressed="false">
+                  ${escapeHtml(p.label)}
+                </button>
+              `).join('')}
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="sim-sales">
-                <span>月間総売上（税込目安）</span>
-                <output id="out-sales" for="sim-sales" class="tabular">${initSales}万円</output>
-              </label>
+              <div class="field-label">
+                <label for="sim-sales-num">月間総売上（税込目安）</label>
+                <div class="num-input-group">
+                  <input id="sim-sales-num" class="num-direct-input tabular" type="number" inputmode="numeric" min="10" max="2000" step="1" value="${initSales}" />
+                  <span class="num-unit">万円</span>
+                </div>
+              </div>
               <div class="range-hit-wrap">
-                <input id="sim-sales" type="range" min="40" max="800" step="10" value="${initSales}" />
+                <input id="sim-sales" type="range" min="10" max="800" step="5" value="${Math.min(800, initSales)}" aria-label="月間総売上スライダー" />
               </div>
-              <div class="slider-ticks tabular"><span>40万</span><span>200万</span><span>400万</span><span>800万</span></div>
+              <div class="slider-ticks tabular"><span>10万</span><span>200万</span><span>400万</span><span>800万+</span></div>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="sim-ratio">
-                <span>キャッシュレス比率</span>
-                <output id="out-ratio" for="sim-ratio" class="tabular">${initRatio}%</output>
-              </label>
+              <div class="field-label">
+                <label for="sim-ratio-num">キャッシュレス比率</label>
+                <div class="num-input-group">
+                  <input id="sim-ratio-num" class="num-direct-input tabular" type="number" inputmode="numeric" min="5" max="100" step="1" value="${initRatio}" />
+                  <span class="num-unit">%</span>
+                </div>
+              </div>
               <div class="range-hit-wrap">
-                <input id="sim-ratio" type="range" min="10" max="100" step="5" value="${initRatio}" />
+                <input id="sim-ratio" type="range" min="5" max="100" step="5" value="${initRatio}" aria-label="キャッシュレス比率スライダー" />
               </div>
-              <div class="slider-ticks tabular"><span>10%</span><span>40%</span><span>70%</span><span>100%</span></div>
+              <div class="monthly-card-summary tabular">
+                <span>月間カード決済額 目安</span>
+                <strong id="out-monthly-card" style="color:var(--brand);"></strong>
+              </div>
             </div>
 
-            <div class="field-group">
-              <label class="field-label" for="sim-mode"><span>現在のご状況</span></label>
-              <select id="sim-mode" class="field-select">
-                <option value="3.24" ${initMode === '3.24' ? 'selected' : ''}>既存契約の見直し（3.24%前後）</option>
-                <option value="3.74" ${initMode === '3.74' ? 'selected' : ''}>既存契約の見直し（3.74%前後）</option>
-                <option value="0" ${initMode === '0' ? 'selected' : ''}>新規開業・初めて導入する</option>
-              </select>
-            </div>
+            <details class="optional-fields-details" id="sim-optional-details" ${isDesktopInit ? 'open' : ''}>
+              <summary>
+                <span id="optional-summary-text">比較条件：${escapeHtml(MODE_LABELS[initMode] || '既存見直し')} ／ ${escapeHtml(PRIORITY_LABELS[initPriority] || 'コスト最安')}</span>
+              </summary>
+              <div class="optional-fields-body">
+                <div class="field-group">
+                  <label class="field-label" for="sim-mode"><span>現在のご状況</span></label>
+                  <select id="sim-mode" class="field-select">
+                    <option value="3.24" ${initMode === '3.24' ? 'selected' : ''}>既存契約の見直し（3.24%前後）</option>
+                    <option value="3.74" ${initMode === '3.74' ? 'selected' : ''}>既存契約の見直し（3.74%前後）</option>
+                    <option value="0" ${initMode === '0' ? 'selected' : ''}>新規開業・初めて導入する</option>
+                  </select>
+                </div>
 
-            <div class="field-group">
-              <label class="field-label" for="sim-priority"><span>重視したい軸</span></label>
-              <select id="sim-priority" class="field-select">
-                <option value="cost" ${initPriority === 'cost' ? 'selected' : ''}>年間コストを最安にしたい</option>
-                <option value="cashflow" ${initPriority === 'cashflow' ? 'selected' : ''}>入金スピード重視（翌日入金）</option>
-                <option value="pos" ${initPriority === 'pos' ? 'selected' : ''}>POS連携・レシート一体型</option>
-              </select>
-            </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim-priority"><span>重視したい軸</span></label>
+                  <select id="sim-priority" class="field-select">
+                    <option value="cost" ${initPriority === 'cost' ? 'selected' : ''}>年間コストを最安にしたい</option>
+                    <option value="cashflow" ${initPriority === 'cashflow' ? 'selected' : ''}>入金スピード重視（翌日入金）</option>
+                    <option value="pos" ${initPriority === 'pos' ? 'selected' : ''}>POS連携・レシート一体型</option>
+                  </select>
+                </div>
+              </div>
+            </details>
 
             <div class="action-toolbar">
               <button type="button" id="btn-copy-memo" class="btn-secondary" style="flex:1;">
@@ -661,44 +719,60 @@
           </div>
         </aside>
 
-        <!-- Primary Right Results Dashboard (KPI Strip -> Dual CTA Box -> Tabs) -->
+        <!-- Primary Right Results Dashboard (Max Annual Diff + Inline Bars/Breakdown + Caveats -> Dual CTA -> Tabs) -->
         <div class="pane-results" id="ranking-section">
-          <!-- 1. Top 3-KPI Summary Strip -->
-          <section class="kpi-strip" aria-live="polite" aria-label="試算結果サマリー">
-            <div class="kpi-card is-primary">
-              <div id="kpi-1-label" class="kpi-card-label">年間コスト改善目安</div>
-              <div id="kpi-1-val" class="kpi-card-num tabular"></div>
-              <div id="kpi-1-sub" class="kpi-card-sub"></div>
+          <!-- 1. Hero Result Summary Card (Phase 2-2 & 2-3) -->
+          <section class="result-hero-card" id="result-summary-card" aria-live="polite" aria-label="年間差額と実質負担内訳">
+            <div class="result-hero-top">
+              <span id="hero-verdict-badge" class="result-verdict-badge"></span>
+              <span class="result-verified-stamp tabular">公式料金確認日：${escapeHtml(data.last_verified_date || '2026-12-28')}</span>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-card-label">損益分岐の判定（分岐：月66万）</div>
-              <div id="kpi-2-val" class="kpi-card-num is-verdict"></div>
-              <div id="kpi-2-sub" class="kpi-card-sub tabular"></div>
+
+            <div id="hero-diff-label" class="result-hero-label"></div>
+            <div id="hero-diff-num" class="result-hero-figure tabular"></div>
+
+            <div class="result-submetrics tabular">
+              <span>月額差：<strong id="hero-monthly-diff"></strong></span>
+              <span>プラン間比較：<strong id="hero-tier-diff"></strong></span>
+              <span>3年間累計：<strong id="hero-3yr-diff"></strong></span>
             </div>
-            <div class="kpi-card">
-              <div id="kpi-3-label" class="kpi-card-label">3年間累計インパクト</div>
-              <div id="kpi-3-val" class="kpi-card-num tabular"></div>
-              <div id="kpi-3-sub" class="kpi-card-sub">手元に残る純利益の目安</div>
+
+            <div>
+              <div class="breakdown-section-title">
+                <span>年間実質負担の内訳比較（決済手数料＋月額固定費）</span>
+                <span class="bar-breakdown-note">棒が短いほど負担が軽い</span>
+              </div>
+              <div id="hero-bar-breakdown" class="bar-compare-list tabular"></div>
             </div>
+
+            <aside class="result-caveats-box" aria-label="適用条件と注意事項">
+              <p class="result-caveats-title">※試算結果の適用条件・ご注意（申し込み前に必ず各社公式条件をご確認ください）</p>
+              <ul class="result-caveats-list">
+                <li><strong>1.98%・優遇料率の対象と年間上限</strong>：中小事業者向けプラン適用時の試算です（PAYGATEは新規加盟かつ直近1年のVisa/Master売上2,500万円以内、Airペイ2.48%はVisa年2,000万円以下・Master年1,000万円以下等の審査基準、Square 2.50%は年間キャッシュレス3,000万円未満）。</li>
+                <li><strong>年契約・料金改定</strong>：PAYGATEは月額3,300円。STORES 決済の月額3,300円は<strong>年契約時</strong>（月契約3,960円／公式発表により2027年2月1日以降の新規・更新は年契約 月額4,950円へ改定予定）。</li>
+                <li><strong>ブランド差・QR／電子マネー料率</strong>：1.98%は <strong>Visa / Mastercard</strong> 対象（PAYGATEのJCB等は2.48%）。<strong>PayPay等のQR決済・交通系電子マネーは3.24%前後</strong>の別料率です（Square 2.50%比較時の分岐点は月約63.5万円）。</li>
+                <li><strong>端末代</strong>：PAYGATEはキャンペーン条件達成でマルチ端末0円、STORESはスタンダード契約で無償（フリーは19,800円）、Airペイはリーダー無償貸与（iPad/iPhone別途必要）、Squareはリーダー4,980円〜（スマホタッチ決済は0円）。</li>
+              </ul>
+            </aside>
           </section>
 
-          <!-- 1.5 Recommended Main + Backup Action Box (Phase 1-2) -->
+          <!-- 2. Recommended Main + Backup Action Box (Phase 1-2) -->
           <div id="sim-dual-action-root"></div>
 
-          <!-- 2. Progressive Disclosure Segmented Tabs -->
-          <div class="result-tabs" role="tablist" aria-label="比較結果の表示切替">
+          <!-- 3. Progressive Disclosure Segmented Tabs -->
+          <div class="result-tabs" role="tablist" aria-label="詳細比較の表示切替">
             <button type="button" class="result-tab-btn" role="tab" id="tab-ranking" aria-controls="panel-ranking" aria-selected="true">
               候補別の詳細・条件比較
             </button>
             <button type="button" class="result-tab-btn" role="tab" id="tab-charts" aria-controls="panel-charts" aria-selected="false">
-              66万円分岐グラフ・棒比較
+              66万円損益分岐グラフ
             </button>
             <button type="button" class="result-tab-btn" role="tab" id="tab-matrix" aria-controls="panel-matrix" aria-selected="false">
               4社スペック一覧表
             </button>
           </div>
 
-          <!-- Tab Panel 1: Top Ranked Cards (#1 & #2 Featured, #3 & #4 Progressive Disclosure) -->
+          <!-- Tab Panel 1: Top Ranked Cards -->
           <div id="panel-ranking" class="tab-panel" role="tabpanel" aria-labelledby="tab-ranking">
             <div id="sim-top2-list" class="provider-list"></div>
             <details class="more-providers-toggle" id="more-providers-details">
@@ -711,7 +785,7 @@
             <div id="sim-cross-sell-list"></div>
           </div>
 
-          <!-- Tab Panel 2: Visual Break-Even SVG Chart + Annual Cost Bars -->
+          <!-- Tab Panel 2: Visual Break-Even SVG Chart -->
           <div id="panel-charts" class="tab-panel" role="tabpanel" aria-labelledby="tab-charts" hidden>
             <div class="card">
               <div class="chart-header">
@@ -723,14 +797,6 @@
               </div>
               <div id="sim-svg-chart" class="svg-chart-wrap"></div>
               <p id="sim-chart-caption" class="chart-caption"></p>
-
-              <div class="chart-block">
-                <div class="chart-header">
-                  <span>年間実質負担額の視覚比較（手数料＋月額固定費）</span>
-                  <span class="chart-note">棒が短いほど実質負担が軽い</span>
-                </div>
-                <div id="sim-bar-compare" class="bar-compare-list tabular"></div>
-              </div>
             </div>
           </div>
 
@@ -761,6 +827,7 @@
       </div>
     `;
 
+    // Mobile Sticky Bar (Phase 2-4: Pre-diagnosis "30秒診断" -> Post-diagnosis "年間差額 + 公式条件を確認")
     let stickyBar = document.getElementById('mobile-sticky-verdict');
     if (!stickyBar) {
       stickyBar = document.createElement('div');
@@ -768,43 +835,49 @@
       stickyBar.className = 'mobile-sticky-bar';
       stickyBar.innerHTML = `
         <div style="min-width:0;">
-          <div class="mobile-sticky-label">現在の試算結果</div>
-          <div id="sticky-bar-text" class="tabular" style="font-size:var(--text-label-size);line-height:var(--text-label-lh);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+          <div id="sticky-bar-label" class="mobile-sticky-label">30秒・個人情報不要</div>
+          <div id="sticky-bar-text" class="tabular" style="font-size:var(--text-label-size);line-height:var(--text-label-lh);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">月商を入れるだけで年間差額を表示</div>
         </div>
-        <a href="#ranking-section"
+        <a href="#calculator-section"
            id="mobile-sticky-cta-link"
            class="mobile-sticky-cta"
            data-track-event="sticky_cta_click"
-           data-track-placement="mobile_sticky"
-           data-track-dest="ranking-section"
-           data-track-link-type="internal">結果を見る</a>
+           data-track-placement="mobile_sticky_pre"
+           data-track-dest="calculator-section"
+           data-track-link-type="internal">30秒診断 ↑</a>
       `;
       document.body.appendChild(stickyBar);
     }
 
     const salesEl = document.getElementById('sim-sales');
+    const salesNumEl = document.getElementById('sim-sales-num');
     const ratioEl = document.getElementById('sim-ratio');
+    const ratioNumEl = document.getElementById('sim-ratio-num');
     const modeEl = document.getElementById('sim-mode');
     const priorityEl = document.getElementById('sim-priority');
-    const outSales = document.getElementById('out-sales');
-    const outRatio = document.getElementById('out-ratio');
+    const outMonthlyCard = document.getElementById('out-monthly-card');
+    const optionalSummaryText = document.getElementById('optional-summary-text');
 
-    const kpi1Label = document.getElementById('kpi-1-label');
-    const kpi1Val = document.getElementById('kpi-1-val');
-    const kpi1Sub = document.getElementById('kpi-1-sub');
-    const kpi2Val = document.getElementById('kpi-2-val');
-    const kpi2Sub = document.getElementById('kpi-2-sub');
-    const kpi3Label = document.getElementById('kpi-3-label');
-    const kpi3Val = document.getElementById('kpi-3-val');
+    const resultSummaryCard = document.getElementById('result-summary-card');
+    const heroVerdictBadge = document.getElementById('hero-verdict-badge');
+    const heroDiffLabel = document.getElementById('hero-diff-label');
+    const heroDiffNum = document.getElementById('hero-diff-num');
+    const heroMonthlyDiff = document.getElementById('hero-monthly-diff');
+    const heroTierDiff = document.getElementById('hero-tier-diff');
+    const hero3yrDiff = document.getElementById('hero-3yr-diff');
+    const heroBarBreakdown = document.getElementById('hero-bar-breakdown');
 
     const dualActionRoot = document.getElementById('sim-dual-action-root');
     const top2List = document.getElementById('sim-top2-list');
     const restList = document.getElementById('sim-rest-list');
     const svgChartEl = document.getElementById('sim-svg-chart');
     const chartCaptionEl = document.getElementById('sim-chart-caption');
-    const barCompareEl = document.getElementById('sim-bar-compare');
     const liveTableBody = document.getElementById('sim-live-table-body');
+
+    const stickyLabel = document.getElementById('sticky-bar-label');
     const stickyText = document.getElementById('sticky-bar-text');
+    const stickyCtaLink = document.getElementById('mobile-sticky-cta-link');
+
     const presetButtons = root.querySelectorAll('.preset-chip');
     const tabButtons = root.querySelectorAll('.result-tab-btn');
     const tabPanels = root.querySelectorAll('.tab-panel');
@@ -812,11 +885,140 @@
     const printBtn = document.getElementById('btn-print-pdf');
     const copyFeedback = document.getElementById('copy-feedback');
 
+    let currentSalesMan = initSales;
+    let currentRatioPct = initRatio;
     let latestMemoText = '';
+    let latestStickySummary = '';
+    let latestVerdictShort = '';
     let hasStarted = false;
     let completeTimer = null;
 
+    /* ----------------------------------------------------------------------
+       Motion Controller (750ms count-up & 800ms GPU bar; off-screen & RM safe)
+       ---------------------------------------------------------------------- */
+    const motionQuery = (typeof window.matchMedia === 'function')
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : { matches: false };
+    let isHeroInViewport = true;
+    let countUpRafId = null;
+    let displayedHeroYen = null;
+    let currentHeroTarget = { yen: 0, prefix: '', suffix: '' };
+
+    function isMotionAllowed() {
+      return !motionQuery.matches && !document.hidden && isHeroInViewport;
+    }
+
+    function syncMotionPauseClass() {
+      if (!resultSummaryCard) return;
+      resultSummaryCard.classList.toggle('is-motion-paused', !isMotionAllowed());
+    }
+
+    function stopCountUpAndSnap() {
+      if (countUpRafId !== null) {
+        cancelAnimationFrame(countUpRafId);
+        countUpRafId = null;
+      }
+      displayedHeroYen = currentHeroTarget.yen;
+      if (heroDiffNum) {
+        heroDiffNum.textContent = currentHeroTarget.yen === 0 && currentHeroTarget.zeroText
+          ? currentHeroTarget.zeroText
+          : `${currentHeroTarget.prefix}${formatYen(currentHeroTarget.yen)}${currentHeroTarget.suffix}`;
+      }
+    }
+
+    function animateHeroNumber(targetYen, prefix, suffix, zeroText) {
+      currentHeroTarget = { yen: targetYen, prefix: prefix, suffix: suffix, zeroText: zeroText || '' };
+      syncMotionPauseClass();
+
+      if (targetYen === 0 && zeroText) {
+        stopCountUpAndSnap();
+        return;
+      }
+      if (!isMotionAllowed() || displayedHeroYen === null || displayedHeroYen === targetYen) {
+        stopCountUpAndSnap();
+        return;
+      }
+
+      if (countUpRafId !== null) {
+        cancelAnimationFrame(countUpRafId);
+      }
+      const startVal = displayedHeroYen;
+      const delta = targetYen - startVal;
+      const durationMs = 750; // Within 600-1,200ms spec
+      const startTs = performance.now();
+
+      function step(now) {
+        if (!isMotionAllowed()) {
+          stopCountUpAndSnap();
+          return;
+        }
+        const elapsed = now - startTs;
+        const progress = Math.min(1, Math.max(0, elapsed / durationMs));
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startVal + delta * eased);
+        displayedHeroYen = current;
+        heroDiffNum.textContent = `${prefix}${formatYen(current)}${suffix}`;
+        if (progress < 1) {
+          countUpRafId = requestAnimationFrame(step);
+        } else {
+          countUpRafId = null;
+          displayedHeroYen = targetYen;
+        }
+      }
+      countUpRafId = requestAnimationFrame(step);
+    }
+
+    if (typeof IntersectionObserver === 'function' && resultSummaryCard) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isHeroInViewport = entry.isIntersecting;
+          syncMotionPauseClass();
+          if (!isHeroInViewport) {
+            stopCountUpAndSnap();
+          }
+        });
+      }, { threshold: 0.05 });
+      observer.observe(resultSummaryCard);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      syncMotionPauseClass();
+      if (document.hidden) {
+        stopCountUpAndSnap();
+      }
+    });
+
+    function syncMobileStickyState() {
+      if (!stickyBar || !stickyLabel || !stickyText || !stickyCtaLink) return;
+      if (!hasStarted) {
+        stickyLabel.textContent = '30秒・個人情報不要';
+        stickyText.textContent = '月商を入れるだけで年間差額を表示';
+        stickyCtaLink.textContent = '30秒診断 ↑';
+        stickyCtaLink.setAttribute('href', '#calculator-section');
+        stickyCtaLink.setAttribute('data-track-placement', 'mobile_sticky_pre');
+        stickyCtaLink.setAttribute('data-track-dest', 'calculator-section');
+        stickyBar.classList.toggle('is-visible', window.scrollY > 420);
+      } else {
+        stickyLabel.textContent = `試算結果（${latestVerdictShort}）`;
+        stickyText.textContent = latestStickySummary;
+        stickyCtaLink.textContent = '公式条件を確認 →';
+        stickyCtaLink.setAttribute('href', '#dual-action-section');
+        stickyCtaLink.setAttribute('data-track-placement', 'mobile_sticky_post');
+        stickyCtaLink.setAttribute('data-track-dest', 'dual-action-section');
+        stickyBar.classList.toggle('is-visible', window.scrollY > 100);
+      }
+    }
+
+    stickyCtaLink.addEventListener('click', () => {
+      if (!hasStarted && salesNumEl) {
+        setTimeout(() => {
+          try { salesNumEl.focus({ preventScroll: true }); } catch (_e) {}
+        }, 350);
+      }
+    });
+
     function notifyUserInteraction(sourcePlacement) {
+      const wasStarted = hasStarted;
       if (!hasStarted) {
         hasStarted = true;
         trackPosEvent('simulator_start', {
@@ -824,6 +1026,9 @@
           destination_id: 'simulator',
           link_type: 'internal'
         });
+      }
+      if (!wasStarted || hasStarted) {
+        syncMobileStickyState();
       }
       if (completeTimer) clearTimeout(completeTimer);
       completeTimer = setTimeout(() => {
@@ -845,8 +1050,8 @@
 
     function updateCalculation() {
       const sim = computePosSimulation({
-        salesMan: salesEl.value,
-        ratioPct: ratioEl.value,
+        salesMan: currentSalesMan,
+        ratioPct: currentRatioPct,
         currentRatePct: modeEl.value,
         priority: priorityEl.value
       }, data);
@@ -854,43 +1059,121 @@
       analyticsState.monthlyCardBand = toMonthlyCardBand(sim.monthlyCardYen);
       analyticsState.recommendedPlan = sim.zone;
 
-      outSales.textContent = `${sim.salesMan}万円`;
-      outRatio.textContent = `${sim.ratioPct}%（月${sim.monthlyCardMan}万）`;
+      outMonthlyCard.textContent = `約 ${sim.monthlyCardMan.toLocaleString('ja-JP')} 万円 / 月（年 ${formatMan(sim.annualCardYen)}）`;
+      if (optionalSummaryText) {
+        optionalSummaryText.textContent = `比較条件：${MODE_LABELS[modeEl.value] || '既存見直し'} ／ ${PRIORITY_LABELS[priorityEl.value] || 'コスト最安'}`;
+      }
 
-      // KPI 2: Honest Breakeven / Parity Judgment
+      // 1. Verdict Badge & Hero Figure
+      let verdictText = '';
       if (sim.isParityZone) {
-        kpi2Val.textContent = sim.tierGapYen === 0
-          ? '両プラン同額（差額0円）'
-          : 'ほぼ互角（実務相性で選定）';
-        kpi2Sub.textContent = `月約${sim.monthlyCardMan}万円（59〜73万互角帯・年差${formatYen(sim.tierGapYen)}）`;
+        verdictText = sim.tierGapYen === 0
+          ? '分岐点ちょうど（両プラン同額）'
+          : '月59〜73万円 ほぼ互角ゾーン';
+        latestVerdictShort = 'ほぼ互角';
       } else if (sim.costWinnerTier === '1.98_paid') {
-        kpi2Val.textContent = '1.98%プランが有利';
-        kpi2Sub.textContent = `月約${sim.monthlyCardMan}万円（66万超過・年${formatYen(sim.tierGapYen)}有利）`;
+        verdictText = '損益分岐判定：1.98%プランが有利';
+        latestVerdictShort = '1.98%有利';
       } else {
-        kpi2Val.textContent = '月額0円プランが有利';
-        kpi2Sub.textContent = `月約${sim.monthlyCardMan}万円（66万未満・年${formatYen(sim.tierGapYen)}有利）`;
+        verdictText = '損益分岐判定：月額0円プランが有利';
+        latestVerdictShort = '月額0円有利';
+      }
+      heroVerdictBadge.textContent = verdictText;
+      heroVerdictBadge.classList.toggle('is-parity', sim.isParityZone);
+      heroDiffNum.classList.toggle('is-parity', sim.isParityZone && sim.savedVsOldMax === 0);
+
+      if (sim.currentRatePct > 0 && sim.savedVsOldMax > 0) {
+        heroDiffLabel.textContent = `旧${sim.currentRatePct}%契約から見直した場合の年間コスト改善見込み`;
+        animateHeroNumber(sim.savedVsOldMax, '+', ' / 年', '');
+        heroMonthlyDiff.textContent = `約 +${formatYen(sim.savedVsOldMonthly)} / 月`;
+        heroTierDiff.textContent = sim.tierGapYen === 0
+          ? '0円プランと1.98%プランは同額'
+          : `${sim.costWinnerTier === '1.98_paid' ? '1.98%' : '月額0円'}側が年${formatYen(sim.tierGapYen)}お得`;
+        hero3yrDiff.textContent = `約 +${formatMan(sim.savedVsOldMax * 3)}`;
+        latestStickySummary = `年間 +${formatYen(sim.savedVsOldMax)} 改善見込み`;
+      } else {
+        heroDiffLabel.textContent = '月額0円（2.48%）と月額3,300円（1.98%）の年間実質差額';
+        animateHeroNumber(sim.tierGapYen, '', ' / 年', '差額 0円（同額）');
+        heroMonthlyDiff.textContent = sim.tierGapYen === 0
+          ? '0円 / 月'
+          : `約 ${formatYen(sim.tierMonthlyGapYen)} / 月`;
+        heroTierDiff.textContent = sim.isParityZone
+          ? '僅差のため機能・審査速度で選定'
+          : (sim.costWinnerTier === '1.98_paid' ? '固定費込みでも1.98%が最安' : '固定費0円プランが最安');
+        hero3yrDiff.textContent = sim.tierGapYen === 0 ? '0円' : `約 ${formatMan(sim.tierGapYen * 3)} 差`;
+        latestStickySummary = sim.tierGapYen === 0
+          ? '両プラン同額（実務相性で比較）'
+          : `年間 ${formatYen(sim.tierGapYen)} 差（${latestVerdictShort}）`;
       }
 
-      // KPI 1 & KPI 3: Annual & 3-Year Impact
-      if (sim.currentRatePct > 0 && sim.savedVsOldMax > 0) {
-        kpi1Label.textContent = `旧${sim.currentRatePct}%からの年間改善見込み`;
-        kpi1Val.textContent = `+${formatYen(sim.savedVsOldMax)}`;
-        kpi1Sub.textContent = sim.tierGapYen === 0
-          ? '0円プランと1.98%プランの差額は0円'
-          : `${sim.costWinnerTier === '1.98_paid' ? '1.98%' : '月額0円'}側が年${formatYen(sim.tierGapYen)}有利`;
-        kpi3Label.textContent = '3年間累計の改善目安';
-        kpi3Val.textContent = `+約 ${formatMan(sim.savedVsOldMax * 3)}`;
-        stickyText.textContent = `年間 +${formatYen(sim.savedVsOldMax)} 改善見込み（${kpi2Val.textContent}）`;
-      } else {
-        kpi1Label.textContent = 'プラン間の年間差額（2.48% vs 1.98%）';
-        kpi1Val.textContent = sim.tierGapYen === 0 ? '差額 0円' : `${formatYen(sim.tierGapYen)} 差`;
-        kpi1Sub.textContent = sim.isParityZone
-          ? '手数料差が僅差のため機能・審査速度で比較'
-          : (sim.costWinnerTier === '1.98_paid' ? '固定費3,300円を含めても1.98%が安い' : '月額固定費0円プランの方が負担が軽い');
-        kpi3Label.textContent = '3年間累計の差額目安';
-        kpi3Val.textContent = sim.tierGapYen === 0 ? '0円' : `約 ${formatMan(sim.tierGapYen * 3)}`;
-        stickyText.textContent = `${kpi2Val.textContent}（年差 ${formatYen(sim.tierGapYen)}）`;
+      // 2. Inline GPU Bar Comparison + Fee/Fixed Breakdown (Update DOM in-place so CSS scaleX animates smoothly!)
+      const barItems = [];
+      if (sim.currentRatePct > 0) {
+        barItems.push({
+          key: 'legacy',
+          label: `現行契約のまま（${sim.currentRatePct}%想定）`,
+          cost: sim.oldAnnual,
+          breakdown: `手数料 ${formatYen(sim.oldAnnual)} ＋ 固定費 0円`,
+          kind: 'is-legacy'
+        });
       }
+      sim.ranked.slice().sort((a, b) => {
+        if (a.annualFeeYen !== b.annualFeeYen) return a.annualFeeYen - b.annualFeeYen;
+        return (b.isApprovedAffiliate ? 1 : 0) - (a.isApprovedAffiliate ? 1 : 0);
+      }).forEach((p) => {
+        barItems.push({
+          key: p.id,
+          label: `${p.short_name}（${(p.card_fee_rate * 100).toFixed(2)}%）`,
+          cost: p.annualFeeYen,
+          breakdown: `手数料 ${formatYen(p.cardFeeOnlyAnnual)} ＋ 固定費 ${formatYen(p.fixedFeeAnnual)}`,
+          kind: p.annualFeeYen === sim.minAnnualCost ? 'is-best' : 'is-alt'
+        });
+      });
+
+      const maxBarCost = Math.max.apply(null, barItems.map((b) => b.cost).concat([1]));
+      const existingRows = heroBarBreakdown.querySelectorAll('.bar-row');
+      if (existingRows.length !== barItems.length) {
+        heroBarBreakdown.innerHTML = barItems.map((item) => {
+          const scale = Math.max(0.12, Math.min(1, item.cost / maxBarCost)).toFixed(4);
+          return `
+            <div class="bar-row" data-bar-key="${escapeHtml(item.key)}">
+              <div class="bar-row-top">
+                <span class="bar-row-label"></span>
+                <strong class="bar-row-cost"></strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill-gpu ${item.kind}" style="--bar-scale:${scale};"></div></div>
+              <div class="bar-breakdown-note"></div>
+            </div>
+          `;
+        }).join('');
+      }
+      const rowsNow = heroBarBreakdown.querySelectorAll('.bar-row');
+      barItems.forEach((item, idx) => {
+        const row = rowsNow[idx];
+        if (!row) return;
+        const scale = Math.max(0.12, Math.min(1, item.cost / maxBarCost)).toFixed(4);
+        const labelEl = row.querySelector('.bar-row-label');
+        const costEl = row.querySelector('.bar-row-cost');
+        const fillEl = row.querySelector('.bar-fill-gpu');
+        const noteEl = row.querySelector('.bar-breakdown-note');
+        if (labelEl) {
+          labelEl.textContent = item.label;
+          labelEl.style.fontWeight = (item.kind === 'is-best' || item.kind === 'is-legacy') ? '700' : '500';
+        }
+        if (costEl) {
+          costEl.textContent = `${formatYen(item.cost)} / 年`;
+          costEl.style.color = item.kind === 'is-legacy'
+            ? 'var(--negative)'
+            : (item.kind === 'is-best' ? 'var(--positive)' : 'var(--ink)');
+        }
+        if (fillEl) {
+          fillEl.className = `bar-fill-gpu ${item.kind}`;
+          fillEl.style.setProperty('--bar-scale', scale);
+        }
+        if (noteEl) {
+          noteEl.textContent = `内訳：${item.breakdown}`;
+        }
+      });
 
       chartCaptionEl.textContent = sim.isParityZone
         ? `月間決済額（約${sim.monthlyCardMan}万円）は分岐点66万円前後の互角ゾーン（59万〜73万円）にあるため、年間差額は${formatYen(sim.tierGapYen)}と僅差です。POS連携・入金サイクル・審査速度の相性で選んで問題ありません（※Square 2.50%比較時の分岐点は月約63.5万円）。`
@@ -898,14 +1181,10 @@
           ? `月間決済額（約${sim.monthlyCardMan}万円）は損益分岐点の月66万円を超えているため、月額3,300円の1.98%プランが月額0円（2.48%）より年間${formatYen(sim.tierGapYen)}有利な試算です（※Square 2.50%比較時の分岐点は月約63.5万円）。`
           : `月間決済額（約${sim.monthlyCardMan}万円）は分岐点66万円未満のため、月額固定費0円プラン（2.48%）が1.98%プランより年間${formatYen(sim.tierGapYen)}有利な試算です（※Square 2.50%比較時の分岐点は月約63.5万円）。`);
 
-      // Render Dual Action Box ("本命1社 + 予備1社")
       dualActionRoot.innerHTML = renderDualActionBox(sim);
-
-      // Render Panel 1: Featured Top 2 + Progressive Disclosure Rest
       top2List.innerHTML = sim.ranked.slice(0, 2).map((p, idx) => renderProviderCard(p, idx, sim)).join('');
       restList.innerHTML = sim.ranked.slice(2).map((p, idx) => renderProviderCard(p, idx + 2, sim)).join('');
 
-      // Cross-sell card (approved affiliate)
       const crossSellRoot = document.getElementById('sim-cross-sell-list');
       const crossSells = Array.isArray(data.cross_sell_offers)
         ? data.cross_sell_offers.filter((cs) => isApprovedAffiliate(cs))
@@ -932,35 +1211,8 @@
         `).join('');
       }
 
-      // Render Panel 2: SVG Chart + Horizontal Cost Bars
       svgChartEl.innerHTML = buildBreakEvenSvg(sim.monthlyCardYen, sim.breakevenYen);
-      const barItems = [];
-      if (sim.currentRatePct > 0) {
-        barItems.push({ label: `現在の契約そのまま（${sim.currentRatePct}%想定）`, cost: sim.oldAnnual, kind: 'is-legacy' });
-      }
-      sim.ranked.slice().sort((a, b) => a.annualFeeYen - b.annualFeeYen).forEach((p) => {
-        barItems.push({
-          label: `${p.short_name}（${p.monthly_fee_yen === 0 ? '月額0円' : '月額3,300円'}・${(p.card_fee_rate * 100).toFixed(2)}%）`,
-          cost: p.annualFeeYen,
-          kind: p.annualFeeYen === sim.minAnnualCost ? 'is-best' : 'is-alt'
-        });
-      });
-      const maxBarCost = Math.max.apply(null, barItems.map((b) => b.cost).concat([1]));
-      barCompareEl.innerHTML = barItems.map((item) => {
-        const pct = Math.max(12, Math.round((item.cost / maxBarCost) * 100));
-        const costColor = item.kind === 'is-legacy' ? 'color:var(--negative);' : item.kind === 'is-best' ? 'color:var(--positive);' : '';
-        return `
-          <div class="bar-row">
-            <div class="bar-row-top">
-              <span style="font-weight:${item.kind === 'is-best' || item.kind === 'is-legacy' ? '700' : '500'};">${escapeHtml(item.label)}</span>
-              <strong style="${costColor}">${formatYen(item.cost)} / 年</strong>
-            </div>
-            <div class="bar-track"><div class="bar-fill ${item.kind}" style="width:${pct}%;"></div></div>
-          </div>
-        `;
-      }).join('');
 
-      // Render Panel 3: Live 4-Company Comparison Matrix (Pure Cost Order for Unbiased Transparency)
       const pureCostRows = sim.ranked.slice().sort((a, b) => {
         if (a.annualFeeYen !== b.annualFeeYen) return a.annualFeeYen - b.annualFeeYen;
         return (b.isApprovedAffiliate ? 1 : 0) - (a.isApprovedAffiliate ? 1 : 0);
@@ -997,18 +1249,28 @@
       latestMemoText = [
         '【店舗キャッシュレス決済 損益分岐試算メモ】',
         `・試算条件：月商${sim.salesMan}万円 / キャッシュレス比率${sim.ratioPct}%（月間決済額 約${sim.monthlyCardMan}万円）`,
-        `・判定結果：${kpi2Val.textContent}（2.48%比 分岐月66万円／Square 2.50%比 月約63.5万円）`,
-        `・本命候補：${sim.primaryCandidate.name}（年間実質負担 目安 ${formatYen(sim.primaryCandidate.annualFeeYen)}）`,
-        `・予備候補：${sim.backupCandidate.name}（年間実質負担 目安 ${formatYen(sim.backupCandidate.annualFeeYen)}）`,
+        `・判定結果：${verdictText}（2.48%比 分岐月66万円／Square 2.50%比 月約63.5万円）`,
+        `・本命候補：${sim.primaryCandidate.name}（年間実質負担 ${formatYen(sim.primaryCandidate.annualFeeYen)}＝手数料${formatYen(sim.primaryCandidate.cardFeeOnlyAnnual)}＋固定費${formatYen(sim.primaryCandidate.fixedFeeAnnual)}）`,
+        `・予備候補：${sim.backupCandidate.name}（年間実質負担 ${formatYen(sim.backupCandidate.annualFeeYen)}）`,
         `※料金確認日：${data.last_verified_date}（最新条件・適用上限は各公式サイトにてご確認ください）`
       ].join('\n');
+
+      syncMobileStickyState();
+    }
+
+    function clearPresetActive() {
+      presetButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
     }
 
     function applyPreset(key) {
       const preset = PRESETS[key];
       if (!preset) return;
-      salesEl.value = preset.sales;
-      ratioEl.value = preset.ratio;
+      currentSalesMan = preset.sales;
+      currentRatioPct = preset.ratio;
+      salesNumEl.value = String(preset.sales);
+      salesEl.value = String(Math.min(800, preset.sales));
+      ratioNumEl.value = String(preset.ratio);
+      ratioEl.value = String(preset.ratio);
       modeEl.value = preset.mode;
       priorityEl.value = preset.priority;
       analyticsState.industry = key;
@@ -1018,14 +1280,55 @@
     }
 
     presetButtons.forEach((btn) => btn.addEventListener('click', () => applyPreset(btn.dataset.preset)));
+
     salesEl.addEventListener('input', () => {
+      currentSalesMan = clampNum(salesEl.value, 10, 2000, 180);
+      salesNumEl.value = String(currentSalesMan);
+      clearPresetActive();
       updateCalculation();
       notifyUserInteraction('sales_slider');
     });
+
+    salesNumEl.addEventListener('input', () => {
+      if (salesNumEl.value === '') return;
+      currentSalesMan = clampNum(salesNumEl.value, 1, 5000, currentSalesMan);
+      salesEl.value = String(clampNum(currentSalesMan, 10, 800, 180));
+      clearPresetActive();
+      updateCalculation();
+      notifyUserInteraction('sales_direct_input');
+    });
+
+    salesNumEl.addEventListener('blur', () => {
+      currentSalesMan = clampNum(salesNumEl.value, 10, 2000, 180);
+      salesNumEl.value = String(currentSalesMan);
+      salesEl.value = String(clampNum(currentSalesMan, 10, 800, 180));
+      updateCalculation();
+    });
+
     ratioEl.addEventListener('input', () => {
+      currentRatioPct = clampNum(ratioEl.value, 5, 100, 65);
+      ratioNumEl.value = String(currentRatioPct);
+      clearPresetActive();
       updateCalculation();
       notifyUserInteraction('ratio_slider');
     });
+
+    ratioNumEl.addEventListener('input', () => {
+      if (ratioNumEl.value === '') return;
+      currentRatioPct = clampNum(ratioNumEl.value, 1, 100, currentRatioPct);
+      ratioEl.value = String(clampNum(currentRatioPct, 5, 100, 65));
+      clearPresetActive();
+      updateCalculation();
+      notifyUserInteraction('ratio_direct_input');
+    });
+
+    ratioNumEl.addEventListener('blur', () => {
+      currentRatioPct = clampNum(ratioNumEl.value, 5, 100, 65);
+      ratioNumEl.value = String(currentRatioPct);
+      ratioEl.value = String(currentRatioPct);
+      updateCalculation();
+    });
+
     modeEl.addEventListener('change', () => {
       updateCalculation();
       notifyUserInteraction('mode_select');
@@ -1045,10 +1348,7 @@
     });
     printBtn.addEventListener('click', () => window.print());
 
-    window.addEventListener('scroll', () => {
-      if (!stickyBar) return;
-      stickyBar.classList.toggle('is-visible', window.scrollY > 360);
-    }, { passive: true });
+    window.addEventListener('scroll', syncMobileStickyState, { passive: true });
 
     updateCalculation();
   }

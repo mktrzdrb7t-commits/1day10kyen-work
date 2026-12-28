@@ -8,6 +8,11 @@ window.POS_SIMULATOR_DATA = {
     590000,
     730000
   ],
+  "analytics": {
+    "first_party_endpoint": "/api/event",
+    "ga4_measurement_id": "",
+    "cloudflare_beacon_token": ""
+  },
   "compliance_rules": {
     "mandatory_pr_disclosure": "[PR] 本ページはプロモーション（アフィリエイト広告）を含みます。",
     "disclaimer": "本シミュレーションは各社公開の中小事業者向けプラン（Visa/Mastercard等）を基準とした概算試算です。業種・年間キャッシュレス決済高・審査結果・QR/電子マネー比率等により実際の適用料率は異なります。お申し込み前に必ず各公式サイトの最新規約・料金表をご確認ください。",

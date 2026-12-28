@@ -39,6 +39,25 @@ def sync_providers_js(master: Dict[str, Any]) -> None:
     target.write_text(js_payload, encoding="utf-8")
 
 
+def build_analytics_head_snippet(master: Dict[str, Any]) -> str:
+    analytics = master.get("analytics") or {}
+    snippets: List[str] = []
+    ga4_id = str(analytics.get("ga4_measurement_id") or "").strip()
+    if re.fullmatch(r"G-[A-Z0-9]{6,16}", ga4_id):
+        snippets.append(
+            f'  <script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga4_id)}"></script>\n'
+            f"  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
+            f"gtag('js',new Date());gtag('config','{esc(ga4_id)}',{{send_page_view:true}});</script>"
+        )
+    cf_token = str(analytics.get("cloudflare_beacon_token") or "").strip()
+    if re.fullmatch(r"[a-f0-9]{32}", cf_token):
+        snippets.append(
+            f'  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+            f'data-cf-beacon=\'{{"token": "{esc(cf_token)}"}}\'></script>'
+        )
+    return ("\n" + "\n".join(snippets)) if snippets else ""
+
+
 def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver: str = "1") -> str:
     faq_entities = [
         {
@@ -91,7 +110,7 @@ def render_guide_html(article: Dict[str, Any], master: Dict[str, Any], asset_ver
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v={asset_ver}" />
+  <link rel="stylesheet" href="../assets/styles.css?v={asset_ver}" />{build_analytics_head_snippet(master)}
   <script type="application/ld+json">
 {faq_json_ld}
   </script>

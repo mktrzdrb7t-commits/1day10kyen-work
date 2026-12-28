@@ -171,7 +171,41 @@ def run_guardrail_checks(master: dict) -> list[str]:
         if f"'{ev_name}'" not in sim_js and f'"{ev_name}"' not in sim_js:
             errors.append(f"Missing required analytics event in simulator.js: {ev_name}")
 
-    print("  [PASS Guardrails] URLs (9/9), Search Console file, robots.txt, PR disclosure, rel attrs, 8 events: OK")
+    # 4. Phase 2 checks: direct numeric inputs, breakdown & 6 caveats, motion bounds, sticky states, model examples, worker
+    css_txt = (SITE_DIR / "assets" / "styles.css").read_text(encoding="utf-8")
+    for required_sim_token in (
+        'id="sim-sales-num"',
+        'id="sim-ratio-num"',
+        'inputmode="numeric"',
+        'id="result-summary-card"',
+        'id="hero-bar-breakdown"',
+        "IntersectionObserver",
+        "visibilitychange",
+        "prefers-reduced-motion",
+        "30秒診断",
+        "公式条件を確認",
+        "年間上限",
+        "年契約",
+        "QR決済",
+        "電子マネー",
+        "端末代",
+    ):
+        if required_sim_token not in sim_js:
+            errors.append(f"Phase 2 token missing from simulator.js: {required_sim_token}")
+
+    if "transition: transform 800ms" not in css_txt:
+        errors.append("Expected 800ms GPU transform bar animation in styles.css")
+    if "現場の見直し実例" in index_txt:
+        errors.append("index.html still contains misleading '現場の見直し実例' heading")
+    if "特定店舗の実在事例・導入実績ではなく" not in index_txt or "モデル試算例①" not in index_txt:
+        errors.append("index.html missing explicit 'モデル試算例' disclaimer")
+
+    wrangler_txt = (ROOT_DIR / "wrangler.jsonc").read_text(encoding="utf-8")
+    worker_js = ROOT_DIR / "worker" / "index.js"
+    if '"traces"' not in wrangler_txt or not worker_js.is_file():
+        errors.append("Cloudflare Observability traces or worker/index.js missing")
+
+    print("  [PASS Guardrails] URLs (9/9), Search Console, robots.txt, PR, rel attrs, 8 events, Phase 2 UX & Worker: OK")
     return errors
 
 
