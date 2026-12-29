@@ -243,10 +243,25 @@ def audit_official_pricing_pages() -> Dict[str, Any]:
 
     SNAPSHOTS_PATH.write_text(json.dumps(new_snapshots, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Known scheduled upcoming official revision reminder
-    scheduled_reminders = [
-        "STORES 決済（スタンダードプラン）：公式発表により 2027年2月1日以降の新規・更新から年契約 月額3,300円→4,950円（月契約3,960円→6,930円）へ改定予定。改定時は STORES単独の2.48%比分岐点が月66万円→月99万円へ移動（PAYGATE 1.98%・月額3,300円は据え置きのためサイト基準66万円は維持）。"
-    ]
+    # Known scheduled upcoming official revision reminder & post-2027-02-01 activation check
+    today_jst = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
+    stores_effective_date = dt.date(2027, 2, 1)
+    if today_jst >= stores_effective_date:
+        fee_change_alerts.append(
+            "STORES 決済（スタンダードプラン）：2027年2月1日以降の料金改定が適用開始時期に入っています。"
+            "data/providers.json の月額（年契約4,950円）と全ページの「2027年1月31日まで」期限注記を更新してください。"
+        )
+        breakeven_impact_alerts.append(
+            "【STORES改定の適用開始】2027年2月1日以降のSTORES新規・更新は年契約月額4,950円（分岐点約99万円）となるため、"
+            "1月31日期限注記の削除と料金マスター更新が必要です。"
+        )
+        scheduled_reminders = [
+            "【要更新】STORES 決済の2027年2月1日料金改定が適用開始済みです。全ページの1月31日期限注記と data/providers.json を改定後基準（年契約4,950円・分岐点約99万円）へ更新してください。"
+        ]
+    else:
+        scheduled_reminders = [
+            "STORES 決済（スタンダードプラン）：公式発表により 2027年2月1日以降の新規・更新から年契約 月額3,300円→4,950円（月契約3,960円→6,930円）へ改定予定（2027年1月31日までに年契約を開始・切り替えすれば最初の1年間は月額3,300円のまま）。2027年2月1日以降は1月31日期限注記を更新し、STORES単独分岐点を約99万円へ切り替えること（PAYGATE 1.98%・月額3,300円は据え置きのためサイト基準66万円は維持）。"
+        ]
 
     report = {
         "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(),

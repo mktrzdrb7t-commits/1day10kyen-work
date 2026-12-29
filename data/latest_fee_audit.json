@@ -1,44 +1,78 @@
 {
-  "checked_at": "2026-12-25T23:37:26.000381+00:00",
-  "warning_count": 2,
-  "warnings": [
-    "スマレジ・PAYGATE: 公式URL取得失敗 (<urlopen error [Errno -2] Name or service not known>)",
-    "Airペイ: 公式ページ内に登録料率 '2.48%' が見つかりません。料金改定の可能性があります。"
+  "checked_at": "2026-12-29T03:36:45.167945+00:00",
+  "master_verified_date": "2026-12-28",
+  "fee_change_alert_count": 1,
+  "breakeven_impact_count": 1,
+  "manual_check_count": 0,
+  "warning_count": 1,
+  "fee_change_alerts": [
+    "Airペイ: 公式料金ページから登録料率 2.48% が未検出（検出された料率候補: 1.08%, 2.95％, 3.24%, 3.24％）。自動反映は行わず日曜承認PRで差分確認が必要です。"
+  ],
+  "breakeven_impact_alerts": [
+    "【66万円分岐点への影響可能性】Airペイ の料率・月額が改定されている場合、損益分岐点および全ページ試算の再計算が必要です。"
+  ],
+  "manual_checks": [],
+  "scheduled_reminders": [
+    "STORES 決済（スタンダードプラン）：公式発表により 2027年2月1日以降の新規・更新から年契約 月額3,300円→4,950円（月契約3,960円→6,930円）へ改定予定。改定時は STORES単独の2.48%比分岐点が月66万円→月99万円へ移動（PAYGATE 1.98%・月額3,300円は据え置きのためサイト基準66万円は維持）。"
   ],
   "providers": [
     {
       "id": "smaregi_paygate",
-      "url": "https://paygate.smaregi.jp/",
-      "reachable": false,
-      "rate_found": false,
-      "changed": false
+      "name": "スマレジ・PAYGATE",
+      "url": "https://smaregi.jp/payment/",
+      "status": "ok",
+      "reachable": true,
+      "rate_found": true,
+      "monthly_fee_found": true,
+      "changed": false,
+      "breakeven_impact": false,
+      "hash": "f7c0cd0a47c6078e",
+      "note": "登録料率 1.98% を公式HTMLから確認済み"
     },
     {
       "id": "stores_standard",
       "name": "STORES 決済",
       "url": "https://stores.jp/payments",
+      "status": "ok",
       "reachable": true,
       "rate_found": true,
-      "changed": false,
-      "hash": "12482a2f3e0bf036"
+      "monthly_fee_found": true,
+      "changed": true,
+      "breakeven_impact": false,
+      "hash": "4ba0165346dee2c9",
+      "note": "登録料率 1.98% を公式HTMLから確認済み（ページ文言に微更新あり）"
     },
     {
       "id": "airpay",
       "name": "Airペイ",
       "url": "https://airregi.jp/payment/",
+      "status": "fee_changed_suspected",
       "reachable": true,
       "rate_found": false,
-      "changed": false,
-      "hash": "52caec096a045203"
+      "monthly_fee_found": true,
+      "changed": true,
+      "breakeven_impact": true,
+      "detected_percentages": [
+        "1.08%",
+        "2.95％",
+        "3.24%",
+        "3.24％"
+      ],
+      "hash": "5dffb1173dc11900",
+      "note": "公式料金ページから登録料率 2.48% が未検出（検出された料率候補: 1.08%, 2.95％, 3.24%, 3.24％）。自動反映は行わず日曜承認PRで差分確認が必要です。"
     },
     {
       "id": "square",
       "name": "Square",
       "url": "https://squareup.com/jp/ja/payments",
+      "status": "ok",
       "reachable": true,
       "rate_found": true,
+      "monthly_fee_found": true,
       "changed": true,
-      "hash": "a4ba80b222840eaa"
+      "breakeven_impact": false,
+      "hash": "afe08bb72c3858a8",
+      "note": "登録料率 2.50% を公式HTMLから確認済み（ページ文言に微更新あり）"
     }
   ]
 }

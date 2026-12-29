@@ -199,7 +199,7 @@ def render_shared_sim_sections(master: Dict[str, Any]) -> str:
       <div class="breakdown"><table id="breakdown" aria-label="月間コスト内訳"></table></div>
       <p class="note" id="result-note"></p>
       <div class="result-alert">
-        ※ <strong>料金改定の公式情報（{verified_date}確認）</strong>：STORES 決済スタンダードプランは2027年2月1日以降の新規・更新より、年契約 月額3,300円→<strong>4,950円</strong>（月契約 3,960円→6,930円）へ改定予定です。改定後はSTORESとの分岐点が<strong>約99万円</strong>に動きます。お申し込み前に必ず公式サイトで最新料金をご確認ください。
+        ※ <strong>料金改定の公式情報（{verified_date}確認）</strong>：STORES 決済スタンダードプランは2027年2月1日以降の新規・更新より、年契約 月額3,300円→<strong>4,950円</strong>（月契約 3,960円→6,930円）へ改定予定です。改定後はSTORESとの分岐点が<strong>約99万円</strong>に動きます。2027年1月31日までに年契約を開始・切り替えすれば、最初の1年間は月額3,300円のまま利用できます（公式サイトで最新条件をご確認ください）。
       </div>
       <div class="candidates" id="candidates"></div>
       <p class="note">本命＋予備の2社提示は、審査落ちや開業遅れに備えるための実務上の理由です。どちらか一方に絞らず、並行して条件確認するのがおすすめです。</p>
@@ -329,13 +329,21 @@ def render_guide_html(
     cat_key, _ = classify_industry_category(article)
     hero_img_src, hero_img_alt = select_hero_illustration(article, "..")
 
+    guide_faqs = list(article.get("faqs", []))
+    stores_faq = {
+        "question": "STORES決済の料金改定前に申し込むとどうなりますか？",
+        "answer": "2027年1月31日までに年契約を開始・切り替えすれば、最初の1年間は月額3,300円のままです。2027年2月1日以降の新規・更新では年契約月額4,950円となり、月額0円プランとの損益分岐点は月66万円から約99万円に動きます。最新条件は公式サイトでご確認ください。",
+    }
+    if not any("STORES" in str(f.get("question", "")) and "改定" in str(f.get("question", "")) for f in guide_faqs):
+        guide_faqs.append(stores_faq)
+
     faq_entities = [
         {
             "@type": "Question",
             "name": f["question"],
             "acceptedAnswer": {"@type": "Answer", "text": f["answer"]},
         }
-        for f in article.get("faqs", [])
+        for f in guide_faqs
     ]
     faq_json_ld = json.dumps(
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_entities},
@@ -350,7 +358,7 @@ def render_guide_html(
     )
     faqs_html = "\n".join(
         f"      <details><summary>{esc(f['question'])}</summary><div class=\"a\">{esc(f['answer'])}</div></details>"
-        for f in article.get("faqs", [])
+        for f in guide_faqs
     )
     related_topics_html = "\n".join(
         f'      <a class="related-card" href="../topics/{esc(t["slug"])}.html">'
@@ -705,7 +713,7 @@ def render_policy_page_html(
     <article class="article-card">
 {body_html}
       <div class="stores-notice-bar">
-        ※ <strong>料金改定の公式情報（{verified_date}確認）</strong>：STORES 決済スタンダードプランは2027年2月1日以降の新規・更新より、年契約 月額3,300円→<strong>4,950円</strong>（月契約 3,960円→6,930円）へ改定予定です。改定後はSTORESとの分岐点が<strong>約99万円</strong>に動きます。最新料金は各公式サイトをご確認ください。
+        ※ <strong>料金改定の公式情報（{verified_date}確認）</strong>：STORES 決済スタンダードプランは2027年2月1日以降の新規・更新より、年契約 月額3,300円→<strong>4,950円</strong>（月契約 3,960円→6,930円）へ改定予定です。改定後はSTORESとの分岐点が<strong>約99万円</strong>に動きます。2027年1月31日までに年契約を開始・切り替えすれば、最初の1年間は月額3,300円のまま利用できます（公式サイトで最新条件をご確認ください）。
       </div>
     </article>
   </div>
@@ -822,6 +830,11 @@ def update_index_page(
 
     content = re.sub(
         r'(<(?:span|strong) class="tabular" id="verified-date">).*?(</(?:span|strong)>)',
+        rf"\g<1>{esc(master['last_verified_date'])}\g<2>",
+        content,
+    )
+    content = re.sub(
+        r'(data-fee-date>料金確認日：)\d{4}-\d{2}-\d{2}(</)',
         rf"\g<1>{esc(master['last_verified_date'])}\g<2>",
         content,
     )

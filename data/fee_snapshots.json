@@ -1,5 +1,26 @@
 {
-  "stores_standard": "12482a2f3e0bf036",
-  "airpay": "52caec096a045203",
-  "square": "a4ba80b222840eaa"
+  "stores_standard": {
+    "hash": "4ba0165346dee2c9",
+    "rate_found": true,
+    "monthly_fee_found": true,
+    "checked_at": "2026-12-29T03:36:43.205954+00:00"
+  },
+  "airpay": {
+    "hash": "5dffb1173dc11900",
+    "rate_found": false,
+    "monthly_fee_found": true,
+    "checked_at": "2026-12-29T03:36:44.457851+00:00"
+  },
+  "square": {
+    "hash": "afe08bb72c3858a8",
+    "rate_found": true,
+    "monthly_fee_found": true,
+    "checked_at": "2026-12-29T03:36:45.165871+00:00"
+  },
+  "smaregi_paygate": {
+    "hash": "f7c0cd0a47c6078e",
+    "rate_found": true,
+    "monthly_fee_found": true,
+    "checked_at": "2026-12-29T03:36:42.674148+00:00"
+  }
 }

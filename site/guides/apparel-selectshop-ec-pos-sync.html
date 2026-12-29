@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/traced-home.css?v=9136e7bb">
+  <link rel="stylesheet" href="../assets/traced-home.css?v=3687255a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +33,14 @@
         "@type": "Answer",
         "text": "アパレル・雑貨店では売り違いを防ぐためにリアルタイムの在庫連動が不可欠です。スマレジやSTORESなどの連携機能を持つPOSシステムを選ぶことで、店舗とECの在庫数を一元管理し、業務効率化と機会損失の防止を同時に実現できます。"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "STORES決済の料金改定前に申し込むとどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027年1月31日までに年契約を開始・切り替えすれば、最初の1年間は月額3,300円のままです。2027年2月1日以降の新規・更新では年契約月額4,950円となり、月額0円プランとの損益分岐点は月66万円から約99万円に動きます。最新条件は公式サイトでご確認ください。"
+      }
     }
   ]
 }
@@ -45,7 +53,7 @@
     <a class="logo" href="../index.html">店舗DX損益ラボ<span>キャッシュレス決済・POSレジ 損益分岐シミュレーター</span></a>
     <span class="pr-badge">PR・広告を含みます</span>
     <div class="spacer"></div>
-    <span class="hdate">料金確認日：<span class="tabular" id="verified-date">2026-12-28</span></span>
+    <span class="hdate">料金確認日：<span class="tabular" id="verified-date">2026-12-29</span></span>
     <a class="btn btn-primary hbtn" href="#simulator">30秒診断</a>
   </div>
 </header>
@@ -67,7 +75,7 @@
       <ul class="badges">
         <li>PR／広告を含みます</li>
         <li>個人情報の入力不要</li>
-        <li data-fee-date>料金確認日：2026-12-28</li>
+        <li data-fee-date>料金確認日：2026-12-29</li>
         <li>試算ロジック公開中</li>
       </ul>
       <p class="operator">実店舗経営の視点で、料金条件と試算根拠を公開しています。月額0円のプランでも決済手数料・端末代はかかります。1.98%は主要カード対象で、適用条件・上限があります（各公式サイトでご確認ください）。</p>
@@ -153,7 +161,7 @@
       <div class="breakdown"><table id="breakdown" aria-label="月間コスト内訳"></table></div>
       <p class="note" id="result-note"></p>
       <div class="result-alert">
-        ※ <strong>料金改定の公式情報（2026-12-28確認）</strong>：STORES 決済スタンダードプランは2027年2月1日以降の新規・更新より、年契約 月額3,300円→<strong>4,950円</strong>（月契約 3,960円→6,930円）へ改定予定です。改定後はSTORESとの分岐点が<strong>約99万円</strong>に動きます。お申し込み前に必ず公式サイトで最新料金をご確認ください。
+        ※ <strong>料金改定の公式情報（2026-12-29確認）</strong>：STORES 決済スタンダードプランは2027年2月1日以降の新規・更新より、年契約 月額3,300円→<strong>4,950円</strong>（月契約 3,960円→6,930円）へ改定予定です。改定後はSTORESとの分岐点が<strong>約99万円</strong>に動きます。2027年1月31日までに年契約を開始・切り替えすれば、最初の1年間は月額3,300円のまま利用できます（公式サイトで最新条件をご確認ください）。
       </div>
       <div class="candidates" id="candidates"></div>
       <p class="note">本命＋予備の2社提示は、審査落ちや開業遅れに備えるための実務上の理由です。どちらか一方に絞らず、並行して条件確認するのがおすすめです。</p>
@@ -169,7 +177,7 @@
     <div class="table-scroll">
       <table class="compare" id="compare" aria-label="決済サービス比較表"></table>
     </div>
-    <p class="small" style="margin-top:10px">スマホでは表を横にスクロールして見られます。<span data-fee-date>料金確認日：2026-12-28</span>。料率は主要カード対象の前提値です。QR決済・電子マネーは料率が異なる場合があります。</p>
+    <p class="small" style="margin-top:10px">スマホでは表を横にスクロールして見られます。<span data-fee-date>料金確認日：2026-12-29</span>。料率は主要カード対象の前提値です。QR決済・電子マネーは料率が異なる場合があります。</p>
   </div>
 </section>
 
@@ -227,6 +235,7 @@
     <div style="margin-top:24px" id="faq">
       <details><summary>月商220万円の場合、どちらのプランを選ぶべきですか？</summary><div class="a">月間カード決済額が165万円となり、損益分岐点である66万円を大きく超えているため、月額固定費3,300円を支払って決済手数料が1.98%になるプラン（スマレジ・PAYGATEやSTORES 決済）を選ぶ方が、年間トータルのコストを低く抑えられます。</div></details>
       <details><summary>実店舗POSとネットショップの在庫連携における注意点は何ですか？</summary><div class="a">アパレル・雑貨店では売り違いを防ぐためにリアルタイムの在庫連動が不可欠です。スマレジやSTORESなどの連携機能を持つPOSシステムを選ぶことで、店舗とECの在庫数を一元管理し、業務効率化と機会損失の防止を同時に実現できます。</div></details>
+      <details><summary>STORES決済の料金改定前に申し込むとどうなりますか？</summary><div class="a">2027年1月31日までに年契約を開始・切り替えすれば、最初の1年間は月額3,300円のままです。2027年2月1日以降の新規・更新では年契約月額4,950円となり、月額0円プランとの損益分岐点は月66万円から約99万円に動きます。最新条件は公式サイトでご確認ください。</div></details>
     </div>
   </div>
 </section>
@@ -268,7 +277,7 @@
     <p>運営者情報：実店舗経営の視点で、キャッシュレス決済・POSレジの料金条件と試算根拠を公開しています。</p>
     <p>PR表記：本ページはPR・広告を含みます。リンク先で申込等が行われた場合、運営者が報酬を受け取ることがあります。</p>
     <p>推薦の基準：本ページの推薦は、月間カード決済額、月額固定費、主要カード料率、POS連携、導入速度をもとに判定しています。報酬額の順に並べたランキングではありません。</p>
-    <p>免責事項：試算は主要カード対象の前提値（月額0円・2.48%／月額3,300円・1.98%）による概算です。実際の料率・適用条件・上限・端末費用は各公式サイト（スマレジ・PAYGATE、STORES 決済、Airペイ、Square）でご確認ください。<span data-fee-date>料金確認日：2026-12-28</span>。</p>
+    <p>免責事項：試算は主要カード対象の前提値（月額0円・2.48%／月額3,300円・1.98%）による概算です。実際の料率・適用条件・上限・端末費用は各公式サイト（スマレジ・PAYGATE、STORES 決済、Airペイ、Square）でご確認ください。<span data-fee-date>料金確認日：2026-12-29</span>。</p>
     <div class="footer-directory" aria-label="主要カテゴリ別ページ一覧">
       <div>
         <h3>業種別の損益分岐シミュレーター</h3>
@@ -301,7 +310,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>店舗DX損益ラボ（料金確認日：<span class="tabular">2026-12-28</span>）</span>
+      <span>店舗DX損益ラボ（料金確認日：<span class="tabular">2026-12-29</span>）</span>
       <span>※画像はAI生成のイメージイラストです。実在の店舗・ブランドではありません。</span>
     </div>
   </div>
@@ -315,7 +324,7 @@
   </div>
 </div>
 
-<script src="../assets/providers-data.js?v=9136e7bb"></script>
-<script src="../assets/traced-home.js?v=9136e7bb"></script>
+<script src="../assets/providers-data.js?v=3687255a"></script>
+<script src="../assets/traced-home.js?v=3687255a"></script>
 </body>
 </html>
