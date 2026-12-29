@@ -1,7 +1,7 @@
 /* Auto-generated from data/providers.json by pipeline/build_site.py */
 window.POS_SIMULATOR_DATA = {
   "schema_version": "1.2.0",
-  "last_verified_date": "2026-12-28",
+  "last_verified_date": "2026-12-29",
   "breakeven_monthly_card_yen": 660000,
   "breakeven_square_monthly_card_yen": 634615,
   "parity_zone_monthly_card_yen": [
@@ -77,7 +77,7 @@ window.POS_SIMULATOR_DATA = {
       "card_fee_rate": 0.0198,
       "standard_card_fee_rate": 0.0324,
       "rate_display": "1.98%（Visa/Master中小支援・年契約時 月額3,300円／フリーは月額0円・2.48%）",
-      "eligibility_note": "年契約時 月額3,300円（月契約は3,960円）かつ中小支援条件適用時（QR・電子マネー等は別料率）。※公式発表により2027年2月1日以降の新規・更新は年契約 月額4,950円（月契約6,930円）へ改定予定",
+      "eligibility_note": "年契約時 月額3,300円（月契約は3,960円）かつ中小支援条件適用時（QR・電子マネー等は別料率）。※公式発表により2027年2月1日以降の新規・更新は年契約 月額4,950円（月契約6,930円）へ改定予定（改定後の分岐点は約99万円）。2027年1月31日までに年契約を開始・切り替えすれば、最初の1年間は月額3,300円のまま利用できます（公式サイトで最新条件をご確認ください）。",
       "payout_cycle": "手動入金で最短翌々日（自動入金は月1回）",
       "transfer_fee_note": "入金額10万円以上で振込手数料0円（10万円未満は200円）",
       "terminal_note": "スタンダードプラン契約で決済端末無償（フリープランは19,800円）",

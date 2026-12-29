@@ -170,10 +170,15 @@ def run_guardrail_checks(master: dict) -> list[str]:
                 errors.append(f"{rel_page}: missing unified E-E-A-T trust box")
         if "PR[PR]" in txt:
             errors.append(f"{rel_page}: duplicate PR[PR] label detected")
+        if "\ufffd" in txt:
+            errors.append(f"{rel_page}: replacement character (U+FFFD) mojibake detected")
         if "traced-home.css" not in txt:
             errors.append(f"{rel_page}: not using unified top-page traced-home.css")
-        if "2027年2月1日" not in txt or "99万円" not in txt:
-            errors.append(f"{rel_page}: missing STORES 2027-02-01 / ~99万円 revision note")
+        if "2027年2月1日" not in txt or "99万円" not in txt or "2027年1月31日" not in txt:
+            errors.append(f"{rel_page}: missing STORES 2027-02-01 / ~99万円 / 2027-01-31 deadline note")
+        if rel_page == "index.html" or rel_page.startswith("guides/"):
+            if "STORES決済の料金改定前に申し込むとどうなりますか？" not in txt:
+                errors.append(f"{rel_page}: missing STORES pre-revision deadline FAQ")
         for p_item in master["providers"]:
             if p_item["official_pricing_url"] not in txt:
                 errors.append(f"{rel_page}: missing official source URL {p_item['official_pricing_url']}")
@@ -205,8 +210,9 @@ def run_guardrail_checks(master: dict) -> list[str]:
     # 3. PR badge, verified date, Square 63.5万 note, rel="sponsored nofollow noopener", 8 events
     index_txt = (SITE_DIR / "index.html").read_text(encoding="utf-8")
     sim_js = (SITE_DIR / "assets" / "simulator.js").read_text(encoding="utf-8")
-    if "2026-12-28" not in index_txt:
-        errors.append("index.html verified-date was not updated to 2026-12-28")
+    verified_date = master["last_verified_date"]
+    if verified_date not in index_txt:
+        errors.append(f"index.html verified-date was not updated to {verified_date}")
     if "63.5万円" not in index_txt or "63.5万円" not in sim_js:
         errors.append("Square 2.50% breakeven (~63.5万円) note missing from index.html or simulator.js")
     if 'rel="sponsored nofollow noopener"' not in sim_js:
