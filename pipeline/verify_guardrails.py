@@ -168,6 +168,18 @@ def run_guardrail_checks(master: dict) -> list[str]:
         if 'class="eeat-box"' not in txt and "eeat-box" not in txt:
             if rel_page not in ("about.html", "privacy.html"):
                 errors.append(f"{rel_page}: missing unified E-E-A-T trust box")
+        if "PR[PR]" in txt:
+            errors.append(f"{rel_page}: duplicate PR[PR] label detected")
+        if "traced-home.css" not in txt:
+            errors.append(f"{rel_page}: not using unified top-page traced-home.css")
+        if "2027年2月1日" not in txt or "99万円" not in txt:
+            errors.append(f"{rel_page}: missing STORES 2027-02-01 / ~99万円 revision note")
+        for p_item in master["providers"]:
+            if p_item["official_pricing_url"] not in txt:
+                errors.append(f"{rel_page}: missing official source URL {p_item['official_pricing_url']}")
+        if rel_page in ("about.html", "privacy.html"):
+            if "A8.net" in txt or "バリューコマース" in txt:
+                errors.append(f"{rel_page}: lists unapproved ASP name instead of Dairin等")
 
         for href in re.findall(r'href=["\']([^"\']+)["\']', txt):
             if href.startswith(("http://", "https://", "mailto:", "tel:", "#")):

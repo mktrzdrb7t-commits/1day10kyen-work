@@ -219,10 +219,30 @@
     el.textContent = "料金確認日：" + PRICING.feeCheckedDate;
   });
 
+  /* Policy pages (about / privacy) without simulator still get FAQ & outbound tracking */
+  var simEl = $("simulator");
+  if (!simEl) {
+    document.querySelectorAll("#faq details").forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (d.open) track("faq_open", {});
+      });
+    });
+    return;
+  }
+
+  var assetPrefix = simEl.dataset.assetPrefix || ".";
+  var presetAmount = parseInt(simEl.dataset.presetAmount || "1000000", 10);
+  if (isNaN(presetAmount) || presetAmount < 0) presetAmount = 1000000;
+  var presetIndustry = simEl.dataset.presetIndustry || "";
+  var presetRateRaw = parseFloat(simEl.dataset.presetRate || "");
+  var presetRate = !isNaN(presetRateRaw) && presetRateRaw > 0 ? presetRateRaw : null;
+
   var CHIPS = [300000, 500000, 660000, 1000000, 1500000];
-  $("chips").innerHTML = CHIPS.map(function (v) {
-    return '<button type="button" class="chip" data-amount="' + v + '" aria-pressed="false">' + man(v) + "</button>";
-  }).join("");
+  if ($("chips")) {
+    $("chips").innerHTML = CHIPS.map(function (v) {
+      return '<button type="button" class="chip" data-amount="' + v + '" aria-pressed="false">' + man(v) + "</button>";
+    }).join("");
+  }
 
   function render() {
     var a = state.amount;
@@ -289,7 +309,7 @@
       "</tbody>";
 
     $("result-note").textContent =
-      "※ 試算は主要カード（Visa／Mastercard）対象の前提値です。QR決済・電子マネーは料率が異なる場合があります。適用条件・年間上限・端末代は各公式サイトでご確認ください。Square（2.50%）と比較する場合の分岐点は約63.5万円（3,300円÷0.52%）です。STORES 決済は2027年2月1日以降、年契約月額3,300円→4,950円へ改定予定です。";
+      "※ 試算は主要カード（Visa／Mastercard）対象の前提値です。QR決済・電子マネーは料率が異なる場合があります。適用条件・年間上限・端末代は各公式サイトでご確認ください。Square（2.50%）と比較する場合の分岐点は約63.5万円（3,300円÷0.52%）です。STORES 決済は2027年2月1日以降、年契約月額3,300円→4,950円へ改定予定（改定後の分岐点は約99万円）です。";
 
     function candCard(cand, role, isMain) {
       var s = LINKS[cand.key];
@@ -383,39 +403,43 @@
       '<p class="micro" style="color:#C7D6E6">' + microText + "</p>";
   }
 
-  /* 業種カード（抽出済みWebPイラスト＋専用ガイドリンク） */
+  /* 業種カード（抽出済みWebPイラスト＋専用ガイドリンク：トップページのみ描画） */
   var INDUSTRY_IMG = {
-    dental: { src: "./assets/img/dental.webp", alt: "歯科医院の受付で患者さんがカード決済をしているイラスト" },
-    salon: { src: "./assets/img/salon.webp", alt: "美容室のレジでお客様がカード決済をしているイラスト" },
-    izakaya: { src: "./assets/img/izakaya.webp", alt: "居酒屋のレジ前でお客様がカード決済をしているイラスト" },
-    cafe: { src: "./assets/img/cafe.webp", alt: "カフェのカウンターでお客様がカード決済をしているイラスト" }
+    dental: { src: assetPrefix + "/assets/img/dental.webp", alt: "歯科医院の受付で患者さんがカード決済をしているイラスト" },
+    salon: { src: assetPrefix + "/assets/img/salon.webp", alt: "美容室のレジでお客様がカード決済をしているイラスト" },
+    izakaya: { src: assetPrefix + "/assets/img/izakaya.webp", alt: "居酒屋のレジ前でお客様がカード決済をしているイラスト" },
+    cafe: { src: assetPrefix + "/assets/img/cafe.webp", alt: "カフェのカウンターでお客様がカード決済をしているイラスト" }
   };
-  $("industry-cards").innerHTML = ["dental", "salon", "izakaya", "cafe"].map(function (k) {
-    var i = INDUSTRIES[k];
-    var img = INDUSTRY_IMG[k];
-    return (
-      '<div class="card ind-card">' +
-      '<img class="ind-img" src="' + img.src + '" alt="' + img.alt + '" width="796" height="796" loading="lazy">' +
-      '<div class="ind-body"><h3>' + i.name + "</h3><p>" + i.worry + "</p>" +
-      '<a class="guide-link" href="' + i.guideUrl + '" data-industry-guide="' + k + '">' + i.guideLabel + "</a>" +
-      '<button type="button" class="btn btn-ghost" data-industry="' + k + '">' + i.name + "で試算する →</button></div></div>"
-    );
-  }).join("");
+  if ($("industry-cards")) {
+    $("industry-cards").innerHTML = ["dental", "salon", "izakaya", "cafe"].map(function (k) {
+      var i = INDUSTRIES[k];
+      var img = INDUSTRY_IMG[k];
+      return (
+        '<div class="card ind-card">' +
+        '<img class="ind-img" src="' + img.src + '" alt="' + img.alt + '" width="796" height="796" loading="lazy">' +
+        '<div class="ind-body"><h3>' + i.name + "</h3><p>" + i.worry + "</p>" +
+        '<a class="guide-link" href="' + i.guideUrl + '" data-industry-guide="' + k + '">' + i.guideLabel + "</a>" +
+        '<button type="button" class="btn btn-ghost" data-industry="' + k + '">' + i.name + "で試算する →</button></div></div>"
+      );
+    }).join("");
+  }
 
-  /* 試算例（実在事例ではないことを明示） */
-  $("examples").innerHTML = [
-    { label: "モデル試算例①：月30万円の店", a: 300000 },
-    { label: "モデル試算例②：月100万円の店", a: 1000000 },
-    { label: "モデル試算例③：月150万円の店", a: 1500000 }
-  ].map(function (e) {
-    var c = calc(e.a);
-    var win = c.diffMonthly > 0 ? "1.98%プラン" : "月額0円プラン";
-    return (
-      '<div class="card example"><span class="tag">' + e.label + "</span>" +
-      '<div class="save">年間' + Math.round(Math.abs(c.diffAnnual)).toLocaleString("ja-JP") + "円お得</div>" +
-      "<p>" + win + "が有利（月あたり約" + yen(Math.abs(c.diffMonthly)) + "の差）。</p></div>"
-    );
-  }).join("");
+  /* 試算例（実在事例ではないことを明示：トップページのみ描画） */
+  if ($("examples")) {
+    $("examples").innerHTML = [
+      { label: "モデル試算例①：月30万円の店", a: 300000 },
+      { label: "モデル試算例②：月100万円の店", a: 1000000 },
+      { label: "モデル試算例③：月150万円の店", a: 1500000 }
+    ].map(function (e) {
+      var c = calc(e.a);
+      var win = c.diffMonthly > 0 ? "1.98%プラン" : "月額0円プラン";
+      return (
+        '<div class="card example"><span class="tag">' + e.label + "</span>" +
+        '<div class="save">年間' + Math.round(Math.abs(c.diffAnnual)).toLocaleString("ja-JP") + "円お得</div>" +
+        "<p>" + win + "が有利（月あたり約" + yen(Math.abs(c.diffMonthly)) + "の差）。</p></div>"
+      );
+    }).join("");
+  }
 
   /* 入力イベント */
   function setAmount(v, source) {
@@ -457,21 +481,23 @@
     track("simulator_complete", { trigger: "diagnose_button" });
     $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  $("industry-cards").addEventListener("click", function (e) {
-    var gl = e.target.closest("[data-industry-guide]");
-    if (gl) {
-      track("industry_guide_click", { industry_slug: gl.dataset.industryGuide });
-      return;
-    }
-    var b = e.target.closest("[data-industry]");
-    if (!b) return;
-    state.industry = b.dataset.industry;
-    $("industry").value = state.industry;
-    state.diagnosed = true;
-    render();
-    track("industry_guide_click", { industry_slug: state.industry });
-    $("simulator").scrollIntoView({ behavior: "smooth", block: "center" });
-  });
+  if ($("industry-cards")) {
+    $("industry-cards").addEventListener("click", function (e) {
+      var gl = e.target.closest("[data-industry-guide]");
+      if (gl) {
+        track("industry_guide_click", { industry_slug: gl.dataset.industryGuide });
+        return;
+      }
+      var b = e.target.closest("[data-industry]");
+      if (!b) return;
+      state.industry = b.dataset.industry;
+      if ($("industry")) $("industry").value = state.industry;
+      state.diagnosed = true;
+      render();
+      track("industry_guide_click", { industry_slug: state.industry });
+      $("simulator").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
   document.querySelectorAll("#faq details").forEach(function (d) {
     d.addEventListener("toggle", function () {
       if (d.open) track("faq_open", {});
@@ -499,16 +525,26 @@
     }
   });
 
-  $("sticky-close").addEventListener("click", function () {
-    state.stickyClosed = true;
-    $("sticky").hidden = true;
-  });
-  if ("IntersectionObserver" in window) {
+  if ($("sticky-close")) {
+    $("sticky-close").addEventListener("click", function () {
+      state.stickyClosed = true;
+      if ($("sticky")) $("sticky").hidden = true;
+    });
+  }
+  if ("IntersectionObserver" in window && $("final-section") && $("sticky")) {
     new IntersectionObserver(function (entries) {
       if (state.stickyClosed) return;
       $("sticky").hidden = entries[0].isIntersecting;
     }, { threshold: 0.15 }).observe($("final-section"));
   }
 
-  setAmount(1000000, false);
+  if (presetIndustry && $("industry")) {
+    state.industry = presetIndustry;
+    $("industry").value = presetIndustry;
+  }
+  if (presetRate !== null && $("current-rate")) {
+    state.currentRate = presetRate;
+    $("current-rate").value = String(presetRate);
+  }
+  setAmount(presetAmount, false);
 })();
